@@ -173,11 +173,11 @@ const toeicModulesConfig = [
     { id: 100, title: "第 991 - 1000 词", unit: "g991-1000",   book: "gold", section: "score990", type: "standard" },
     
     // 🧩 990分专属支线
-    { id: 113, title: "990-补④：1 - 10 词", unit: "g-990-supp1-1-10", book: "gold", section: "score990", type: "supplement1" },
-    { id: 114, title: "990-补④：11 - 20 词", unit: "g-990-supp2-11-20", book: "gold", section: "score990", type: "supplement2" },
-    { id: 115, title: "990-补④：21 - 30 词", unit: "g-990-supp3-21-30", book: "gold", section: "score990", type: "supplement3" },
+    { id: 113, title: "990-补④：1 - 10 词", unit: "g-990-supp4-1-10", book: "gold", section: "score990", type: "supplement1" },
+    { id: 114, title: "990-补④：11 - 20 词", unit: "g-990-supp4-11-20", book: "gold", section: "score990", type: "supplement2" },
+    { id: 115, title: "990-补④：21 - 30 词", unit: "g-990-supp4-21-30", book: "gold", section: "score990", type: "supplement3" },
     { id: 116, title: "990-补④：31 - 40 词", unit: "g-990-supp4-31-40", book: "gold", section: "score990", type: "supplement4" },
-    { id: 118, title: "990-补④：41 - 50 词", unit: "g-990-supp4-41-50", book: "gold", section: "score990", type: "supplement4" },
+    { id: 118, title: "990-补④：41 - 50 词", unit: "g-990-supp4-41-50, book: "gold", section: "score990", type: "supplement4" },
     { id: 119, title: "990-补④：51 - 60 词", unit: "g-990-supp4-51-60", book: "gold", section: "score990", type: "supplement4" },
     { id: 120, title: "990-补④：61 - 70 词", unit: "g-990-supp4-61-70", book: "gold", section: "score990", type: "supplement4" },
     { id: 121, title: "990-补④：71 - 80 词", unit: "g-990-supp4-71-80", book: "gold", section: "score990", type: "supplement4" },
