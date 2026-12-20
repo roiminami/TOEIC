@@ -1,0 +1,490 @@
+// ============================================================================
+// 南式TOEIC鬼特訓 - 共通ユーティリティ・音声・単語帳 (app-common.js)
+// ============================================================================
+
+(function (global) {
+    'use strict';
+
+    const WORDBOOK_STORAGE_KEY = 'toeic_my_wordbook_v1';
+
+    function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        }[ch]));
+    }
+
+    function escapeCsv(value) {
+        return `"${String(value ?? '').replace(/"/g, '""')}"`;
+    }
+
+    function dateStamp() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+    }
+
+    function debounce(fn, wait = 150) {
+        let timer = null;
+        return function (...args) {
+            if (timer) clearTimeout(timer);
+            timer = setTimeout(() => fn.apply(this, args), wait);
+        };
+    }
+
+    function toTimestampMs(value) {
+        if (typeof value === 'number' && Number.isFinite(value)) return value;
+        const str = String(value ?? '').trim();
+        if (!str) return 0;
+        if (/^\d+$/.test(str)) {
+            const num = Number(str);
+            return Number.isFinite(num) ? num : 0;
+        }
+        const parsed = Date.parse(str);
+        return Number.isFinite(parsed) ? parsed : 0;
+    }
+
+    function toIsoStringSafe(value, fallbackIso) {
+        const ms = toTimestampMs(value);
+        if (ms > 0) return new Date(ms).toISOString();
+        return fallbackIso || new Date().toISOString();
+    }
+
+    function getStoredInt(key) {
+        try {
+            const parsed = parseInt(localStorage.getItem(key) || '0', 10);
+            return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
+        } catch {
+            return 0;
+        }
+    }
+
+    function getStoredJson(key, fallback) {
+        try {
+            const raw = localStorage.getItem(key);
+            if (!raw) return fallback;
+            const parsed = JSON.parse(raw);
+            return parsed !== null && typeof parsed === 'object' ? parsed : fallback;
+        } catch {
+            return fallback;
+        }
+    }
+
+    function getInProgressCount(unit) {
+        const obj = getStoredJson('toeic_answered_list_' + unit, null);
+        if (!obj || Array.isArray(obj)) return 0;
+        return Object.keys(obj).length;
+    }
+
+    function getMistakeCount(unit) {
+        const arr = getStoredJson('toeic_ghost_favorites_' + unit, []);
+        if (!Array.isArray(arr)) return 0;
+        return new Set(arr).size;
+    }
+
+    function shuffleArray(list) {
+        const arr = Array.isArray(list) ? [...list] : [];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = tmp;
+        }
+        return arr;
+    }
+
+    function refreshIcons() {
+        if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+            lucide.createIcons();
+        }
+    }
+
+    function syncFocusLinkBarHeight() {
+        const applyHeight = () => {
+            const bar = document.getElementById('focuslink-global-bar');
+            const h = bar ? Math.ceil(bar.getBoundingClientRect().height) : 0;
+            document.documentElement.style.setProperty('--fl-bar-height', `${h}px`);
+            return bar;
+        };
+
+        const observe = (bar) => {
+            if (typeof ResizeObserver !== 'undefined') {
+                new ResizeObserver(applyHeight).observe(bar);
+            }
+            window.addEventListener('resize', applyHeight);
+        };
+
+        const existing = applyHeight();
+        if (existing) {
+            observe(existing);
+            return;
+        }
+
+        const mo = new MutationObserver(() => {
+            const mounted = applyHeight();
+            if (mounted) {
+                mo.disconnect();
+                observe(mounted);
+            }
+        });
+        mo.observe(document.body, { childList: true });
+        setTimeout(() => mo.disconnect(), 10000);
+    }
+
+    function bindLoginModalEvents() {
+        const loginModal = document.getElementById('login-modal');
+        if (!loginModal || loginModal.dataset.bound === '1') return;
+        loginModal.dataset.bound = '1';
+
+        loginModal.addEventListener('click', (e) => {
+            if (e.target === loginModal && typeof global.closeLoginModal === 'function') {
+                global.closeLoginModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !loginModal.classList.contains('hidden')) {
+                if (typeof global.closeLoginModal === 'function') {
+                    global.closeLoginModal();
+                }
+            }
+        });
+    }
+
+    function maskAnswerInText(text, answer) {
+        const raw = String(text ?? '');
+        const target = String(answer ?? '').trim();
+        if (!raw || !target) return raw;
+        const escaped = target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const left = /^\w/.test(target) ? '\\b' : '';
+        const right = /\w$/.test(target) ? '\\b' : '';
+        return raw.replace(new RegExp(`${left}${escaped}${right}`, 'gi'), '_____');
+    }
+
+    function normalizeWordKey(word) {
+        return String(word ?? '').trim().replace(/\s+/g, ' ').toLowerCase();
+    }
+
+    function makeWordbookId(index = 0) {
+        return `wb_${Date.now()}_${index}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    /**
+     * test.html / wordbook.html 双方の旧スキーマ揺れを完全吸収して正規化する
+     */
+    function normalizeWordbookEntry(raw, index = 0, resolveBook = null) {
+        if (!raw || typeof raw !== 'object') return null;
+        const word = String(raw.word ?? raw.term ?? raw.headword ?? raw.answer ?? '').trim().replace(/\s+/g, ' ');
+        if (!word) return null;
+
+        const nowIso = new Date().toISOString();
+        const unit = String(raw.unit ?? '').trim();
+        const resolvedBook = typeof resolveBook === 'function' ? resolveBook(unit) : '';
+
+        // 旧 test.html キー (correctCount/wrongCount) と wordbook.html キー (drillCorrect/drillAttempts) を統合
+        const hasNewStats = raw.drillCorrect !== undefined || raw.drillAttempts !== undefined;
+        const oldCorrect = Math.max(0, parseInt(raw.correctCount || 0, 10) || 0);
+        const oldWrong = Math.max(0, parseInt(raw.wrongCount || 0, 10) || 0);
+
+        const drillCorrect = hasNewStats
+            ? Math.max(0, parseInt(raw.drillCorrect || 0, 10) || 0)
+            : oldCorrect;
+        const drillAttempts = hasNewStats
+            ? Math.max(drillCorrect, parseInt(raw.drillAttempts || 0, 10) || 0)
+            : oldCorrect + oldWrong;
+
+        const createdAt = toIsoStringSafe(raw.createdAt, nowIso);
+        const updatedAt = toIsoStringSafe(raw.updatedAt ?? raw.createdAt, createdAt);
+
+        const entry = {
+            ...raw,
+            id: String(raw.id || makeWordbookId(index)),
+            word,
+            meaning: String(raw.meaning ?? raw.ja ?? raw.translation ?? raw.definition ?? '').trim(),
+            pos: String(raw.pos ?? raw.partOfSpeech ?? '').trim(),
+            example: String(raw.example ?? raw.sentence ?? raw.stem ?? '').trim(),
+            note: String(raw.note ?? raw.memo ?? raw.explanation ?? '').trim(),
+            unit,
+            book: String(raw.book ?? resolvedBook ?? '').trim(),
+            mastered: Boolean(raw.mastered),
+            drillCorrect,
+            drillAttempts,
+            createdAt,
+            updatedAt
+        };
+        delete entry.correctCount;
+        delete entry.wrongCount;
+        return entry;
+    }
+
+    function loadWordbook(resolveBook = null) {
+        const parsed = getStoredJson(WORDBOOK_STORAGE_KEY, []);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.map((item, i) => normalizeWordbookEntry(item, i, resolveBook)).filter(Boolean);
+    }
+
+    function saveWordbook(entries) {
+        try {
+            localStorage.setItem(WORDBOOK_STORAGE_KEY, JSON.stringify(entries));
+            return true;
+        } catch {
+            return false;
+        }
+    }
+
+    function getWordbookCount() {
+        return loadWordbook().length;
+    }
+
+    function recordWordbookDrillResult(entry, isCorrect) {
+        if (!entry) return;
+        entry.drillAttempts = (entry.drillAttempts || 0) + 1;
+        if (isCorrect) entry.drillCorrect = (entry.drillCorrect || 0) + 1;
+        entry.updatedAt = new Date().toISOString();
+    }
+
+    function downloadCsv(filename, csvContent) {
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function createSpeechEngine(selectId, speedId) {
+        const synth = global.speechSynthesis || null;
+        let selectedVoice = null;
+        let activeUtterance = null;
+        let populated = false;
+
+        function isJapaneseVoice(v) {
+            const lang = String(v.lang || '').toLowerCase();
+            const name = String(v.name || '').toLowerCase();
+            return lang.includes('ja')
+                || lang.includes('jp')
+                || name.includes('ichiro')
+                || name.includes('ayumi')
+                || name.includes('kyoko')
+                || name.includes('otoya')
+                || name.includes('haruka')
+                || name.includes('sayaka');
+        }
+
+        function scoreEnglishVoice(v) {
+            const lang = String(v.lang || '').toLowerCase();
+            const name = String(v.name || '').toLowerCase();
+            let score = 0;
+            if (lang.includes('us')) score += 60;
+            if (lang.includes('gb') || lang.includes('uk')) score += 50;
+            if (name.includes('natural')) score += 100;
+            if (name.includes('neural')) score += 80;
+            return score;
+        }
+
+        function getEnglishVoices() {
+            if (!synth) return [];
+            return synth.getVoices()
+                .filter(v => String(v.lang || '').toLowerCase().includes('en') && !isJapaneseVoice(v))
+                .sort((a, b) => scoreEnglishVoice(b) - scoreEnglishVoice(a));
+        }
+
+        function getBestVoice() {
+            return getEnglishVoices()[0] || null;
+        }
+
+        function populate() {
+            if (!synth) return;
+            const select = selectId ? document.getElementById(selectId) : null;
+            const enVoices = getEnglishVoices();
+            if (enVoices.length > 0) populated = true;
+
+            if (!select) {
+                selectedVoice = enVoices[0] || null;
+                return;
+            }
+
+            const prevValue = select.value;
+            select.innerHTML = '<option value="auto">自動（主要アクセント）</option>';
+            enVoices.forEach(v => {
+                const opt = document.createElement('option');
+                opt.value = v.name;
+                const lang = String(v.lang || '').toLowerCase();
+                let accentTag = '[米]';
+                if (lang.includes('gb') || lang.includes('uk')) accentTag = '[英]';
+                else if (lang.includes('au')) accentTag = '[豪]';
+                else if (lang.includes('ca')) accentTag = '[加]';
+                opt.textContent = `${accentTag} ${v.name}`;
+                select.appendChild(opt);
+            });
+
+            if (prevValue && prevValue !== 'auto' && enVoices.some(v => v.name === prevValue)) {
+                select.value = prevValue;
+                selectedVoice = enVoices.find(v => v.name === prevValue) || null;
+            } else if (enVoices.length > 0) {
+                selectedVoice = enVoices[0];
+                select.value = selectedVoice.name;
+            }
+        }
+
+        function init() {
+            if (!synth) return;
+            const select = selectId ? document.getElementById(selectId) : null;
+            populate();
+            if (synth.onvoiceschanged !== undefined) {
+                synth.addEventListener('voiceschanged', populate);
+            }
+            if (select) {
+                select.addEventListener('change', () => {
+                    selectedVoice = select.value === 'auto'
+                        ? getBestVoice()
+                        : (synth.getVoices().find(v => v.name === select.value) || null);
+                });
+            }
+        }
+
+        function stop() {
+            if (synth && synth.speaking) synth.cancel();
+        }
+
+        function speak(text) {
+            if (!synth || !text) return;
+            if (!populated) populate();
+            synth.resume();
+            if (synth.speaking) synth.cancel();
+
+            if (!selectedVoice || selectedVoice.name === 'auto') {
+                selectedVoice = getBestVoice();
+            }
+
+            const cleaned = String(text).replace(/<[^>]*>/g, '').replace(/____+/g, 'blank');
+            activeUtterance = new SpeechSynthesisUtterance(cleaned);
+            if (selectedVoice) {
+                activeUtterance.voice = selectedVoice;
+                activeUtterance.lang = selectedVoice.lang;
+            } else {
+                activeUtterance.lang = 'en-US';
+            }
+            const speedEl = speedId ? document.getElementById(speedId) : null;
+            activeUtterance.rate = speedEl ? (parseFloat(speedEl.value) || 1.0) : 1.0;
+            synth.speak(activeUtterance);
+        }
+
+        function unfreezeOnFirstClick() {
+            document.addEventListener('click', function unlock() {
+                if (synth) synth.resume();
+                if (!populated) populate();
+                document.removeEventListener('click', unlock);
+            }, { capture: true, once: true });
+        }
+
+        return { init, speak, stop, getBestVoice, unfreezeOnFirstClick };
+    }
+
+    function showCustomAlert(title, message, iconType = 'info') {
+        const modal = document.getElementById('custom-modal');
+        const titleEl = document.getElementById('modal-title');
+        const msgEl = document.getElementById('modal-message');
+        const cancelBtn = document.getElementById('modal-cancel-btn');
+        const iconEl = document.getElementById('modal-icon-container');
+        const confirmBtn = document.getElementById('modal-confirm-btn');
+
+        if (!modal || !titleEl || !msgEl || !cancelBtn || !iconEl || !confirmBtn) {
+            global.alert(`${title}\n${message}`);
+            return;
+        }
+        titleEl.textContent = title;
+        msgEl.textContent = message;
+        cancelBtn.classList.add('hidden');
+        iconEl.innerHTML =
+            iconType === 'success'
+                ? '<i data-lucide="check-circle" class="w-4 h-4 text-[#2E6B53]"></i>'
+                : (iconType === 'warning'
+                    ? '<i data-lucide="alert-circle" class="w-4 h-4 text-[#9B3E3B]"></i>'
+                    : '<i data-lucide="info" class="w-4 h-4 text-[#9A6B2F]"></i>');
+        confirmBtn.onclick = () => modal.classList.add('hidden');
+        modal.classList.remove('hidden');
+        refreshIcons();
+    }
+
+    function showCustomConfirm(title, message, onConfirm) {
+        const modal = document.getElementById('custom-modal');
+        const titleEl = document.getElementById('modal-title');
+        const msgEl = document.getElementById('modal-message');
+        const cancelBtn = document.getElementById('modal-cancel-btn');
+        const iconEl = document.getElementById('modal-icon-container');
+        const confirmBtn = document.getElementById('modal-confirm-btn');
+
+        if (!modal || !titleEl || !msgEl || !cancelBtn || !iconEl || !confirmBtn) {
+            if (global.confirm(`${title}\n${message}`) && typeof onConfirm === 'function') {
+                onConfirm();
+            }
+            return;
+        }
+        titleEl.textContent = title;
+        msgEl.textContent = message;
+        cancelBtn.classList.remove('hidden');
+        iconEl.innerHTML = '<i data-lucide="help-circle" class="w-4 h-4 text-[#9A6B2F]"></i>';
+        confirmBtn.onclick = () => {
+            modal.classList.add('hidden');
+            if (typeof onConfirm === 'function') onConfirm();
+        };
+        cancelBtn.onclick = () => modal.classList.add('hidden');
+        modal.classList.remove('hidden');
+        refreshIcons();
+    }
+
+    function bindCustomModalEscape() {
+        const modal = document.getElementById('custom-modal');
+        if (!modal || modal.dataset.bound === '1') return;
+        modal.dataset.bound = '1';
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) modal.classList.add('hidden');
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                modal.classList.add('hidden');
+            }
+        });
+    }
+
+    global.MinamiCommon = {
+        WORDBOOK_STORAGE_KEY,
+        escapeHtml,
+        escapeCsv,
+        dateStamp,
+        debounce,
+        toTimestampMs,
+        toIsoStringSafe,
+        getStoredInt,
+        getStoredJson,
+        getInProgressCount,
+        getMistakeCount,
+        shuffleArray,
+        refreshIcons,
+        syncFocusLinkBarHeight,
+        bindLoginModalEvents,
+        bindCustomModalEscape,
+        maskAnswerInText,
+        normalizeWordKey,
+        makeWordbookId,
+        normalizeWordbookEntry,
+        loadWordbook,
+        saveWordbook,
+        getWordbookCount,
+        recordWordbookDrillResult,
+        downloadCsv,
+        createSpeechEngine,
+        showCustomAlert,
+        showCustomConfirm
+    };
+})(window);

@@ -1,0 +1,288 @@
+/* ============================================================================
+ * 南式TOEIC鬼特訓 - 共通和紙テーマスタイル (app-common.css)
+ * ============================================================================ */
+
+:root {
+    --fl-bar-height: 0px;
+    --washi-bg: #F6F3EC;
+    --washi-card: #FCFBF7;
+    --washi-wash: #EFECE3;
+    --sumi: #22201C;
+    --sumi-soft: #57524A;
+    --sumi-muted: #8B8478;
+    --keisen: #E1DCCF;
+    --shu: #A63D36;
+    --kincha: #9A6B2F;
+    --matcha: #2E6B53;
+    --akane: #9B3E3B;
+}
+
+html, body {
+    background-color: var(--washi-bg);
+    color: var(--sumi);
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans JP', 'Noto Sans SC', sans-serif;
+    background-image: radial-gradient(rgba(139, 132, 120, 0.06) 1px, transparent 0);
+    background-size: 20px 20px;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+button, a, select, input, textarea {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+:where(button, a, select, input, textarea, [role="button"]):focus-visible {
+    outline: 2px solid var(--kincha);
+    outline-offset: 2px;
+}
+
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+}
+
+/* Tailwind v3 の /92 は無効なため専用クラスで定義 */
+.washi-header {
+    background-color: rgba(246, 243, 236, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.sumi-fab {
+    background-color: rgba(34, 32, 28, 0.92);
+}
+
+.font-mincho {
+    font-family: 'Shippori Mincho', 'Noto Serif JP', serif;
+}
+
+.font-mono-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+}
+
+.hanko-seal {
+    background-color: var(--shu);
+    color: #FCFBF7;
+    border-radius: 5px;
+    box-shadow: inset 0 0 0 1.5px rgba(252, 251, 247, 0.52);
+}
+
+.washi-panel {
+    background-color: var(--washi-card);
+    border: 1px solid var(--keisen);
+    box-shadow: 0 2px 14px -8px rgba(34, 32, 28, 0.14);
+}
+
+.washi-accent-top {
+    border-top: 2px solid var(--kincha);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--washi-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #D8D1C2;
+    border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #C2B8A4;
+}
+
+@keyframes washiFade {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-soft {
+    animation: washiFade 0.25s ease-out;
+}
+
+.tab-btn {
+    position: relative;
+}
+
+.tab-btn::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background-color: transparent;
+    transition: background-color 0.2s ease;
+}
+
+.tab-btn.is-active {
+    color: var(--sumi);
+}
+
+.tab-btn.is-active::after {
+    background-color: var(--kincha);
+}
+
+.tab-btn.is-active .tab-numeral {
+    color: var(--shu);
+}
+
+.wb-subtab.is-active {
+    background-color: var(--sumi);
+    color: var(--washi-card);
+    border-color: var(--sumi);
+}
+
+/* ============================================================================
+ * 3D本棚（books.js から移設）
+ * ============================================================================ */
+.book-3d-space {
+    position: absolute;
+    width: 64px;
+    height: 92px;
+    perspective: 1000px;
+    z-index: 50;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.book-3d-space:hover {
+    transform: translateY(-4px) scale(1.05);
+}
+
+.book-3d-space.is-disabled {
+    cursor: not-allowed;
+    filter: saturate(0.45);
+}
+
+.book-3d-space.is-disabled:hover {
+    transform: none;
+}
+
+.book-3d-space.is-selected {
+    z-index: 60;
+    opacity: 1;
+}
+
+.book-3d-space.is-dimmed {
+    z-index: 50;
+    opacity: 0.4;
+}
+
+.book-3d-box {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateX(54deg) rotateY(0deg) rotateZ(-36deg);
+    transition: transform 0.3s ease;
+}
+
+.book-face {
+    position: absolute;
+    box-sizing: border-box;
+    backface-visibility: visible;
+}
+
+.book-face.front {
+    width: 64px;
+    height: 92px;
+    border-radius: 1px 2px 2px 1px;
+    box-shadow: inset -1px 0 3px rgba(0, 0, 0, 0.15);
+    font-family: 'Inter', 'Noto Sans JP', sans-serif;
+}
+
+.book-face.back {
+    width: 64px;
+    height: 92px;
+    border-radius: 2px 1px 1px 2px;
+    transform: translateZ(-5px) rotateY(180deg);
+}
+
+.book-face.spine {
+    width: 10px;
+    height: 92px;
+    left: -5px;
+    transform: rotateY(-90deg);
+}
+
+.book-face.page-right {
+    width: 10px;
+    height: 92px;
+    right: -5px;
+    background: #f2ebd9;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+    background-size: 100% 2.5px;
+    transform: rotateY(90deg);
+}
+
+.book-face.page-top {
+    width: 64px;
+    height: 10px;
+    top: -5px;
+    background: #ebe3cf;
+    background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+    background-size: 2.5px 100%;
+    transform: rotateX(90deg);
+}
+
+.book-face.page-bottom {
+    width: 64px;
+    height: 10px;
+    bottom: -5px;
+    background: #ebe3cf;
+    transform: rotateX(-90deg);
+}
+
+.book-ambient-shadow {
+    position: absolute;
+    width: 68px;
+    height: 96px;
+    top: 2px;
+    left: -2px;
+    background: rgba(15, 12, 6, 0.65);
+    filter: blur(4px);
+    transform: translateZ(-8px);
+    pointer-events: none;
+}
+
+.book-tag-scale {
+    transform: scale(0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

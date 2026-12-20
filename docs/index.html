@@ -1,507 +1,879 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>南式TOEIC鬼特訓 - Central Console</title>
-    
+    <title>南式TOEIC鬼特訓 | 学習コンソール</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=400;500;600;700;900&family=Noto+Sans+JP:wght=400;500;700&family=Noto+Sans+SC:wght=400;500;700;900&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    
-    <script src="config.js"></script>
-    <script src="books.js"></script>
-
-    <style>
-        html, body { background-color: #FAF9F5; }
-        body { font-family: 'Inter', 'Noto Sans SC', 'Noto Sans JP', sans-serif; }
-        #modulesGridContainer::-webkit-scrollbar { width: 4px; }
-        #modulesGridContainer::-webkit-scrollbar-track { background: #FAF9F5; }
-        #modulesGridContainer::-webkit-scrollbar-thumb { background: #E6E1D3; border-radius: 99px; }
-        #modulesGridContainer::-webkit-scrollbar-thumb:hover { background: #D1C9B7; }
-        .scale-anchor-container { transform-origin: top center; }
-        @media (min-width: 1024px) { .scale-anchor-container { transform: none !important; } }
-    </style>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="auth.js"></script>
+    <link rel="stylesheet" href="app-common.css">
 </head>
-<body class="text-slate-800 min-h-screen flex flex-col antialiased relative overflow-x-hidden">
+<body class="min-h-screen flex flex-col">
 
-    <header class="border-b border-[#EAE6D9] bg-[#FAF9F5]/90 backdrop-blur-sm sticky top-0 z-40 shrink-0">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center text-white font-black text-lg shadow-md shadow-amber-500/20">南</div>
-                <div>
-                    <h1 class="text-base font-bold text-slate-900 tracking-tight">南式TOEIC鬼特訓</h1>
-                    <p class="text-[10px] text-amber-600 font-semibold tracking-wider uppercase">UNIT CONTROLLER</p>
+    <!-- 固定ヘッダー（FocusLinkバーの高さに自動追従） -->
+    <header class="washi-header sticky z-40 border-b border-[#E1DCCF]" style="top: var(--fl-bar-height, 0px);">
+        <div class="max-w-6xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+            <!-- ブランド -->
+            <a href="index.html" class="flex items-center gap-2.5 shrink-0 group">
+                <span class="hanko-seal w-8 h-8 flex items-center justify-center font-mincho text-sm font-bold tracking-tight select-none">南</span>
+                <div class="leading-tight">
+                    <div class="font-mincho text-sm sm:text-base font-bold text-[#22201C] tracking-tight">南式TOEIC鬼特訓</div>
+                    <div class="text-[10px] text-[#8B8478] hidden sm:block">語彙・弱点克服ワークベンチ</div>
                 </div>
-            </div>
-            
-            <div class="flex items-center space-x-4">
-                <span class="text-xs font-mono text-slate-400 hidden sm:inline" id="global-counter-txt">Total: -- Units</span>
-                <div class="text-xs font-bold text-amber-700 bg-amber-50 px-3 py-1.5 rounded-xl border border-amber-200 hidden md:flex items-center space-x-1.5 shadow-sm">
-                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
-                    <span>群主持续更新中</span>
+            </a>
+
+            <!-- 右側ナビ・認証 -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
+                <a href="wordbook.html"
+                   class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg border border-[#E1DCCF] bg-[#FCFBF7] hover:bg-[#EFECE3] text-xs font-medium text-[#22201C] transition shrink-0">
+                    <i data-lucide="book-marked" class="w-3.5 h-3.5 text-[#9A6B2F]"></i>
+                    <span>単語帳</span>
+                    <span id="header-wordbook-count" class="font-mono-num text-[10px] px-1.5 py-0.5 rounded-full bg-[#EFECE3] text-[#57524A]">0</span>
+                </a>
+
+                <!-- 未ログイン表示（auth.js 連携） -->
+                <div id="auth-logged-out" class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="window.openLoginModal?.()"
+                            class="px-2.5 py-1.5 rounded-lg border border-[#E1DCCF] bg-[#FCFBF7] hover:bg-[#EFECE3] text-[11px] sm:text-xs font-medium text-[#57524A] transition cursor-pointer">
+                        ログイン
+                    </button>
+                    <button type="button" onclick="window.openRegisterModal?.()"
+                            class="px-2.5 py-1.5 rounded-lg bg-[#22201C] hover:bg-[#9A6B2F] text-[#FCFBF7] text-[11px] sm:text-xs font-medium transition cursor-pointer hidden sm:inline-flex">
+                        新規登録
+                    </button>
                 </div>
 
-                <div id="auth-section" class="flex items-center space-x-2 text-xs">
-                    <div id="auth-logged-out" class="flex items-center space-x-3 bg-[#FAF9F5] border border-[#EAE6D9] p-1.5 pl-3 rounded-xl shadow-xs">
-                        <div class="flex items-center space-x-1.5 pr-2 border-r border-slate-200 hidden sm:flex">
-                            <span class="relative flex h-2 w-2">
-                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-                                <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
-                            </span>
-                            <span class="text-[10px] text-slate-500 font-medium tracking-tight">
-                                建议先 <span class="text-amber-700 font-bold">Sign Up (注册)</span> 再刷题，防止进度丢失
-                            </span>
-                        </div>
-                        
-                        <!-- 将函数改为 openLoginModal，文案也可以微调更符合登录导向 -->
-                        <button onclick="openLoginModal()" class="bg-slate-900 hover:bg-amber-600 text-white font-bold px-3.5 py-1.5 rounded-lg active:scale-95 transition-all cursor-pointer text-[11px] tracking-wide shadow-xs flex items-center space-x-1">
-                            <span>🔑</span>
-                            <span>Sign In / 登录账号</span>
-                        </button>
-                    </div>
-
-                    <div id="auth-logged-in" class="hidden flex items-center space-x-2 bg-slate-900 text-white p-1 pr-2.5 rounded-xl shadow-sm">
-                        <div class="flex items-center space-x-2">
-                            <div class="w-6 h-6 rounded-lg bg-amber-500 text-slate-900 flex items-center justify-center font-black text-[11px] shadow-inner" id="user-avatar">U</div>
-                            <!-- 🔒 把原本装邮箱的 id 隐藏，旁边放个“已登录” -->
-                            <span id="user-email-display" class="hidden"></span>
-                            <span class="text-[11px] font-mono tracking-tight text-amber-300 font-bold">已登录</span>
-                        </div>
-                        <span class="text-slate-700 text-[10px] mx-0.5">|</span>
-                        <button onclick="handleLogout()" class="text-slate-400 hover:text-rose-400 text-[10px] font-medium transition-colors cursor-pointer pl-0.5">
-                            Sign Out / 登出
-                        </button>
-                    </div>
+                <!-- ログイン済み表示（auth.js 連携） -->
+                <div id="auth-logged-in" class="hidden flex items-center gap-1.5 sm:gap-2 min-w-0">
+                    <span id="user-avatar"
+                          class="w-7 h-7 rounded-full bg-[#22201C] text-[#FCFBF7] text-xs font-bold flex items-center justify-center shrink-0">U</span>
+                    <span id="user-email-display"
+                          class="text-[11px] text-[#57524A] max-w-[110px] sm:max-w-[160px] truncate hidden md:inline"></span>
+                    <button type="button" onclick="handleLogout?.()"
+                            class="px-2 py-1.5 rounded-lg border border-[#E1DCCF] bg-[#FCFBF7] hover:bg-[#F8EFEE] hover:text-[#9B3E3B] hover:border-[#E5C7C6] text-[11px] font-medium text-[#57524A] transition shrink-0 cursor-pointer">
+                        退出
+                    </button>
                 </div>
             </div>
         </div>
     </header>
 
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-8 relative z-10 items-start">
-        
-        <div class="lg:col-span-5 flex flex-col gap-4 w-full">
-            
-            <section class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-850 text-amber-400 p-3.5 rounded-2xl border border-slate-800 shadow-lg flex items-start space-x-3 shrink-0">
-                <div class="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center shrink-0 mt-0.5 animate-pulse shadow-inner">
-                    <i data-lucide="sparkles" class="w-4.5 h-4.5 text-amber-400"></i>
-                </div>
-                <div class="flex-1 space-y-1">
-                    <div class="flex items-center space-x-1.5 flex-wrap gap-y-1">
-                        <span class="bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black text-[9px] px-1.5 py-0.5 rounded-md uppercase tracking-wider shadow-xs">🔥 在日必刷</span>
-                        <h5 class="font-black text-white text-[11px] sm:text-xs tracking-tight">更适合在日中国宝宝体质的 TOEIC 突击神器</h5>
-                    </div>
-                    <p class="text-[11px] text-slate-300 font-medium leading-relaxed">
-                        鉴于 TOEIC 盛行于日韩，在日中国人常面临高质量中文备考资源匮乏的问题。本系统已收录 <span id="stat-total-questions-header" class="text-white font-black font-mono text-xs bg-slate-800 px-1.5 py-0.5 rounded border border-slate-700">--</span> 道全真题，每题配备 <strong class="text-amber-400 font-black underline decoration-amber-400/50 decoration-2 underline-offset-2">AI 智能考点解析</strong>，持续更新中，专攻华人易错考点。
-                    </p>
-                </div>
-            </section>
-            
-            <section id="statsDashboardSection" class="grid grid-cols-3 gap-2 bg-white p-3 rounded-2xl border border-[#EAE6D9] shadow-xs shrink-0">
-                <div class="bg-[#FAF9F5] p-3 rounded-xl border border-[#EAE6D9]/70 flex flex-col justify-between shadow-xs relative overflow-hidden group">
-                    <div>
-                        <span class="text-[10px] font-black text-slate-900 tracking-tight block">已完成特训</span>
-                        <span class="text-[8px] font-mono text-slate-400 uppercase font-bold tracking-wider block -mt-0.5">Completed Units</span>
-                    </div>
-                    <div class="mt-3 flex items-baseline space-x-0.5">
-                        <span class="text-2xl sm:text-3xl font-black text-slate-900 font-mono tracking-tighter" id="stat-attempted-units">0</span>
-                        <span class="text-xs text-slate-400 font-bold" id="stat-total-units-left">/ --</span>
-                    </div>
-                    <div class="absolute bottom-0 left-0 right-0 h-1 bg-slate-300/40"></div>
-                </div>
-                <div class="bg-amber-50/30 p-3 rounded-xl border border-amber-200/50 flex flex-col justify-between shadow-xs relative overflow-hidden group">
-                    <div>
-                        <span class="text-[10px] font-black text-amber-900 tracking-tight block">已完美通关</span>
-                        <span class="text-[8px] font-mono text-amber-600 uppercase font-bold tracking-wider block -mt-0.5">Perfect Cleared</span>
-                    </div>
-                    <div class="mt-3 flex items-baseline space-x-0.5">
-                        <span class="text-2xl sm:text-3xl font-black text-amber-600 font-mono tracking-tighter" id="stat-perfect-progress">0</span>
-                        <span class="text-xs text-amber-500 font-bold" id="stat-total-units-right">/ --</span>
-                    </div>
-                    <div class="absolute bottom-0 left-0 right-0 h-1 bg-amber-400/50"></div>
-                </div>
-                <div class="bg-emerald-50/20 p-3 rounded-xl border border-emerald-200/40 flex flex-col justify-between shadow-xs relative overflow-hidden group">
-                    <div>
-                        <span class="text-[10px] font-black text-emerald-950 tracking-tight block">累计答对题数</span>
-                        <span class="text-[8px] font-mono text-emerald-600 uppercase font-bold tracking-wider block -mt-0.5">Total Correct</span>
-                    </div>
-                    <div class="mt-3 flex items-baseline space-x-0.5">
-                        <span class="text-2xl sm:text-3xl font-black text-emerald-600 font-mono tracking-tighter" id="stat-correct-count">0</span>
-                        <span class="text-xs text-emerald-500 font-black">题</span>
-                    </div>
-                    <div class="absolute bottom-0 left-0 right-0 h-1 bg-emerald-400/50"></div>
-                </div>
-            </section>
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-5">
 
-            <section class="relative shrink-0">
-                <input type="text" style="position: absolute; top: -9999px; left: -9999px;" autocomplete="username" tabindex="-1" />
-                <input type="password" style="position: absolute; top: -9999px; left: -9999px;" autocomplete="current-password" tabindex="-1" />
-                
-                <div class="relative flex items-center">
-                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                        <i data-lucide="search" class="w-5 h-5"></i>
+        <!-- 3D本棚デスク & サマリー -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+            <!-- 3D本棚デスク（books.js が #deskAssetWrapper に描画） -->
+            <div class="lg:col-span-7 washi-panel washi-accent-top rounded-2xl overflow-hidden flex flex-col">
+                <div class="px-4 py-2.5 border-b border-[#E1DCCF] flex items-center justify-between gap-2 bg-[#FCFBF7]">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <i data-lucide="library" class="w-4 h-4 text-[#9A6B2F] shrink-0"></i>
+                        <h1 class="font-mincho text-sm font-bold text-[#22201C] truncate">教材デスク</h1>
                     </div>
-                    <input 
-                        type="text" 
-                        id="searchConsoleInput" 
-                        oninput="filterToeicModules()" 
-                        autocomplete="new-password"
-                        placeholder="快速检索：输入单词序号直达单元..." 
-                        class="w-full pl-11 pr-32 py-3 bg-white rounded-xl border border-[#E1DBC9] text-base text-slate-800 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/10 placeholder-slate-400 transition-all shadow-sm"
-                    >
-                    <div id="search-lock-badge" class="absolute right-3 flex items-center pointer-events-none transition-all duration-300 opacity-0 scale-75"></div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span id="desk-filter-status"
+                              class="text-[10px] font-medium text-[#57524A] bg-[#EFECE3] border border-[#E1DCCF] px-2 py-0.5 rounded-md shrink-0 whitespace-nowrap">
+                            表示中: 全ユニット
+                        </span>
+                        <button type="button" id="desk-reset-btn"
+                                class="text-[10px] font-medium text-[#8B8478] hover:text-[#22201C] underline underline-offset-2 cursor-pointer whitespace-nowrap">
+                            全表示
+                        </button>
+                    </div>
                 </div>
-            </section>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 overflow-y-auto pr-1 pb-2 transition-all duration-300 max-h-[52vh] lg:max-h-[46vh] min-h-[300px]" id="modulesGridContainer"></div>
-
-            <div id="search-empty-state" class="hidden text-center bg-white rounded-2xl border border-[#EAE6D9] border-dashed space-y-3 shadow-sm transition-all flex flex-col justify-center items-center p-6 min-h-[260px]"></div>
-            
-        </div>
-
-        <div class="lg:col-span-7 w-full flex flex-col gap-4 items-center lg:items-start h-full justify-start overflow-visible">
-            
-            <div class="w-full flex justify-center items-start overflow-visible h-[240px] sm:h-[320px] lg:h-auto">
-                <div id="deskAssetWrapper" class="scale-anchor-container w-[640px] h-[380px] bg-white rounded-[24px] border border-[#EAE6D9] shadow-sm relative overflow-hidden shrink-0 select-none">
-                    <img src="table.jpg" alt="TOEIC Data Table Dashboard" class="w-full h-full object-cover block" draggable="false">
+                <div id="deskAssetWrapper"
+                     class="relative flex-1 min-h-[225px] sm:min-h-[250px] overflow-hidden bg-gradient-to-br from-[#2B261E] via-[#3A3226] to-[#221D16]">
+                    <img src="table.jpg" alt="" aria-hidden="true"
+                         onerror="this.style.display='none';"
+                         class="absolute inset-0 w-full h-full object-cover opacity-85 pointer-events-none select-none">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#1C1812]/55 via-transparent to-[#1C1812]/15 pointer-events-none"></div>
+                    <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
+                        <span class="text-[10px] text-[#FCFBF7]/85 bg-[#22201C]/65 backdrop-blur-sm px-2 py-1 rounded-md border border-white/10">
+                            本をクリック（または Enter）して絞り込み
+                        </span>
+                    </div>
                 </div>
             </div>
 
-            <section class="bg-amber-50/40 border border-amber-200/60 rounded-2xl p-4 shadow-sm grid grid-cols-1 sm:grid-cols-12 gap-4 max-w-2xl w-full shrink-0 mt-4 lg:mt-0">
-                <div class="sm:col-span-5 flex flex-col justify-between border-b sm:border-b-0 sm:border-r border-amber-200/60 pb-3 sm:pb-0 pr-0 sm:pr-4 gap-3">
-                    <div class="space-y-1.5">
-                        <div class="flex items-center space-x-2">
-                            <div class="w-6 h-6 rounded-lg bg-amber-500 flex items-center justify-center text-white shadow-xs">
-                                <i data-lucide="megaphone" class="w-3.5 h-3.5"></i>
-                            </div>
-                            <h4 class="text-xs font-black text-slate-900 tracking-tight">南南伴你学！学搭俱乐部</h4>
-                        </div>
-                        <p class="text-[10px] text-slate-400 font-medium flex items-center flex-wrap gap-x-1">
-                            <span>群主: Minami | 博客:</span>
-                            <a href="https://minami.ac.cn/" target="_blank" class="text-amber-700 font-bold hover:text-amber-800 hover:underline inline-flex items-center space-x-0.5 transition-colors">
-                                <span>minami.ac.cn</span>
-                                <i data-lucide="external-link" class="w-2.5 h-2.5 inline"></i>
-                            </a>
-                        </p>
+            <!-- 学習サマリー -->
+            <div class="lg:col-span-5 washi-panel rounded-2xl p-4 flex flex-col justify-between gap-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="bar-chart-3" class="w-4 h-4 text-[#9A6B2F]"></i>
+                        <h2 class="font-mincho text-sm font-bold text-[#22201C]">学習状況サマリー</h2>
                     </div>
-                    
-                    <div>
-                        <div class="bg-white/95 border border-amber-200 rounded-xl p-2 flex items-center justify-between shadow-xs">
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide px-1">添加微信加群</span>
-                            <span class="text-xs font-mono font-black text-amber-700 select-all tracking-wide bg-amber-50 px-2.5 py-0.5 rounded border border-amber-200/40">nowminami</span>
+                    <button type="button" id="open-progress-tab-btn"
+                            class="text-[11px] font-medium text-[#9A6B2F] hover:text-[#22201C] inline-flex items-center gap-1 cursor-pointer">
+                        <span>履歴ビュー</span>
+                        <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2.5">
+                    <div class="rounded-xl bg-[#EFECE3]/60 border border-[#E1DCCF] p-3">
+                        <div class="text-[10px] text-[#8B8478]">累計解答数</div>
+                        <div class="mt-0.5 flex items-baseline gap-1">
+                            <span id="stat-total-answered" class="font-mono-num text-xl font-semibold text-[#22201C]">0</span>
+                            <span class="text-[10px] text-[#8B8478]">問</span>
                         </div>
                     </div>
+
+                    <div class="rounded-xl bg-[#EFF5F2] border border-[#C5DDD2] p-3">
+                        <div class="text-[10px] text-[#2E6B53]">総合正答率</div>
+                        <div class="mt-0.5 flex items-baseline gap-0.5">
+                            <span id="stat-accuracy" class="font-mono-num text-xl font-semibold text-[#2E6B53]">0</span>
+                            <span class="text-[11px] text-[#2E6B53]">%</span>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl bg-[#FCFBF7] border border-[#E1DCCF] p-3">
+                        <div class="text-[10px] text-[#8B8478]">着手ユニット</div>
+                        <div class="mt-0.5 flex items-baseline gap-1">
+                            <span id="stat-units-started" class="font-mono-num text-lg font-semibold text-[#22201C]">0</span>
+                            <span class="text-[10px] text-[#8B8478]">/ <span id="stat-units-total" class="font-mono-num">0</span></span>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl bg-[#F8EFEE] border border-[#E5C7C6] p-3">
+                        <div class="text-[10px] text-[#9B3E3B]">要復習（誤答）</div>
+                        <div class="mt-0.5 flex items-baseline gap-1">
+                            <span id="stat-mistakes" class="font-mono-num text-lg font-semibold text-[#9B3E3B]">0</span>
+                            <span class="text-[10px] text-[#9B3E3B]">件</span>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl bg-[#FAF3E3] border border-[#E8D4A2] p-3">
+                        <div class="text-[10px] text-[#9A6B2F]">途中保存あり</div>
+                        <div class="mt-0.5 flex items-baseline gap-1">
+                            <span id="stat-inprogress" class="font-mono-num text-lg font-semibold text-[#9A6B2F]">0</span>
+                            <span class="text-[10px] text-[#9A6B2F]">単元</span>
+                        </div>
+                    </div>
+
+                    <a href="wordbook.html" class="rounded-xl bg-[#FCFBF7] border border-[#E1DCCF] hover:border-[#9A6B2F] p-3 transition block">
+                        <div class="text-[10px] text-[#8B8478] flex items-center justify-between">
+                            <span>マイ単語帳</span>
+                            <i data-lucide="chevron-right" class="w-3 h-3 text-[#8B8478]"></i>
+                        </div>
+                        <div class="mt-0.5 flex items-baseline gap-1">
+                            <span id="stat-wordbook" class="font-mono-num text-lg font-semibold text-[#22201C]">0</span>
+                            <span class="text-[10px] text-[#8B8478]">語</span>
+                        </div>
+                    </a>
                 </div>
-                <div class="sm:col-span-7 flex flex-col justify-between space-y-2.5 pl-0 sm:pl-1">
-                    <p class="text-[11px] text-slate-600 leading-relaxed font-medium">
-                        👥 成员主要来自<strong>小红书</strong>，专注高效执行力与持续成长。理性互助，抱团在 <span class="text-amber-700 font-bold">IT / 英语 / 会计 / 投资</span> 等硬核跨界领域全速推进！
-                    </p>
-                    
-                    <div class="flex flex-wrap gap-1.5 text-[9px] text-amber-700 font-bold pt-0.5">
-                        <span class="bg-amber-100/60 px-2 py-0.5 rounded flex items-center space-x-0.5">💻 <span>IT 架构 · 云原生</span></span>
-                        <span class="bg-amber-100/60 px-2 py-0.5 rounded flex items-center space-x-0.5">💡 <span>定期分享答疑</span></span>
-                        <span class="bg-amber-100/60 px-2 py-0.5 rounded flex items-center space-x-0.5">💬 <span>免费人生咨询</span></span>
+
+                <div class="text-[11px] text-[#8B8478] flex items-center justify-between pt-1 border-t border-[#E1DCCF]/70">
+                    <span>累計復習回数: <strong id="stat-reviews" class="font-mono-num text-[#57524A]">0</strong> 回</span>
+                    <span class="text-[10px]">未ログイン時は3単元まで体験可</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 履歴モード専用：セクション別進捗パネル -->
+        <section id="stats-panel" class="hidden washi-panel rounded-2xl p-4 sm:p-5 fade-in-soft">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="activity" class="w-4 h-4 text-[#9A6B2F]"></i>
+                    <h2 class="font-mincho text-sm font-bold text-[#22201C]">セクション別 進捗レポート</h2>
+                </div>
+                <span class="text-[10px] text-[#8B8478]">※ 学習データがある単元を中心に集計</span>
+            </div>
+            <div id="progress-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </section>
+
+        <!-- 教材タブ・検索・絞り込み -->
+        <section id="modules-section" class="space-y-3 scroll-mt-20">
+            <div class="washi-panel rounded-2xl p-3.5 sm:p-4 space-y-3">
+                <!-- 上段：教材クイックチップ + 検索バー -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div id="book-quick-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+                    <div class="relative w-full md:w-72 shrink-0">
+                        <i data-lucide="search" class="w-4 h-4 text-[#8B8478] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input id="searchConsoleInput" type="search" autocomplete="off"
+                               placeholder="単元・語番号・補①・難語 で検索..."
+                               class="w-full pl-9 pr-8 py-2 rounded-xl border border-[#E1DCCF] bg-[#F6F3EC] text-xs text-[#22201C] placeholder:text-[#8B8478] focus:bg-[#FCFBF7] transition">
+                        <button type="button" id="search-clear-btn" aria-label="検索をクリア"
+                                class="hidden absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-md text-[#8B8478] hover:text-[#22201C] hover:bg-[#EFECE3] cursor-pointer">
+                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                        </button>
                     </div>
                 </div>
-            </section>
-        </div>
-        
+
+                <!-- 下段：セクションフィルタ & ステータスフィルタ -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-[#E1DCCF]/70">
+                    <div id="section-filter-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+                    <div id="status-filter-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0"></div>
+                </div>
+
+                <!-- 現在のフィルタ状態・件数 -->
+                <div class="flex items-center justify-between gap-2 pt-1 text-[11px] text-[#57524A]">
+                    <div id="active-filter-banner" class="flex items-center gap-2 min-w-0">
+                        <span id="result-count-label" class="font-medium text-[#22201C] truncate">0 ユニット</span>
+                        <span id="result-questions-label" class="text-[10px] text-[#8B8478] shrink-0"></span>
+                    </div>
+                    <button type="button" id="reset-all-filters-btn"
+                            class="hidden text-[11px] font-medium text-[#A63D36] hover:underline underline-offset-2 shrink-0 cursor-pointer">
+                        条件をリセット
+                    </button>
+                </div>
+            </div>
+
+            <!-- ユニットカード一覧 -->
+            <div id="modules-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </section>
     </main>
 
-    <footer class="border-t border-[#EAE6D9] bg-[#F3EFE3]/30 py-3 text-center text-[10px] text-slate-400 tracking-wide font-mono relative z-10 shrink-0">
-        Southern Ghost TOEIC Platform Engine • Powered by config.js URL Router
+    <footer class="max-w-6xl w-full mx-auto px-4 py-6 text-center text-[11px] text-[#8B8478]">
+        南式TOEIC鬼特訓 — 学習記録はこのブラウザに自動保存されます。ログインするとクラウド同期が有効になります。
     </footer>
 
-    <div id="login-modal" class="hidden fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center z-50 p-4">
-        <form onsubmit="event.preventDefault();" class="bg-[#FAF9F5] border border-[#EAE6D9] p-6 rounded-2xl w-full max-w-sm shadow-2xl text-slate-800 relative">
-            <h3 class="text-base font-bold mb-1 text-center text-slate-900 flex items-center justify-center gap-1.5">
-                🔑 <span id="auth-modal-title">Sign In (登录已有账号)</span>
-            </h3>
-            <p id="auth-modal-desc" class="text-[11px] text-slate-500 text-center mb-4 leading-normal">
-                Sign in to activate your cloud sync space and protect your training data.<br>
-                <span class="text-amber-700 font-medium">请先登录以激活云端同步，防止刷题进度丢失。</span>
+    <!-- モバイル向けトップへ戻るボタン（無効クラス /92 を .sumi-fab で置換） -->
+    <button type="button" id="mobile-top-btn" aria-label="ページ上部へ戻る"
+            class="sumi-fab fixed right-4 bottom-5 z-30 w-10 h-10 rounded-full text-[#FCFBF7] shadow-lg flex items-center justify-center opacity-0 pointer-events-none translate-y-2 transition-all duration-200 cursor-pointer">
+        <i data-lucide="arrow-up" class="w-4 h-4"></i>
+    </button>
+
+    <!-- ログイン／登録／パスワード再設定モーダル（auth.js 必須ID準拠） -->
+    <div id="login-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title"
+         class="hidden fixed inset-0 z-50 bg-[#22201C]/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="washi-panel washi-accent-top rounded-2xl w-full max-w-sm p-5 relative fade-in-soft">
+            <button type="button" onclick="window.closeLoginModal?.()" aria-label="閉じる"
+                    class="absolute right-3 top-3 p-1.5 rounded-lg text-[#8B8478] hover:text-[#22201C] hover:bg-[#EFECE3] cursor-pointer">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <div class="flex items-center gap-2 mb-2 pr-6">
+                <span class="hanko-seal w-6 h-6 flex items-center justify-center font-mincho text-xs font-bold shrink-0">南</span>
+                <h2 id="auth-modal-title" class="font-mincho text-base font-bold text-[#22201C]">Sign In (ログイン)</h2>
+            </div>
+            <p id="auth-modal-desc" class="text-[11px] text-[#57524A] leading-relaxed mb-4">
+                メールアドレスとパスワードを入力してクラウド同期を有効にします。
             </p>
-            
-            <input type="email" id="modal-email" placeholder="Email Address (邮箱地址)" class="w-full p-2.5 bg-white border border-[#E1DBC9] rounded-xl mb-2 text-xs focus:outline-none focus:border-amber-500 text-slate-800 font-medium">
-            
-            <div class="w-full relative mb-4">
-                <input type="password" id="modal-password" placeholder="Password (请输入密码)" class="w-full p-2.5 bg-white border border-[#E1DBC9] rounded-xl text-xs focus:outline-none focus:border-amber-500 text-slate-800 font-medium">
-                <!-- 登录模式下展示忘记密码按钮 -->
-                <button id="auth-forgot-btn" onclick="switchToForgotMode()" class="absolute right-3 top-2.5 text-[10px] text-slate-400 hover:text-amber-700 font-semibold tracking-tight transition-colors cursor-pointer">
-                    Forgot? / 忘记密码
+
+            <form class="space-y-3" onsubmit="event.preventDefault(); document.getElementById('auth-submit-btn')?.click();">
+                <input id="modal-email" type="email" autocomplete="email" placeholder="Email (メールアドレス)"
+                       class="w-full px-3 py-2.5 rounded-xl border border-[#E1DCCF] bg-[#F6F3EC] text-xs text-[#22201C] focus:bg-[#FCFBF7] transition">
+                <input id="modal-password" type="password" autocomplete="current-password" placeholder="Password (パスワード)"
+                       class="w-full px-3 py-2.5 rounded-xl border border-[#E1DCCF] bg-[#F6F3EC] text-xs text-[#22201C] focus:bg-[#FCFBF7] transition">
+
+                <div class="flex justify-end">
+                    <button type="button" id="auth-forgot-btn" onclick="window.switchToForgotMode?.()"
+                            class="text-[11px] text-[#9A6B2F] hover:underline cursor-pointer">
+                        パスワードをお忘れですか？
+                    </button>
+                </div>
+
+                <button type="button" id="auth-submit-btn" onclick="window.submitAuth?.('login')"
+                        class="w-full bg-slate-900 text-white py-2.5 rounded-xl font-bold hover:bg-amber-600 transition text-xs cursor-pointer shadow-sm">
+                    Sign In (立即登录)
+                </button>
+            </form>
+
+            <div class="mt-4 pt-3 border-t border-[#E1DCCF] text-center text-[11px] text-[#57524A]">
+                <span id="auth-switch-text">初めての方ですか？</span>
+                <button type="button" id="auth-switch-btn" onclick="window.toggleAuthMode?.()"
+                        class="ml-1 font-semibold text-[#9A6B2F] hover:underline cursor-pointer">
+                    新規登録へ
                 </button>
             </div>
-            
-            <!-- 核心：默认提交动作改为 'login' -->
-            <button id="auth-submit-btn" onclick="submitAuth('login')" class="w-full bg-slate-900 text-white py-2.5 rounded-xl font-bold hover:bg-amber-600 transition text-xs cursor-pointer shadow-sm text-center block">
-                Sign In & Sync (立即登录并同步)
-            </button>
-            
-            <div class="mt-4 pt-3 border-t border-slate-200/60 flex flex-col items-center gap-2">
-                <p class="text-[11px] text-slate-500 text-center">
-                    <span id="auth-switch-text">Don't have an account? (还没有账号？)</span>
-                    <!-- 这里的切换按钮依然保留，方便用户随时切去注册 -->
-                    <button id="auth-switch-btn" onclick="toggleAuthMode()" class="text-amber-700 font-bold hover:underline ml-1 cursor-pointer">Sign Up (去注册)</button>
-                </p>
-                <button type="button" onclick="closeLoginModal()" class="text-slate-400 text-[10px] mt-1 hover:text-slate-600 transition cursor-pointer">Keep Local & Close (暂不登录)</button>
-            </div>
-        </form>
+        </div>
     </div>
+
+    <!-- 共通アラート／確認モーダル（app-common.js 必須ID準拠） -->
+    <div id="custom-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+         class="hidden fixed inset-0 z-50 bg-[#22201C]/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="washi-panel rounded-2xl w-full max-w-sm p-5 fade-in-soft">
+            <div class="flex items-start gap-2.5">
+                <div id="modal-icon-container" class="mt-0.5 shrink-0"></div>
+                <div class="min-w-0 flex-1">
+                    <h3 id="modal-title" class="font-mincho text-sm font-bold text-[#22201C]">お知らせ</h3>
+                    <p id="modal-message" class="mt-1.5 text-xs text-[#57524A] leading-relaxed whitespace-pre-line"></p>
+                </div>
+            </div>
+            <div class="mt-5 flex justify-end gap-2">
+                <button type="button" id="modal-cancel-btn"
+                        class="hidden px-3.5 py-2 rounded-xl border border-[#E1DCCF] bg-[#FCFBF7] hover:bg-[#EFECE3] text-xs font-medium text-[#57524A] cursor-pointer">
+                    キャンセル
+                </button>
+                <button type="button" id="modal-confirm-btn"
+                        class="px-4 py-2 rounded-xl bg-[#22201C] hover:bg-[#9A6B2F] text-xs font-medium text-[#FCFBF7] cursor-pointer">
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 依存スクリプト（読み込み順に注意） -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="unit-meta.js"></script>
+    <script src="app-common.js"></script>
+    <script src="books.js"></script>
+    <script src="auth.js"></script>
+    <!-- 外部バー利用時はそのまま維持（未配置ならコメントアウト可） -->
+    <script src="focuslink-bar.js" defer></script>
+
     <script>
-        let localConfigRegistry = [];
-        let currentBookFilter = 'progress'; 
+        (function () {
+            'use strict';
 
-        document.addEventListener('DOMContentLoaded', () => {
-            if (typeof toeicModulesConfig === 'undefined') {
-                console.error("Router Core Error: 'toeicModulesConfig' missing.");
-                return;
+            const C = window.MinamiCommon;
+            const UM = window.UnitMeta;
+
+            let currentBookFilter = 'all';
+            let currentSectionFilter = 'all';
+            let currentStatusFilter = 'all';
+            let lastFilterChangeAt = 0;
+
+            const STATUS_OPTIONS = [
+                { key: 'all', label: '全状態' },
+                { key: 'unstarted', label: '未着手' },
+                { key: 'inprogress', label: '途中あり' },
+                { key: 'mistakes', label: '誤答あり' },
+                { key: 'completed', label: '学習済' }
+            ];
+
+            function getModules() {
+                return (typeof toeicModulesConfig !== 'undefined' && Array.isArray(toeicModulesConfig))
+                    ? toeicModulesConfig
+                    : [];
             }
-            localConfigRegistry = [...toeicModulesConfig];
-            
-            handleMobileScale();
-            window.addEventListener('resize', handleMobileScale);
-            
-            // 🛠️ 核心修改：检测 URL 中是否带有返回的书本参数，如果有则直接锁定，否则走默认的 progress
-            const urlParams = new URLSearchParams(window.location.search);
-            const returnBook = urlParams.get('book');
-            if (returnBook) {
-                window.setBookFilter(returnBook);
-            } else {
-                window.setBookFilter('progress');
+
+            function getBooksDataset() {
+                return (typeof my3DBooksDataset !== 'undefined' && Array.isArray(my3DBooksDataset))
+                    ? my3DBooksDataset
+                    : [];
             }
-        });
 
-        function handleMobileScale() {
-            const container = document.getElementById('deskAssetWrapper');
-            if (!container || window.innerWidth >= 1024) {
-                if(container) container.style.transform = '';
-                return;
+            function getBookLabel(bookId) {
+                if (bookId === 'all') return '全ユニット';
+                if (bookId === 'progress') return '学習履歴';
+                const found = getBooksDataset().find((b) => b && b.bookId === bookId);
+                return found ? found.title : bookId;
             }
-            const availableWidth = window.innerWidth - 48; 
-            const scaleRatio = availableWidth / 640; 
-            container.style.transform = `scale(${scaleRatio})`;
-            container.parentElement.style.height = `${380 * scaleRatio}px`;
-        }
 
-        function calculateAndRenderStats() {
-            let perfectUnitsCount = 0;
-            let attemptedUnitsCount = 0;
-            let globalTotalCorrect = 0;
+            function getUnitStats(unit) {
+                const total = C.getStoredInt('toeic_total_' + unit);
+                const rawCorrect = C.getStoredInt('toeic_correct_' + unit);
+                const correct = total > 0 ? Math.min(rawCorrect, total) : 0;
+                const reviews = C.getStoredInt('toeic_review_count_' + unit);
+                const inProgress = C.getInProgressCount(unit);
+                const mistakes = C.getMistakeCount(unit);
+                const accuracy = total > 0 ? Math.round((correct / total) * 100) : null;
+                const hasHistory = total > 0 || inProgress > 0 || mistakes > 0 || reviews > 0;
+                return { total, correct, reviews, inProgress, mistakes, accuracy, hasHistory };
+            }
 
-            localConfigRegistry.forEach(mod => {
-                const total = parseInt(localStorage.getItem(`toeic_total_${mod.unit}`) || '0', 10);
-                const correct = parseInt(localStorage.getItem(`toeic_correct_${mod.unit}`) || '0', 10);
-
-                if (total > 0) {
-                    attemptedUnitsCount++;
-                    globalTotalCorrect += correct;
-                    if (correct === total) perfectUnitsCount++;
+            function getTypeBadgeLabel(normType) {
+                if (!normType || normType === 'standard') return '標準';
+                if (normType.startsWith('supplement')) {
+                    const num = normType.replace('supplement', '');
+                    return `補${num}`;
                 }
-            });
-
-            document.getElementById('stat-attempted-units').textContent = attemptedUnitsCount;
-            document.getElementById('stat-perfect-progress').textContent = perfectUnitsCount;
-            document.getElementById('stat-correct-count').textContent = globalTotalCorrect;
-            
-            const totalCount = localConfigRegistry.length;
-            document.getElementById('stat-total-units-left').textContent = `/ ${totalCount}`;
-            document.getElementById('stat-total-units-right').textContent = `/ ${totalCount}`;
-            
-            const maxId = localConfigRegistry.length > 0 ? Math.max(...localConfigRegistry.map(mod => mod.id)) : 0;
-            const totalQuestions = maxId * 18;
-            document.getElementById('stat-total-questions-header').textContent = totalQuestions.toLocaleString();
-        }
-
-        function renderConsoleGrid(modulesList) {
-            const container = document.getElementById('modulesGridContainer');
-            const emptyState = document.getElementById('search-empty-state');
-            const counterText = document.getElementById('global-counter-txt');
-            
-            if (!container) return;
-            container.innerHTML = '';
-            counterText.textContent = `Total: ${modulesList.length} Units`;
-
-            if (modulesList.length === 0) {
-                container.classList.add('hidden');
-                emptyState.classList.remove('hidden');
-                
-                if (currentBookFilter === 'progress') {
-                    emptyState.innerHTML = `
-                        <div class="w-10 h-10 bg-amber-50 text-amber-500 border border-amber-200 rounded-full flex items-center justify-center mx-auto animate-pulse shadow-xs">
-                            <i data-lucide="history" class="w-5 h-5"></i>
-                        </div>
-                        <h4 class="text-xs font-black text-slate-800 tracking-tight mt-3">还没有生成过特训历史</h4>
-                        <p class="text-[11px] text-slate-500 px-6 leading-relaxed font-medium mt-1">
-                            你目前尚未开启 any 单元的魔鬼特训！快去<strong class="text-amber-700">双击单本书籍</strong>或者空白处解锁全量章节吧！🔥
-                        </p>
-                    `;
-                } else {
-                    emptyState.innerHTML = `
-                        <div class="w-10 h-10 bg-[#FAF9F5] text-slate-400 rounded-full flex items-center justify-center mx-auto border border-dashed border-[#EAE6D9]">
-                            <i data-lucide="alert-circle" class="w-5 h-5"></i>
-                        </div>
-                        <h4 class="text-xs font-bold text-slate-700 mt-3">未找到相关特训单元</h4>
-                        <p class="text-[11px] text-slate-400 mt-1">该书籍中未检索到此序列单元。</p>
-                    `;
-                }
-                if (typeof lucide !== 'undefined') { lucide.createIcons(); }
-                return;
+                return normType;
             }
 
-            container.classList.remove('hidden');
-            emptyState.classList.add('hidden');
+            function renderBookQuickChips() {
+                const container = document.getElementById('book-quick-chips');
+                if (!container) return;
 
-            modulesList.forEach(mod => {
-                const cardAnchor = document.createElement('a');
-                const total = parseInt(localStorage.getItem(`toeic_total_${mod.unit}`) || '0', 10);
-                const correct = parseInt(localStorage.getItem(`toeic_correct_${mod.unit}`) || '0', 10);
-                
-                // 🌟 1. 安全读取在测试页成功存下的复习次数
-                const reviews = parseInt(localStorage.getItem(`toeic_review_count_${mod.unit}`) || '0', 10);
-                
-                cardAnchor.href = "javascript:void(0);";
-                cardAnchor.onclick = (e) => {
-                    e.preventDefault();
-                    if (typeof window.checkAuthPermission === 'function') {
-                        if (window.checkAuthPermission(mod.unit)) {
-                            window.location.href = `test.html?unit=${encodeURIComponent(mod.unit)}&book=${encodeURIComponent(mod.book)}`;
-                        }
+                const books = getBooksDataset().filter(
+                    (b) => b && b.enabled !== false && b.bookId && b.bookId !== 'progress' && b.bookId !== 'all'
+                );
+
+                const items = [
+                    { bookId: 'all', label: 'すべて' },
+                    ...books.map((b) => ({ bookId: b.bookId, label: b.title })),
+                    { bookId: 'progress', label: '学習履歴' }
+                ];
+
+                container.innerHTML = items.map((item) => {
+                    const active = currentBookFilter === item.bookId;
+                    const cls = active
+                        ? 'bg-[#22201C] text-[#FCFBF7] border-[#22201C]'
+                        : 'bg-[#FCFBF7] text-[#57524A] border-[#E1DCCF] hover:bg-[#EFECE3]';
+                    return `<button type="button" data-book-chip="${C.escapeHtml(item.bookId)}"
+                                class="px-3 py-1.5 rounded-xl border text-xs font-medium whitespace-nowrap shrink-0 transition cursor-pointer ${cls}">
+                                ${C.escapeHtml(item.label)}
+                            </button>`;
+                }).join('');
+
+                container.querySelectorAll('[data-book-chip]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        window.setBookFilter(btn.dataset.bookChip, { fromChip: true });
+                    });
+                });
+            }
+
+            function renderSectionFilterChips() {
+                const container = document.getElementById('section-filter-chips');
+                if (!container) return;
+
+                const modules = getModules();
+                const bookScoped = (currentBookFilter === 'all' || currentBookFilter === 'progress')
+                    ? modules
+                    : modules.filter((m) => m.book === currentBookFilter);
+
+                const seen = new Map();
+                let hasSupp = false;
+                bookScoped.forEach((m) => {
+                    const meta = UM.getSectionMeta(m);
+                    if (!seen.has(meta.key)) seen.set(meta.key, meta.label);
+                    if (UM.getNormalizedType(m).startsWith('supplement')) hasSupp = true;
+                });
+
+                const chips = [{ key: 'all', label: '全セクション' }];
+                seen.forEach((label, key) => chips.push({ key, label }));
+                if (hasSupp) {
+                    chips.push({ key: '__standard__', label: '標準のみ' });
+                    chips.push({ key: '__supplement__', label: '補充のみ' });
+                }
+
+                if (currentSectionFilter !== 'all' && !chips.some((c) => c.key === currentSectionFilter)) {
+                    currentSectionFilter = 'all';
+                }
+
+                container.innerHTML = chips.map((chip) => {
+                    const active = currentSectionFilter === chip.key;
+                    const cls = active
+                        ? 'bg-[#FAF3E3] text-[#9A6B2F] border-[#E8D4A2] font-semibold'
+                        : 'bg-[#FCFBF7] text-[#57524A] border-[#E1DCCF] hover:bg-[#EFECE3]';
+                    return `<button type="button" data-section-chip="${C.escapeHtml(chip.key)}"
+                                class="px-2.5 py-1 rounded-lg border text-[11px] whitespace-nowrap shrink-0 transition cursor-pointer ${cls}">
+                                ${C.escapeHtml(chip.label)}
+                            </button>`;
+                }).join('');
+
+                container.querySelectorAll('[data-section-chip]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        currentSectionFilter = btn.dataset.sectionChip;
+                        renderSectionFilterChips();
+                        window.filterToeicModules();
+                    });
+                });
+            }
+
+            function renderStatusFilterChips() {
+                const container = document.getElementById('status-filter-chips');
+                if (!container) return;
+
+                container.innerHTML = STATUS_OPTIONS.map((opt) => {
+                    const active = currentStatusFilter === opt.key;
+                    let cls = 'bg-[#FCFBF7] text-[#57524A] border-[#E1DCCF] hover:bg-[#EFECE3]';
+                    if (active) {
+                        if (opt.key === 'mistakes') cls = 'bg-[#F8EFEE] text-[#9B3E3B] border-[#E5C7C6] font-semibold';
+                        else if (opt.key === 'inprogress') cls = 'bg-[#FAF3E3] text-[#9A6B2F] border-[#E8D4A2] font-semibold';
+                        else if (opt.key === 'completed') cls = 'bg-[#EFF5F2] text-[#2E6B53] border-[#C5DDD2] font-semibold';
+                        else cls = 'bg-[#EFECE3] text-[#22201C] border-[#C2B8A4] font-semibold';
+                    }
+                    return `<button type="button" data-status-chip="${opt.key}"
+                                class="px-2.5 py-1 rounded-lg border text-[11px] whitespace-nowrap shrink-0 transition cursor-pointer ${cls}">
+                                ${C.escapeHtml(opt.label)}
+                            </button>`;
+                }).join('');
+
+                container.querySelectorAll('[data-status-chip]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        currentStatusFilter = btn.dataset.statusChip;
+                        renderStatusFilterChips();
+                        window.filterToeicModules();
+                    });
+                });
+            }
+
+            function updateActiveFilterBanner() {
+                const deskStatus = document.getElementById('desk-filter-status');
+                const bookLabel = getBookLabel(currentBookFilter);
+
+                if (deskStatus) {
+                    if (currentStatusFilter === 'inprogress') {
+                        deskStatus.textContent = '表示中: 途中あり';
+                        deskStatus.className = 'text-[10px] font-medium text-[#9A6B2F] bg-[#FAF3E3] border border-[#E8D4A2] px-2 py-0.5 rounded-md shrink-0 whitespace-nowrap';
+                    } else if (currentStatusFilter === 'mistakes') {
+                        deskStatus.textContent = '表示中: 誤答あり';
+                        deskStatus.className = 'text-[10px] font-medium text-[#9B3E3B] bg-[#F8EFEE] border border-[#E5C7C6] px-2 py-0.5 rounded-md shrink-0 whitespace-nowrap';
+                    } else if (currentBookFilter === 'progress') {
+                        deskStatus.textContent = '表示中: 学習履歴';
+                        deskStatus.className = 'text-[10px] font-medium text-[#57524A] bg-[#EFECE3] border border-[#E1DCCF] px-2 py-0.5 rounded-md shrink-0 whitespace-nowrap';
+                    } else if (currentBookFilter === 'all') {
+                        deskStatus.textContent = '表示中: 全ユニット';
+                        deskStatus.className = 'text-[10px] font-medium text-[#57524A] bg-[#EFECE3] border border-[#E1DCCF] px-2 py-0.5 rounded-md shrink-0 whitespace-nowrap';
                     } else {
-                        window.location.href = `test.html?unit=${encodeURIComponent(mod.unit)}&book=${encodeURIComponent(mod.book)}`;
+                        deskStatus.textContent = `選択中: ${bookLabel}`;
+                        deskStatus.className = 'text-[10px] font-medium text-[#9A6B2F] bg-[#FAF3E3] border border-[#E8D4A2] px-2 py-0.5 rounded-md shrink-0 whitespace-nowrap';
                     }
+                }
+
+                const searchVal = (document.getElementById('searchConsoleInput')?.value || '').trim();
+                const isFiltered = currentBookFilter !== 'all'
+                    || currentSectionFilter !== 'all'
+                    || currentStatusFilter !== 'all'
+                    || Boolean(searchVal);
+
+                const resetBtn = document.getElementById('reset-all-filters-btn');
+                if (resetBtn) resetBtn.classList.toggle('hidden', !isFiltered);
+
+                const clearBtn = document.getElementById('search-clear-btn');
+                if (clearBtn) clearBtn.classList.toggle('hidden', !searchVal);
+            }
+
+            window.calculateAndRenderStats = function () {
+                const modules = getModules();
+                let sumTotal = 0;
+                let sumCorrect = 0;
+                let sumReviews = 0;
+                let sumMistakes = 0;
+                let unitsStarted = 0;
+                let unitsInProgress = 0;
+
+                const sectionMap = new Map();
+
+                modules.forEach((mod) => {
+                    const st = getUnitStats(mod.unit);
+                    sumTotal += st.total;
+                    sumCorrect += st.correct;
+                    sumReviews += st.reviews;
+                    sumMistakes += st.mistakes;
+                    if (st.total > 0 || st.inProgress > 0) unitsStarted++;
+                    if (st.inProgress > 0) unitsInProgress++;
+
+                    const secMeta = UM.getSectionMeta(mod);
+                    if (!sectionMap.has(secMeta.key)) {
+                        sectionMap.set(secMeta.key, {
+                            label: secMeta.label,
+                            badgeClass: secMeta.badgeClass,
+                            units: 0,
+                            started: 0,
+                            total: 0,
+                            correct: 0,
+                            mistakes: 0
+                        });
+                    }
+                    const bucket = sectionMap.get(secMeta.key);
+                    bucket.units++;
+                    if (st.total > 0 || st.inProgress > 0) bucket.started++;
+                    bucket.total += st.total;
+                    bucket.correct += st.correct;
+                    bucket.mistakes += st.mistakes;
+                });
+
+                const overallAcc = sumTotal > 0 ? Math.min(100, Math.round((sumCorrect / sumTotal) * 100)) : 0;
+                const wbCount = C.getWordbookCount();
+
+                const setText = (id, val) => {
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = String(val);
                 };
-                
-                let stateBadgeHtml = "";
-                let isPerfect = (total > 0 && correct >= total);
 
-                let scoreText = "";
-                let scoreBg = "";
-                if (mod.section === 'score600') { scoreText = "600分"; scoreBg = "bg-emerald-50 text-emerald-700 border-emerald-200"; }
-                else if (mod.section === 'score730') { scoreText = "730分"; scoreBg = "bg-blue-50 text-blue-700 border-blue-200"; }
-                else if (mod.section === 'score860') { scoreText = "860分"; scoreBg = "bg-orange-50 text-amber-700 border-amber-200"; }
-                else if (mod.section === 'score990') { scoreText = "990分"; scoreBg = "bg-purple-50 text-purple-700 border-purple-200"; }
-                
-                // 🌟 2. 提取复习文本小后缀
-                let reviewText = reviews > 0 ? ` · 复习 ${reviews} 次` : "";
+                setText('stat-total-answered', sumTotal);
+                setText('stat-accuracy', overallAcc);
+                setText('stat-units-started', unitsStarted);
+                setText('stat-units-total', modules.length);
+                setText('stat-inprogress', unitsInProgress);
+                setText('stat-mistakes', sumMistakes);
+                setText('stat-reviews', sumReviews);
+                setText('stat-wordbook', wbCount);
+                setText('header-wordbook-count', wbCount);
 
-                // 🌟 3. 三态独立平级判定
-                if (total === 0) {
-                    if (mod.type === 'standard') {
-                        stateBadgeHtml = `<span class="text-[9px] font-black tracking-wide ${scoreBg} px-1.5 py-0.5 rounded border">${scoreText}</span>`;
-                    } else if (mod.type && mod.type.startsWith('supplement')) {
-                        stateBadgeHtml = `<span class="text-[9px] font-black tracking-wide bg-rose-50 text-rose-600 px-1.5 py-0.5 rounded border border-rose-200/60">${scoreText}·补</span>`;
-                    }
-                } else if (isPerfect) {
-                    stateBadgeHtml = `<span class="text-[9px] font-black tracking-wide bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded border border-amber-400 shadow-sm flex items-center space-x-0.5"><span>🏆</span> <span>已通过${reviewText}</span></span>`;
-                } else {
-                    stateBadgeHtml = `<span class="text-[9px] font-black tracking-wide bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded border border-emerald-300 flex items-center space-x-0.5"><span>✓</span> <span>已特训${reviewText}</span></span>`;
+                const breakdownEl = document.getElementById('progress-breakdown');
+                if (breakdownEl) {
+                    const cards = [];
+                    sectionMap.forEach((b) => {
+                        const pct = b.units > 0 ? Math.round((b.started / b.units) * 100) : 0;
+                        const acc = b.total > 0 ? Math.min(100, Math.round((b.correct / b.total) * 100)) : null;
+                        cards.push(`
+                            <div class="rounded-xl border border-[#E1DCCF] bg-[#F6F3EC]/60 p-3 space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md border ${C.escapeHtml(b.badgeClass)}">${C.escapeHtml(b.label)}</span>
+                                    <span class="font-mono-num text-[11px] text-[#57524A]">${b.started} / ${b.units} 単元</span>
+                                </div>
+                                <div class="h-1.5 rounded-full bg-[#E1DCCF] overflow-hidden">
+                                    <div class="h-full bg-[#9A6B2F] rounded-full transition-all" style="width: ${pct}%"></div>
+                                </div>
+                                <div class="flex items-center justify-between text-[10px] text-[#8B8478]">
+                                    <span>正答率: <strong class="font-mono-num text-[#22201C]">${acc === null ? '—' : acc + '%'}</strong></span>
+                                    <span>誤答: <strong class="font-mono-num ${b.mistakes > 0 ? 'text-[#9B3E3B]' : 'text-[#57524A]'}">${b.mistakes}</strong> 件</span>
+                                </div>
+                            </div>
+                        `);
+                    });
+                    breakdownEl.innerHTML = cards.join('');
+                }
+            };
+
+            window.setBookFilter = function (bookId, options = {}) {
+                const nextBook = bookId || 'all';
+                const fromChip = Boolean(options.fromChip);
+                const shouldScrollMobile = Boolean(options.fromUserClick);
+
+                currentBookFilter = nextBook;
+                lastFilterChangeAt = Date.now();
+
+                if (typeof window.syncBookVisuals === 'function') {
+                    window.syncBookVisuals(nextBook);
                 }
 
-                const bookMeta = (typeof my3DBooksDataset !== 'undefined') ? my3DBooksDataset.find(b => b.bookId === mod.book) : null;
-                const themeClass = isPerfect ? "border-amber-300 hover:border-amber-500 bg-amber-50/5 shadow-sm" : (bookMeta?.cardTheme || "border-[#EAE6D9] bg-white hover:border-amber-400 hover:shadow-md");
-                const dotColor = isPerfect ? "bg-amber-500 shadow-amber-500/50" : (total > 0 ? "bg-emerald-500" : (bookMeta?.dotColor || "bg-slate-400 shadow-slate-400/50"));
-
-                cardAnchor.className = `${themeClass} p-3 sm:p-4 rounded-xl border bg-white active:scale-[0.98] transition-all flex items-center justify-between group cursor-pointer`;
-                cardAnchor.innerHTML = `
-                    <div class="flex flex-col min-w-0 pr-1 py-0.5 w-full">
-                        <div class="flex items-center space-x-1 flex-wrap gap-y-0.5">
-                            ${stateBadgeHtml}
-                            <span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span>
-                            <span class="text-[9px] font-mono font-black text-slate-500 bg-slate-200/60 px-1 rounded border border-slate-300/40 uppercase tracking-tighter">ID: ${mod.id}</span>
-                        </div>
-                        <span class="text-sm font-black text-slate-700 group-hover:text-amber-600 transition-colors block break-words leading-tight mt-1.5 tracking-tight">${mod.title}</span>
-                    </div>
-                    <div class="w-6 h-6 rounded-md bg-[#F3EFE3] group-hover:bg-amber-50 flex items-center justify-center shrink-0 transition-colors">
-                        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-amber-600 transform group-hover:translate-x-0.5 transition-all"></i>
-                    </div>
-                `;
-                container.appendChild(cardAnchor);
-            });
-
-            if (typeof lucide !== 'undefined') { lucide.createIcons(); }
-        }
-        function filterToeicModules() {
-            const query = document.getElementById('searchConsoleInput').value.trim();
-            const filtered = localConfigRegistry.filter(mod => {
-                const total = parseInt(localStorage.getItem(`toeic_total_${mod.unit}`) || '0', 10);
-                if (currentBookFilter === 'progress' && total === 0) return false;
-                if (currentBookFilter !== 'all' && currentBookFilter !== 'progress' && mod.book !== currentBookFilter) return false;
-                if (!query) return true;
-                
-                if (/^\d+$/.test(query)) {
-                    const targetNum = parseInt(query, 10);
-                    const rangeRegex = /(\d+)\s*[-–—]\s*(\d+)/g;
-                    let match;
-                    
-                    while ((match = rangeRegex.exec(mod.title)) !== null) {
-                        if (targetNum >= parseInt(match[1], 10) && targetNum <= parseInt(match[2], 10)) return true;
-                    }
-                    rangeRegex.lastIndex = 0;
-                    while ((match = rangeRegex.exec(mod.unit)) !== null) {
-                        if (targetNum >= parseInt(match[1], 10) && targetNum <= parseInt(match[2], 10)) return true;
-                    }
-                    
-                    const singleNumRegex = /\d+/g;
-                    let numMatch;
-                    while ((numMatch = singleNumRegex.exec(mod.title)) !== null) {
-                        if (parseInt(numMatch[0], 10) === targetNum) return true;
-                    }
-                    singleNumRegex.lastIndex = 0;
-                    while ((numMatch = singleNumRegex.exec(mod.unit)) !== null) {
-                        if (parseInt(numMatch[0], 10) === targetNum) return true;
-                    }
-                    return false; 
+                const statsPanel = document.getElementById('stats-panel');
+                if (statsPanel) {
+                    statsPanel.classList.toggle('hidden', nextBook !== 'progress');
                 }
-                return mod.title.includes(query) || mod.unit.includes(query);
-            });
-            renderConsoleGrid(filtered);
-        }
 
-        window.setBookFilter = function(bookId) {
-            currentBookFilter = bookId;
-            const statsPanel = document.getElementById('statsDashboardSection');
-            const gridContainer = document.getElementById('modulesGridContainer');
-            
-            if (bookId === 'progress') {
-                statsPanel.classList.remove('hidden'); 
-                gridContainer.style.maxHeight = "calc(100vh - 22rem)";
-            } else {
-                statsPanel.classList.add('hidden');    
-                gridContainer.style.maxHeight = "calc(100vh - 16rem)";
-            }
+                renderBookQuickChips();
+                renderSectionFilterChips();
+                window.filterToeicModules();
 
-            const badge = document.getElementById('search-lock-badge');
-            const inputEl = document.getElementById('searchConsoleInput');
-            const dataset = (typeof my3DBooksDataset !== 'undefined') ? my3DBooksDataset : [];
-            const bookMeta = dataset.find(b => b.bookId === bookId);
-            
-            if (bookMeta && bookId !== 'progress') {
-                badge.innerHTML = `<span class="text-[10px] font-black px-2 py-0.5 rounded-md ${bookMeta.lockBadgeStyle}">🔒 SCOPE: ${bookMeta.scopeCode}</span>`;
-                badge.classList.remove('opacity-0', 'scale-75');
-                badge.classList.add('opacity-100', 'scale-100');
-                inputEl.placeholder = "已锁定区间范围 | 输入要定位的序号...";
-            } else {
-                badge.classList.remove('opacity-100', 'scale-100');
-                badge.classList.add('opacity-0', 'scale-75');
-                inputEl.placeholder = "快速检索：输入单词序号直达单元...";
-            }
-            
-            calculateAndRenderStats();
-            filterToeicModules();
-        };
+                if (fromChip || shouldScrollMobile) {
+                    const sec = document.getElementById('modules-section');
+                    if (sec && shouldScrollMobile && window.innerWidth < 1024) {
+                        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                    if (sec && (fromChip || shouldScrollMobile)) {
+                        sec.classList.remove('fade-in-soft');
+                        void sec.offsetWidth;
+                        sec.classList.add('fade-in-soft');
+                    }
+                }
+            };
 
-        document.addEventListener('dblclick', (e) => {
-            if (!e.target.closest('.book-3d-space')) {
+            window.showAllUnits = function () {
+                const input = document.getElementById('searchConsoleInput');
+                if (input) input.value = '';
+                currentSectionFilter = 'all';
+                currentStatusFilter = 'all';
+                renderStatusFilterChips();
+                window.resetBookVisuals?.();
                 window.setBookFilter('all');
-                document.getElementById('searchConsoleInput').value = ''; 
-                if (typeof window.resetBookVisuals === 'function') window.resetBookVisuals();
+            };
+
+            window.filterToeicModules = function () {
+                const modules = getModules();
+                const collisionMap = UM.buildIdCollisionMap(modules);
+                const rawQuery = (document.getElementById('searchConsoleInput')?.value || '').trim().toLowerCase();
+                const tokens = rawQuery ? rawQuery.split(/\s+/).filter(Boolean) : [];
+
+                const filtered = modules.filter((mod) => {
+                    const st = getUnitStats(mod.unit);
+                    const { displayId } = UM.getDisambiguatedId(mod, collisionMap);
+                    const secMeta = UM.getSectionMeta(mod);
+                    const normType = UM.getNormalizedType(mod);
+
+                    if (currentBookFilter === 'progress') {
+                        if (currentStatusFilter === 'all' && !st.hasHistory) return false;
+                    } else if (currentBookFilter !== 'all' && mod.book !== currentBookFilter) {
+                        return false;
+                    }
+
+                    if (currentSectionFilter === '__standard__' && normType !== 'standard') return false;
+                    if (currentSectionFilter === '__supplement__' && !normType.startsWith('supplement')) return false;
+                    if (
+                        currentSectionFilter !== 'all'
+                        && currentSectionFilter !== '__standard__'
+                        && currentSectionFilter !== '__supplement__'
+                        && secMeta.key !== currentSectionFilter
+                    ) {
+                        return false;
+                    }
+
+                    if (currentStatusFilter === 'unstarted' && (st.total > 0 || st.inProgress > 0)) return false;
+                    if (currentStatusFilter === 'inprogress' && st.inProgress === 0) return false;
+                    if (currentStatusFilter === 'mistakes' && st.mistakes === 0) return false;
+                    if (currentStatusFilter === 'completed' && st.total === 0) return false;
+
+                    if (tokens.length > 0) {
+                        const haystack = UM.getSearchAliases(mod, displayId).join(' ').toLowerCase();
+                        if (!tokens.every((t) => haystack.includes(t))) return false;
+                    }
+                    return true;
+                });
+
+                updateActiveFilterBanner();
+
+                const est = UM.getEstimatedQuestionCount(filtered);
+                const countLabel = document.getElementById('result-count-label');
+                const qLabel = document.getElementById('result-questions-label');
+                if (countLabel) countLabel.textContent = `${filtered.length} ユニット`;
+                if (qLabel) {
+                    qLabel.textContent = filtered.length > 0
+                        ? `（約 ${est.total} 問${est.isEstimated ? '・推定含む' : ''}）`
+                        : '';
+                }
+
+                const grid = document.getElementById('modules-grid');
+                if (!grid) return;
+
+                if (filtered.length === 0) {
+                    const emptyMsg = currentBookFilter === 'progress'
+                        ? '該当する学習履歴がまだありません。ユニットを選んで特訓を始めましょう。'
+                        : '条件に一致するユニットが見つかりません。検索語や絞り込みを変更してみてください。';
+                    grid.innerHTML = `
+                        <div class="col-span-full washi-panel rounded-2xl p-8 text-center space-y-3">
+                            <i data-lucide="inbox" class="w-8 h-8 text-[#8B8478] mx-auto"></i>
+                            <p class="text-xs text-[#57524A]">${C.escapeHtml(emptyMsg)}</p>
+                            <button type="button" id="empty-reset-btn"
+                                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#22201C] hover:bg-[#9A6B2F] text-[#FCFBF7] text-xs font-medium transition cursor-pointer">
+                                全ユニットを表示
+                            </button>
+                        </div>
+                    `;
+                    document.getElementById('empty-reset-btn')?.addEventListener('click', window.showAllUnits);
+                    C.refreshIcons();
+                    return;
+                }
+
+                grid.innerHTML = filtered.map((mod) => {
+                    const { displayId } = UM.getDisambiguatedId(mod, collisionMap);
+                    const secMeta = UM.getSectionMeta(mod);
+                    const normType = UM.getNormalizedType(mod);
+                    const title = UM.getDisplayTitle(mod);
+                    const st = getUnitStats(mod.unit);
+                    const estOne = UM.getEstimatedQuestionCount([mod]);
+
+                    const accColor = st.accuracy === null
+                        ? 'text-[#8B8478]'
+                        : (st.accuracy >= 80 ? 'text-[#2E6B53]' : (st.accuracy >= 50 ? 'text-[#9A6B2F]' : 'text-[#9B3E3B]'));
+                    const barColor = st.accuracy === null
+                        ? 'bg-[#E1DCCF]'
+                        : (st.accuracy >= 80 ? 'bg-[#2E6B53]' : (st.accuracy >= 50 ? 'bg-[#9A6B2F]' : 'bg-[#9B3E3B]'));
+
+                    const badges = [];
+                    if (st.inProgress > 0) {
+                        badges.push(`<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-[#FAF3E3] text-[#9A6B2F] border border-[#E8D4A2]">途中 ${st.inProgress}</span>`);
+                    }
+                    if (st.mistakes > 0) {
+                        badges.push(`<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-[#F8EFEE] text-[#9B3E3B] border border-[#E5C7C6]">誤答 ${st.mistakes}</span>`);
+                    }
+                    if (st.reviews > 0) {
+                        badges.push(`<span class="text-[10px] px-1.5 py-0.5 rounded bg-[#EFECE3] text-[#57524A]">復習 ${st.reviews}</span>`);
+                    }
+
+                    const typeChip = normType !== 'standard'
+                        ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-[#EFECE3] text-[#57524A] border border-[#E1DCCF]">${C.escapeHtml(getTypeBadgeLabel(normType))}</span>`
+                        : '';
+
+                    return `
+                        <button type="button" data-launch-unit="${C.escapeHtml(mod.unit)}" data-launch-book="${C.escapeHtml(mod.book)}"
+                                class="washi-panel rounded-2xl p-4 text-left hover:border-[#9A6B2F] hover:-translate-y-0.5 transition flex flex-col justify-between gap-3 cursor-pointer group">
+                            <div class="space-y-2 w-full">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
+                                        <span class="font-mono-num text-[10px] text-[#8B8478]">#${C.escapeHtml(displayId)}</span>
+                                        <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md border ${C.escapeHtml(secMeta.badgeClass)}">${C.escapeHtml(secMeta.label)}</span>
+                                        ${typeChip}
+                                    </div>
+                                    <span class="font-mono-num text-[10px] text-[#8B8478] shrink-0">${estOne.total}問${estOne.isEstimated ? '※' : ''}</span>
+                                </div>
+
+                                <div class="text-sm font-semibold text-[#22201C] group-hover:text-[#9A6B2F] transition leading-snug">
+                                    ${C.escapeHtml(title)}
+                                </div>
+                            </div>
+
+                            <div class="w-full space-y-2">
+                                <div class="space-y-1">
+                                    <div class="flex items-center justify-between text-[11px]">
+                                        <span class="text-[#8B8478]">${st.total > 0 ? `解答 ${st.total} 問` : '未着手'}</span>
+                                        <span class="font-mono-num font-semibold ${accColor}">${st.accuracy === null ? '—' : `${st.accuracy}%`}</span>
+                                    </div>
+                                    <div class="h-1.5 rounded-full bg-[#EFECE3] overflow-hidden">
+                                        <div class="h-full rounded-full transition-all ${barColor}" style="width: ${st.accuracy ?? 0}%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between gap-2 pt-0.5 min-h-[20px]">
+                                    <div class="flex items-center gap-1 flex-wrap">${badges.join('')}</div>
+                                    <span class="text-[11px] font-medium text-[#9A6B2F] opacity-80 group-hover:opacity-100 inline-flex items-center gap-0.5 shrink-0">
+                                        開始 <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </button>
+                    `;
+                }).join('');
+
+                grid.querySelectorAll('[data-launch-unit]').forEach((card) => {
+                    card.addEventListener('click', () => {
+                        const unit = card.dataset.launchUnit;
+                        const book = card.dataset.launchBook || '';
+                        if (typeof window.checkAuthPermission === 'function' && !window.checkAuthPermission(unit)) {
+                            return;
+                        }
+                        window.location.href = `test.html?unit=${encodeURIComponent(unit)}&book=${encodeURIComponent(book)}`;
+                    });
+                });
+
+                C.refreshIcons();
+            };
+
+            function initMobileTopButton() {
+                const btn = document.getElementById('mobile-top-btn');
+                if (!btn) return;
+                const toggle = () => {
+                    const show = window.scrollY > 360;
+                    btn.classList.toggle('opacity-0', !show);
+                    btn.classList.toggle('pointer-events-none', !show);
+                    btn.classList.toggle('translate-y-2', !show);
+                };
+                window.addEventListener('scroll', toggle, { passive: true });
+                btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+                toggle();
             }
-        });
+
+            function refreshAll() {
+                window.calculateAndRenderStats();
+                window.filterToeicModules();
+            }
+
+            window.onAuthDataMerged = refreshAll;
+            window.addEventListener('toeic-data-synced', refreshAll);
+            window.addEventListener('storage', (e) => {
+                if (!e.key || e.key.startsWith('toeic_')) refreshAll();
+            });
+            window.addEventListener('pageshow', (e) => {
+                if (e.persisted) refreshAll();
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                C.syncFocusLinkBarHeight();
+                C.bindLoginModalEvents();
+                C.bindCustomModalEscape();
+
+                const searchInput = document.getElementById('searchConsoleInput');
+                const debouncedFilter = C.debounce(() => window.filterToeicModules(), 120);
+                searchInput?.addEventListener('input', debouncedFilter);
+
+                document.getElementById('search-clear-btn')?.addEventListener('click', () => {
+                    if (searchInput) {
+                        searchInput.value = '';
+                        searchInput.focus();
+                    }
+                    window.filterToeicModules();
+                });
+
+                document.getElementById('desk-reset-btn')?.addEventListener('click', window.showAllUnits);
+                document.getElementById('reset-all-filters-btn')?.addEventListener('click', window.showAllUnits);
+                document.getElementById('open-progress-tab-btn')?.addEventListener('click', () => {
+                    window.setBookFilter('progress', { fromChip: true, fromUserClick: true });
+                });
+
+                renderBookQuickChips();
+                renderSectionFilterChips();
+                renderStatusFilterChips();
+                initMobileTopButton();
+                refreshAll();
+                C.refreshIcons();
+
+                // books.js 初期描画と選択状態の同期を保証
+                if (typeof window.syncBookVisuals === 'function' && lastFilterChangeAt === 0) {
+                    window.syncBookVisuals(currentBookFilter);
+                }
+            });
+        })();
     </script>
 </body>
 </html>

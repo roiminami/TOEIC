@@ -112,7 +112,7 @@ const questionsDatabase = [
     {
         id: 1,
         target: "eligible",
-        category: "简单",
+        category: "事前",
         stem: "Employees who have completed their six-month probationary period are ________ to receive annual performance bonuses.",
         options: ["eligible", "artisanal", "unmuting", "density"],
         correct: "eligible",
@@ -127,7 +127,7 @@ const questionsDatabase = [
     {
         id: 2,
         target: "tutorial",
-        category: "简单",
+        category: "事前",
         stem: "New users can watch a brief online video ________ to learn how to navigate the data analytics software.",
         options: ["tutorial", "conglomerate", "density", "revitalization"],
         correct: "tutorial",
@@ -142,7 +142,7 @@ const questionsDatabase = [
     {
         id: 3,
         target: "fulfillment center",
-        category: "简单",
+        category: "事前",
         stem: "The major e-commerce retailer constructed a modern ________ near the airport to accelerate regional parcel delivery.",
         options: ["fulfillment center", "tutorial", "revitalization", "density"],
         correct: "fulfillment center",
@@ -157,7 +157,7 @@ const questionsDatabase = [
     {
         id: 4,
         target: "intuitive",
-        category: "简单",
+        category: "事前",
         stem: "The mobile banking application features an ________ design that allows clients to transfer funds in just a few taps.",
         options: ["intuitive", "reinforced", "eligible", "unmuting"],
         correct: "intuitive",
@@ -172,7 +172,7 @@ const questionsDatabase = [
     {
         id: 5,
         target: "reinforced",
-        category: "简单",
+        category: "事前",
         stem: "Structural engineers recommended installing ________ steel pillars to support the heavy upper deck of the multi-story parking garage.",
         options: ["reinforced", "intuitive", "eligible", "artisanal"],
         correct: "reinforced",
@@ -187,7 +187,7 @@ const questionsDatabase = [
     {
         id: 6,
         target: "artisanal",
-        category: "简单",
+        category: "事前",
         stem: "The downtown gourmet market attracts food enthusiasts seeking organic herbs, locally sourced honey, and ________ cheeses.",
         options: ["artisanal", "unmuting", "intuitive", "reinforced"],
         correct: "artisanal",
@@ -289,94 +289,4 @@ const questionsDatabase = [
             jp: "そのグラフィックデザインソフトウェアは、初心者のイラストレーターでも直感的に（intuitively）描画ツールを操作できるように設計されました。"
         }
     },
-    {
-        id: 13,
-        target: "revitalization",
-        category: "困难",
-        stem: "The regional development committee launched a targeted initiative to ________ traditional commercial districts that suffered during the recession.",
-        options: ["revitalize", "revitalization", "revitalized", "revitalizing"],
-        correct: "revitalize",
-        explanations: {
-            guide: "及物动词不定式考点。initiative to 后面接动词原形，后接 commercial districts 作宾语，表达采取专项措施以“重振/复兴”传统商业街区，选动词原形 revitalize。",
-            family: "revitalize (v.使复兴/重振) | revitalization (n.复兴) | revitalized (adj.复兴的) | revitalizing (v-ing)。",
-            details: "to revitalize commercial districts 意为使商业区重获新生。revitalization 是名词，不能紧跟在不定式符号 to 后面作谓语动词原形。",
-            cn: "区域发展委员会启动了一项针对性举措，旨在重振在经济衰退期间受到冲击的传统商业区。",
-            jp: "地域開発委員会は、不況期に打撃を受けた伝統的な商業地区を活性化する/復興させる（revitalize）ための重点的な取り組みを開始しました。"
-        }
-    },
-    {
-        id: 14,
-        target: "density",
-        category: "困难",
-        stem: "Urban planning regulations prohibit the construction of heavy industrial warehouses in ________ populated residential suburbs.",
-        options: ["densely", "density", "dense", "denseness"],
-        correct: "densely",
-        explanations: {
-            guide: "副词修饰过去分词形容词。in ________ populated suburbs 结构中，修饰过去分词 populated（人口稠密的），表达“人口密集地”聚居的郊区，选副词 densely。",
-            family: "densely (adv.稠密地/密集地) | density (n.密度) | dense (adj.稠密的) | denseness (n.稠密)。",
-            details: "densely populated 属于人口地理与市政规划核心专有名词，意为人口稠密的。density 是名词，dense 是形容词，均不能直接修饰分词 populated 作状语。",
-            cn: "城市规划法规禁止在人口密集的住宅郊区建造重工业仓库。",
-            jp: "都市計画規制により、人口が密集した（densely populated）住宅郊外での重工業用倉庫の建設は禁止されています。"
-        }
-    },
-    {
-        id: 15,
-        target: "reinforced",
-        category: "困难",
-        stem: "Structural engineers added external carbon-fiber ________ to the aging suspension bridge to withstand heavy seismic vibrations.",
-        options: ["reinforcements", "reinforced", "reinforce", "reinforcing"],
-        correct: "reinforcements",
-        explanations: {
-            guide: "工程加固构件复数名词作宾语。added external carbon-fiber ________ 结构中，形容词 external 与名词定语 carbon-fiber 后面接名词复数形式 reinforcements（加固物/加固构件）。",
-            family: "reinforcements (n.复数加固材料/援军) | reinforced (adj.加固的) | reinforce (v.加固) | reinforcing (v-ing)。",
-            details: "carbon-fiber reinforcements 意为碳纤维加固构件/补强结构。reinforced 是形容词，不能直接作及物动词 added 的宾语中心语。",
-            cn: "结构工程师为老化的悬索桥增设了外部碳纤维加固构件，以承受强烈的地震震动。",
-            jp: "構造エンジニアは、激しい地震の揺れに耐えられるよう、老朽化した吊り橋に外部炭素繊維補強材（reinforcements）を追加しました。"
-        }
-    },
-    {
-        id: 16,
-        target: "eligible",
-        category: "困难",
-        stem: "Applicants must submit all certified academic transcripts by Friday to officially verify their ________ for the fellowship grant.",
-        options: ["eligibility", "eligible", "eligibly", "artisanal"],
-        correct: "eligibility",
-        explanations: {
-            guide: "派生抽象名词作宾语。verify their ________ for the grant 结构中，形容词性物主代词 their 后面接抽象名词形式 eligibility（资格/适格性）。",
-            family: "eligibility (n.资格/受领条件) | eligible (adj.有资格的) | eligibly (adv.合格地) | artisanal (adj.手作的)。",
-            details: "verify one's eligibility for a grant 属于奖学金与资质审核核心短语，意为核验资助资格。eligible 是形容词，不能直接作及物动词 verify 的宾语中心语。",
-            cn: "申请人必须在周五之前提交所有经认证的学术成绩单，以正式核实其获得该研究生奖学金资助的资格。",
-            jp: "応募者は、フェローシップ助成金の受給資格（eligibility）を公式に証明するために、認定されたすべての学術成績証明書を金曜日までに提出しなければなりません。"
-        }
-    },
-    {
-        id: 17,
-        target: "tutorial",
-        category: "困难",
-        stem: "The corporate training department scheduled intensive ________ sessions to guide new employees through the accounting database system.",
-        options: ["tutorial", "tutoring", "tutor", "tutored"],
-        correct: "tutorial",
-        explanations: {
-            guide: "名词作前置定语修饰名词。intensive ________ sessions 结合培训部门为新员工安排的指导研讨课，选名词/形容词形式 tutorial（辅导的/指导性质的研讨课）。",
-            family: "tutorial (n.辅导课/操作指导/adj.辅导的) | tutoring (n.辅导行为) | tutor (n.导师) | tutored (v-ed受辅导的)。",
-            details: "tutorial sessions 意为辅导培训课程/指导课。tutor 是指教师个人，tutoring 强调个别家教行为，在指代企业系统培训研讨单元时固定采用 tutorial sessions。",
-            cn: "企业培训部门安排了密集的辅导指导课程，以引导新员工掌握会计数据库系统的使用。",
-            jp: "企業研修部門は、新入社員に会計データベースシステムを指導するために集中的なチュートリアル/個別指導（tutorial）セッションを予定しました。"
-        }
-    },
-    {
-        id: 18,
-        target: "fulfillment center",
-        category: "困难",
-        stem: "Automating the order ________ process allowed the international distributor to handle sixty percent more shipments during the holiday rush.",
-        options: ["fulfillment", "fulfill", "fulfilling", "fulfilled"],
-        correct: "fulfillment",
-        explanations: {
-            guide: "复合名词定语考点。order ________ process 属于国际物流供应链专属专有名词，表达订单“履约/履行/配货”流程，选派生抽象名词 fulfillment。",
-            family: "fulfillment (n.履约/履行/成就感) | fulfill (v.履行/执行) | fulfilling (adj.有成就感的) | fulfilled (adj.得到满足的)。",
-            details: "order fulfillment process 专指订单履约全流程（包含拣货、打包、配送）。fulfill 是动词原形，不能作名词 process 的前置复合定语。",
-            cn: "实现订单履约流程的自动化，使该跨国分销商在假日高峰期能够多处理百分之六十的发货量。",
-            jp: "注文処理/履行（fulfillment）プロセスの自動化により、その国際流通業者はホリデーラッシュ中に60％多い出荷を処理できるようになりました。"
-        }
-    }
 ];
