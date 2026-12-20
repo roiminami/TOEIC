@@ -219,21 +219,10 @@ const toeicModulesConfig = [
     { id: 541, title: "第 401 - 410 語", unit: "x401-410", book: "xueda-cocreate", section: "難語強化", type: "standard" },
     { id: 542, title: "第 411 - 420 語", unit: "x411-420", book: "xueda-cocreate", section: "難語強化", type: "standard" },
     { id: 543, title: "第 421 - 430 語", unit: "x421-430", book: "xueda-cocreate", section: "難語強化", type: "standard" },
-    { id: 544, title: "第 431 - 440 語", unit: "x431-440", book: "xueda-cocreate", section: "難語強化", type: "standard" },
-    { id: 545, title: "第 441 - 450 語", unit: "x441-450", book: "xueda-cocreate", section: "難語強化", type: "standard" },
-    { id: 546, title: "第 451 - 460 語", unit: "x451-460", book: "xueda-cocreate", section: "難語強化", type: "standard" },
-    { id: 547, title: "第 461 - 470 語", unit: "x461-470", book: "xueda-cocreate", section: "難語強化", type: "standard" },
-    { id: 548, title: "第 471 - 480 語", unit: "x471-480", book: "xueda-cocreate", section: "難語強化", type: "standard" },
-    { id: 549, title: "第 481 - 490 語", unit: "x481-490", book: "xueda-cocreate", section: "難語強化", type: "standard" },
-    { id: 550, title: "第 491 - 500 語", unit: "x491-500", book: "xueda-cocreate", section: "難語強化", type: "standard" },
-    { id: 551, title: "第 501 - 510 語", unit: "x501-510", book: "xueda-cocreate", section: "難語強化", type: "standard" },
-    { id: 552, title: "第 511 - 520 語", unit: "x511-520", book: "xueda-cocreate", section: "難語強化", type: "standard" },
-    { id: 553, title: "第 521 - 530 語", unit: "x521-530", book: "xueda-cocreate", section: "難語強化", type: "standard" },
-    { id: 554, title: "第 531 - 540 語", unit: "x531-540", book: "xueda-cocreate", section: "難語強化", type: "standard" },
-    { id: 555, title: "第 541 - 550 語", unit: "x541-550", book: "xueda-cocreate", section: "難語強化", type: "standard" },
-    { id: 556, title: "第 551 - 560 語", unit: "x551-560", book: "xueda-cocreate", section: "難語強化", type: "standard" },
-    { id: 557, title: "第 561 - 570 語", unit: "x561-570", book: "xueda-cocreate", section: "難語強化", type: "standard" },
-    { id: 558, title: "第 571 - 580 語", unit: "x571-580", book: "xueda-cocreate", section: "難語強化", type: "standard" },
-    { id: 559, title: "第 581 - 590 語", unit: "x581-590", book: "xueda-cocreate", section: "難語強化", type: "standard" },
-    { id: 560, title: "第 591 - 600 語", unit: "x591-600", book: "xueda-cocreate", section: "難語強化", type: "standard" }
+
+
+    // 🤝 Part5（ 1 - 2000語）
+
+    { id: 1001, title: "第 1 - 9 問", unit: "p1-9", book: "Part5", section: "词性基础-小试牛刀", type: "standard" },
+
 ];

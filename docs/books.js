@@ -39,9 +39,9 @@ const my3DBooksDataset = [
         dotColor: "bg-amber-500 shadow-amber-500/50"
     },
     {
-        bookId: "black",
-        enabled: false, // config.js に収録されるまで準備中扱い
-        title: "Part 5 3000問チャレンジ",
+        bookId: "Part5",
+        enabled: true, // config.js に収録されるまで準備中扱い
+        title: "Part 5 2000問チャレンジ",
         typeTag: "準備中",
         author: "TOEIC 990",
         slogan: "頂点を極めよ。",
