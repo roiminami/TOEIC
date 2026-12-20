@@ -454,20 +454,29 @@
             };
 
             if (synth.speaking || synth.pending) {
-                // cancel() 直後の speak() は Chrome 等で無音になることがあるため少し遅らせる
                 synth.cancel();
-                setTimeout(start, 60);
+                // iOS Safari はタップ（ユーザー操作）の文脈を外れると発音がブロックされるため
+                // 遅延させず同期的に開始する。Chrome 等は cancel 直後の speak が
+                // 無音になることがあるため少し遅らせる
+                const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent || '')
+                    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+                if (isIOS) start();
+                else setTimeout(start, 60);
             } else {
                 start();
             }
         }
 
         function unfreezeOnFirstClick() {
-            document.addEventListener('click', function unlock() {
+            // スマホのタップでも確実に解錠できるよう pointerdown / touchend でも受ける
+            const unlock = () => {
                 if (synth) synth.resume();
                 if (!populated) populate();
-                document.removeEventListener('click', unlock);
-            }, { capture: true, once: true });
+                ['pointerdown', 'touchend', 'click'].forEach(type =>
+                    document.removeEventListener(type, unlock, { capture: true }));
+            };
+            ['pointerdown', 'touchend', 'click'].forEach(type =>
+                document.addEventListener(type, unlock, { capture: true }));
         }
 
         return { init, speak, stop, getBestVoice, unfreezeOnFirstClick };

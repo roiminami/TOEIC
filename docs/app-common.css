@@ -173,13 +173,29 @@ input[type="search"]::-webkit-search-decoration {
 
 /* ============================================================================
  * 3D本棚（books.js から移設）
+ * 本は通常フロー（flex）で並べる。絶対配置＋高い z-index だと、スクロール時に
+ * sticky ヘッダーや他コンテンツの上に浮いて重なって見えるため使わない。
  * ============================================================================ */
+#deskAssetWrapper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: center;
+    justify-content: center;
+    gap: 18px 44px;
+    padding: 22px 18px 40px;
+    isolation: isolate;
+}
+#deskAssetWrapper > img {
+    z-index: 0;
+}
 .book-3d-space {
-    position: absolute;
+    position: relative;
+    flex: 0 0 auto;
     width: 64px;
     height: 92px;
     perspective: 1000px;
-    z-index: 50;
+    z-index: 2;
     cursor: pointer;
     user-select: none;
     transition: transform 0.25s ease, opacity 0.25s ease;
@@ -199,12 +215,12 @@ input[type="search"]::-webkit-search-decoration {
 }
 
 .book-3d-space.is-selected {
-    z-index: 60;
+    z-index: 3;
     opacity: 1;
 }
 
 .book-3d-space.is-dimmed {
-    z-index: 50;
+    z-index: 2;
     opacity: 0.4;
 }
 
@@ -287,6 +303,13 @@ input[type="search"]::-webkit-search-decoration {
 
 .book-tag-scale {
     transform: scale(0.85);
+}
+@media (max-width: 640px) {
+    #deskAssetWrapper {
+        gap: 16px 30px;
+        padding: 18px 12px 38px;
+        min-height: 262px;
+    }
 }
 
 /* iOS Safari は font-size 16px 未満の入力欄フォーカス時に自動ズームするため、

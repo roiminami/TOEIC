@@ -96,8 +96,7 @@ function render3DBooks() {
         const isEnabled = book.enabled !== false;
         const bookContainer = document.createElement('div');
         bookContainer.className = `book-3d-space${isEnabled ? '' : ' is-disabled'}`;
-        bookContainer.style.left = book.initLeft;
-        bookContainer.style.top = book.initTop;
+        // 配置は CSS の通常フロー（flex）に任せる。絶対配置はスクロール時に浮いて重なるため使わない
         bookContainer.dataset.bookId = book.bookId;
         bookContainer.setAttribute('role', 'button');
         bookContainer.setAttribute('tabindex', isEnabled ? '0' : '-1');

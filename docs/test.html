@@ -133,6 +133,14 @@
         /* 問題文の単語クリックで同画面パネル表示（問題文エリアのみ） */
         body.word-click-on #q-stem .word-token {
             cursor: pointer;
+            /* スマホでも押しやすいよう当たり判定を上下に広げる（負マージンで見た目は不変） */
+            padding: 0.32em 0.06em;
+            margin: -0.32em -0.06em;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
             border-radius: 3px;
             text-decoration: underline dotted rgba(154, 107, 47, 0.35);
             text-underline-offset: 3px;
@@ -491,7 +499,7 @@
                             <div class="min-w-0">
                                 <span class="flex items-center gap-2">
                                     <span id="word-lookup-word" class="font-mincho text-lg font-bold text-[#22201C] break-words"></span>
-                                    <button type="button" id="word-lookup-speak" aria-label="発音を再生" title="発音を再生" class="w-8 h-8 shrink-0 rounded-lg border border-[#E1DCCF] bg-[#FCFBF7] text-[#9A6B2F] hover:border-[#9A6B2F] flex items-center justify-center cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                                    <button type="button" id="word-lookup-speak" aria-label="発音を再生" title="発音を再生" class="w-10 h-10 sm:w-8 sm:h-8 shrink-0 rounded-lg border border-[#E1DCCF] bg-[#FCFBF7] text-[#9A6B2F] hover:border-[#9A6B2F] flex items-center justify-center cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
                                         <i data-lucide="volume-2" class="w-4 h-4"></i>
                                     </button>
                                 </span>
@@ -1583,13 +1591,16 @@
                 answeredList = {};
             }
 
-            // 初回クリック時に音声エンジンを即時復帰
-            document.addEventListener('click', function unfreezeSpeechEngine() {
+            // 初回タップ／クリック時に音声エンジンを即時復帰（スマホのタップでも解錠）
+            const unfreezeSpeechEngine = () => {
                 if (typeof speechSynthesis !== 'undefined') {
                     speechSynthesis.resume();
                 }
-                document.removeEventListener('click', unfreezeSpeechEngine);
-            }, { capture: true, once: true });
+                ['pointerdown', 'touchend', 'click'].forEach(type =>
+                    document.removeEventListener(type, unfreezeSpeechEngine, { capture: true }));
+            };
+            ['pointerdown', 'touchend', 'click'].forEach(type =>
+                document.addEventListener(type, unfreezeSpeechEngine, { capture: true }));
 
             initVocabTabs();
             initTTSVoices();
@@ -4159,8 +4170,7 @@
                     memoPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                 }
             }
-            // クリック直後に発音を1回自動再生（ボタンで再再生可）
-            speakLookupWord();
+            // 発音はタップ直後に呼び出し側で同期的に再生済み（iOS のユーザー操作文脈対策）
             const seq = ++wordLookupSeq;
             fetch(buildGoogleTranslateApiUrl(word))
                 .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
@@ -4306,13 +4316,16 @@
                     return;
                 }
                 if (!wordClickRegisterEnabled) return;
-                // ドラッグ選択時は誤発火させない
+                // ドラッグで文を選択している時だけ誤発火させない
+                // （スマホで単語自体が選択状態になっていてもタップ発音は通す）
                 const sel = (window.getSelection ? window.getSelection().toString() : '').trim();
-                if (sel.length > 0) return;
+                if (sel.length > (token.textContent || '').trim().length) return;
                 e.preventDefault();
                 e.stopPropagation();
                 const clickedWord = cleanClickedWord(token.dataset.word || token.textContent || '');
                 if (!clickedWord) return;
+                // iOS Safari 対策: 他の処理より先に、タップの文脈内で同期的に発音する
+                if (isLookupSpeechAvailable()) speakText(clickedWord);
                 const statusLabel = registerWordToWordbook(clickedWord, null, false, true);
                 showWordLookupPanel(clickedWord, statusLabel);
             });
