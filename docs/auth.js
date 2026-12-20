@@ -1,4 +1,4 @@
-// auth.js - 南式TOEIC鬼特訓 云端同步核心脚本 (修正・新単語帳対応版)
+// auth.js - 南式TOEIC鬼特訓 クラウド同期コア（tombstone / LWW マージ対応版）
 
 // ⚠️ Supabase 项目地址和 Anon 公钥（RLS を user_progress テーブルで必ず有効化してください）
 const SUPABASE_URL = 'https://kejeprpbzznttoqsujkk.supabase.co';
@@ -9,17 +9,23 @@ let supabaseClient = null;
 try {
     if (typeof supabase !== 'undefined') {
         supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-        console.log("🚀 Supabase 客户端安全初始化成功");
+        console.log('Supabase クライアントを初期化しました');
     } else {
-        console.error("❌ 错误：检测到网页未成功引入 Supabase CDN 脚本，请检查 HTML 底部！");
+        console.error('Supabase CDN スクリプトが読み込まれていません。HTML を確認してください');
     }
 } catch (e) {
-    console.error("💥 Supabase 初始化失败:", e);
+    console.error('Supabase の初期化に失敗しました:', e);
 }
 
 let currentUser = null;
 let isSyncingFromServer = false;
 let hasInitialSynced = false;
+// 初回ダウンロード（マージ）完了済みユーザー。未完了のまま全量アップロードすると
+// クラウド側だけにあるデータを上書き消去してしまうため、アップロードの前提条件にする
+let syncedUserId = null;
+let downloadInFlightUserId = null;
+let lastDownloadAttemptAt = 0;
+let isLoggingOut = false;
 let currentAuthMode = 'register';
 let isAuthSubmitting = false;
 
@@ -28,6 +34,7 @@ let isUploading = false;
 let uploadPendingAfterCurrent = false;
 
 const WORDBOOK_KEY = 'toeic_my_wordbook_v1';
+const TOMBSTONE_KEY = 'toeic_tombstones_v1';
 const DEFAULT_SUBMIT_BTN_CLASS =
     'w-full bg-slate-900 text-white py-2.5 rounded-xl font-bold hover:bg-amber-600 transition text-xs cursor-pointer shadow-sm';
 
@@ -76,15 +83,13 @@ function normalizeWbEntry(raw, index = 0) {
     if (!word) return null;
 
     const nowIso = new Date().toISOString();
-    const hasNewStats = raw.drillCorrect !== undefined || raw.drillAttempts !== undefined;
+    // app-common.js 側と同様、旧・新スキーマの成績は max マージ（併記保存でも二重計上にならない）
     const oldCorrect = Math.max(0, parseInt(raw.correctCount || 0, 10) || 0);
     const oldWrong = Math.max(0, parseInt(raw.wrongCount || 0, 10) || 0);
-    const drillCorrect = hasNewStats
-        ? Math.max(0, parseInt(raw.drillCorrect || 0, 10) || 0)
-        : oldCorrect;
-    const drillAttempts = hasNewStats
-        ? Math.max(drillCorrect, parseInt(raw.drillAttempts || 0, 10) || 0)
-        : oldCorrect + oldWrong;
+    const newCorrect = Math.max(0, parseInt(raw.drillCorrect || 0, 10) || 0);
+    const newAttempts = Math.max(0, parseInt(raw.drillAttempts || 0, 10) || 0);
+    const drillCorrect = Math.max(newCorrect, oldCorrect);
+    const drillAttempts = Math.max(drillCorrect, newAttempts, oldCorrect + oldWrong);
 
     const createdMs = toTsMs(raw.createdAt);
     const updatedMs = toTsMs(raw.updatedAt ?? raw.createdAt);
@@ -125,7 +130,229 @@ function isPlainObject(val) {
     return val !== null && typeof val === 'object' && !Array.isArray(val);
 }
 
-// --- 获取本地所有的 TOEIC 数据 ---
+// ============================================================================
+// tombstone（削除・復活マーカー）と同期状態
+// ----------------------------------------------------------------------------
+// キー: toeic_tombstones_v1
+// 値:   { "<scope>:<id>": { "d": 削除ms, "r": 復活ms } }  有効な削除は d > r
+// scope:
+//   wb:<正規化単語>        単語帳（toeic_my_wordbook_v1）
+//   dict:<単語>            toeic_dict_notebook
+//   fav:<unit>:<qid>       お気に入り／誤答ブックマーク
+//   ans:<unit>:<qid>       回答履歴の削除／リセット
+// 削除した側は「対象データの削除」と recordTombstone の両方を行うこと。
+// 再登録・再回答など復活させる側は clearTombstone を呼ぶこと（r が残るため
+// 他端末の古い d に勝ち、削除が蒸し返されない）。エントリ自体は消さない。
+// ============================================================================
+
+let lastSyncedAt = null;
+let syncHasError = false;
+let syncDirty = false;
+let isDownloading = false;
+let lastEmittedSyncState = null;
+let lastEmittedSyncedAt = null;
+
+function sanitizeTombstoneEntry(raw) {
+    if (!isPlainObject(raw)) return null;
+    const d = Math.max(0, toTsMs(raw.d));
+    const r = Math.max(0, toTsMs(raw.r));
+    if (d === 0 && r === 0) return null;
+    return { d, r };
+}
+
+function sanitizeTombstones(raw) {
+    const out = {};
+    if (!isPlainObject(raw)) return out;
+    Object.keys(raw).forEach((key) => {
+        const entry = sanitizeTombstoneEntry(raw[key]);
+        if (entry) out[key] = entry;
+    });
+    return out;
+}
+
+// tombstone 同士のマージ: キーごとに d / r それぞれ max（削除も復活も後勝ち）
+function mergeTombstoneObjects(a, b) {
+    const merged = sanitizeTombstones(a);
+    const other = sanitizeTombstones(b);
+    Object.keys(other).forEach((key) => {
+        const cur = merged[key];
+        if (!cur) {
+            merged[key] = { ...other[key] };
+        } else {
+            merged[key] = {
+                d: Math.max(cur.d, other[key].d),
+                r: Math.max(cur.r, other[key].r)
+            };
+        }
+    });
+    return merged;
+}
+
+function readLocalTombstones() {
+    try {
+        return sanitizeTombstones(safeJsonParse(localStorage.getItem(TOMBSTONE_KEY), {}));
+    } catch {
+        return {};
+    }
+}
+
+// scope / id の表記揺れを正規キーへ寄せる。
+// 許容: ('wb', word) / ('dict', word) / ('fav', '<unit>:<qid>') /
+//       ('fav:<unit>', qid) / ('ans', '<unit>:<qid>') / ('ans:<unit>', qid)
+function tombstoneKeyFor(scope, id) {
+    const sc = String(scope ?? '').trim();
+    const rawId = String(id ?? '').trim();
+    if (!sc || !rawId) return null;
+    if (sc === 'wb') return `wb:${normalizeWbKey(rawId)}`;
+    if (sc === 'dict') return `dict:${rawId}`;
+    if (sc === 'fav' || sc === 'ans' || sc.startsWith('fav:') || sc.startsWith('ans:')) {
+        return `${sc}:${rawId}`;
+    }
+    return `${sc}:${rawId}`;
+}
+
+// 正規キー以外の表記（dict の大文字小文字違い等）で記録された分も拾う
+function tombstoneVariantKeys(scope, id) {
+    const canonical = tombstoneKeyFor(scope, id);
+    if (!canonical) return [];
+    const keys = [canonical];
+    const sc = String(scope ?? '').trim();
+    const rawId = String(id ?? '').trim();
+    if (sc === 'dict') {
+        const normalized = `dict:${normalizeWbKey(rawId)}`;
+        if (!keys.includes(normalized)) keys.push(normalized);
+    }
+    return keys;
+}
+
+function lookupTombstone(tombstones, scope, id) {
+    if (!isPlainObject(tombstones)) return null;
+    let found = null;
+    tombstoneVariantKeys(scope, id).forEach((key) => {
+        const entry = sanitizeTombstoneEntry(tombstones[key]);
+        if (!entry) return;
+        found = found
+            ? { d: Math.max(found.d, entry.d), r: Math.max(found.r, entry.r) }
+            : entry;
+    });
+    return found;
+}
+
+// 有効な削除か。ts を渡した場合は「その時刻のデータが削除対象か」まで判定する
+function isActiveTombstone(entry, ts) {
+    if (!entry || !(entry.d > entry.r)) return false;
+    if (ts === undefined || ts === null) return true;
+    return toTsMs(ts) <= entry.d;
+}
+
+function writeTombstone(scope, id, isDelete) {
+    const canonical = tombstoneKeyFor(scope, id);
+    if (!canonical) return null;
+    const tombstones = readLocalTombstones();
+    // 表記揺れキーは正規キーへ畳んでから更新する
+    const prev = lookupTombstone(tombstones, scope, id) || { d: 0, r: 0 };
+    tombstoneVariantKeys(scope, id).forEach((key) => { delete tombstones[key]; });
+    const now = Date.now();
+    // 同一ms内の削除→復活／復活→削除でも後勝ちが崩れないよう単調化する
+    const entry = isDelete
+        ? { d: Math.max(now, prev.r + 1, prev.d), r: prev.r }
+        : { d: prev.d, r: Math.max(now, prev.d + 1, prev.r) };
+    tombstones[canonical] = entry;
+    syncDirty = true;
+    try {
+        // 通常の setItem 経由で保存し、同期トリガ（アップロード予約）に乗せる
+        localStorage.setItem(TOMBSTONE_KEY, JSON.stringify(tombstones));
+    } catch (e) {
+        console.error('tombstone の保存に失敗しました:', e);
+        syncHasError = true;
+        refreshSyncState();
+        return null;
+    }
+    refreshSyncState();
+    return { ...entry };
+}
+
+function computeSyncState() {
+    if (!currentUser) return 'logged-out';
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return 'offline';
+    if (isUploading || isDownloading) return 'syncing';
+    if (syncHasError) return 'error';
+    if (uploadTimer || uploadPendingAfterCurrent || syncDirty) return 'pending';
+    return 'idle';
+}
+
+function getSyncState() {
+    return { state: computeSyncState(), lastSyncedAt };
+}
+
+const SYNC_STATE_LABELS = {
+    idle: '同期済み',
+    syncing: '同期中…',
+    pending: '未送信あり',
+    error: '同期エラー',
+    offline: 'オフライン',
+    'logged-out': '未ログイン'
+};
+
+function renderSyncStatus() {
+    if (typeof document === 'undefined') return;
+    const container = document.getElementById('auth-logged-in');
+    if (!container) return;
+    let badge = document.getElementById('toeic-sync-status');
+    if (!badge) {
+        badge = document.createElement('span');
+        badge.id = 'toeic-sync-status';
+        badge.className = 'toeic-sync-status';
+        badge.setAttribute('role', 'status');
+        badge.setAttribute('aria-live', 'polite');
+        container.appendChild(badge);
+    }
+    const { state } = getSyncState();
+    badge.dataset.state = state;
+    badge.textContent = SYNC_STATE_LABELS[state] || state;
+    badge.title = lastSyncedAt
+        ? `最終同期: ${new Date(lastSyncedAt).toLocaleString('ja-JP')}`
+        : 'まだ同期されていません';
+}
+
+function refreshSyncState() {
+    const snapshot = getSyncState();
+    renderSyncStatus();
+    if (snapshot.state === lastEmittedSyncState && snapshot.lastSyncedAt === lastEmittedSyncedAt) {
+        return snapshot;
+    }
+    lastEmittedSyncState = snapshot.state;
+    lastEmittedSyncedAt = snapshot.lastSyncedAt;
+    if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function'
+        && typeof CustomEvent !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('toeic-sync-state', { detail: snapshot }));
+    }
+    return snapshot;
+}
+
+// 他担当（test.html / wordbook.html 等）が使う公開API
+if (typeof window !== 'undefined') {
+    window.ToeicSync = {
+        // 削除を記録する（d = now）。戻り値は記録後の { d, r }（失敗時 null）
+        recordTombstone(scope, id) {
+            return writeTombstone(scope, id, true);
+        },
+        // 復活を記録する（r = now、エントリは残す）。戻り値は { d, r }
+        clearTombstone(scope, id) {
+            return writeTombstone(scope, id, false);
+        },
+        // 有効な削除か。任意の第3引数 ts（ms / ISO文字列）を渡すと
+        // 「ts 時点のデータが削除対象か」まで含めて判定する
+        isTombstoned(scope, id, ts) {
+            return isActiveTombstone(lookupTombstone(readLocalTombstones(), scope, id), ts);
+        },
+        // { state: 'idle'|'syncing'|'pending'|'error'|'offline'|'logged-out',
+        //   lastSyncedAt: ms | null }
+        getSyncState
+    };
+}
+
+// --- ローカルの TOEIC データをすべて取得 ---
 function getAllLocalToeicData() {
     const payload = {};
     for (let i = 0; i < localStorage.length; i++) {
@@ -134,29 +361,43 @@ function getAllLocalToeicData() {
             try {
                 payload[key] = localStorage.getItem(key);
             } catch (e) {
-                console.error(`读取缓存 ${key} 失败:`, e);
+                console.error(`キャッシュ ${key} の読み取りに失敗しました:`, e);
             }
         }
     }
     return payload;
 }
 
-// --- 上传调度（防抖 + 并发保护） ---
+// --- アップロード予約（デバウンス＋同時実行ガード） ---
 function cancelPendingUpload() {
     if (uploadTimer) {
         clearTimeout(uploadTimer);
         uploadTimer = null;
     }
     uploadPendingAfterCurrent = false;
+    refreshSyncState();
 }
 
 function scheduleUploadToCloud(delayMs = 800) {
     if (!currentUser || !supabaseClient || isSyncingFromServer) return;
+    syncDirty = true;
+    syncHasError = false;
+    if (syncedUserId !== currentUser.id) {
+        // 初回マージ未完了（ダウンロード失敗等）のまま全量スナップショットを上げると
+        // 他端末がクラウドへ保存した分を消してしまう。先にダウンロードを再試行する
+        // （マージ結果がクラウドと異なれば download 側でアップロードが予約される）
+        if (Date.now() - lastDownloadAttemptAt >= 5000) {
+            downloadDataFromCloud();
+        }
+        refreshSyncState();
+        return;
+    }
     if (uploadTimer) clearTimeout(uploadTimer);
     uploadTimer = setTimeout(() => {
         uploadTimer = null;
         uploadDataToCloud();
     }, delayMs);
+    refreshSyncState();
 }
 
 function flushPendingUpload() {
@@ -167,7 +408,7 @@ function flushPendingUpload() {
     }
 }
 
-// --- 本地存储全局实时拦截 ---
+// --- localStorage への書き込みを監視して同期を予約 ---
 const originalSetItem = localStorage.setItem;
 localStorage.setItem = function (key, value) {
     originalSetItem.apply(this, arguments);
@@ -189,12 +430,32 @@ document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') flushPendingUpload();
 });
 
-// 页面加载完毕后，监听登录状态及重置密码回调
-document.addEventListener('DOMContentLoaded', async () => {
-    if (!supabaseClient) return;
+window.addEventListener('offline', () => refreshSyncState());
+window.addEventListener('online', () => {
+    refreshSyncState();
+    // 復帰したら未送信分・失敗分を送り直す（初回未同期ならダウンロード再試行に回る）
+    if (currentUser && (syncDirty || syncHasError)) scheduleUploadToCloud(500);
+});
 
-    const isRecoveryHash = Boolean(window.location.hash && window.location.hash.includes('type=recovery'));
-    if (isRecoveryHash) {
+// ページ読み込み後、ログイン状態とパスワード再設定コールバックを監視
+document.addEventListener('DOMContentLoaded', async () => {
+    renderSyncStatus();
+    if (!supabaseClient) {
+        refreshSyncState();
+        return;
+    }
+
+    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    const isRecoveryHash = hashParams.get('type') === 'recovery';
+    if (hashParams.get('error')) {
+        // 期限切れ・使用済みのリカバリリンク等。無言で通常画面に戻さず再送へ誘導する
+        setTimeout(() => {
+            window.openLoginModal();
+            window.switchToForgotMode();
+            alert("⚠️ 再設定リンクが無効か、期限切れです。\nメールアドレスを入力して、新しい再設定メールを送信してください。");
+            window.history.replaceState({}, document.title, window.location.pathname + window.location.search);
+        }, 300);
+    } else if (isRecoveryHash) {
         setTimeout(() => {
             window.openLoginModal();
             switchToUpdatePasswordMode();
@@ -205,6 +466,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const { data: { session } } = await supabaseClient.auth.getSession();
         if (session) {
             currentUser = session.user;
+            syncDirty = true;
             updateUserUI(currentUser.email);
             hasInitialSynced = true;
             await downloadDataFromCloud();
@@ -212,10 +474,14 @@ document.addEventListener('DOMContentLoaded', async () => {
             updateUserUI(null);
         }
     } catch (e) {
-        console.warn("读取初始化 Session 失败:", e);
+        console.warn('初期セッションの読み取りに失敗しました:', e);
+        updateUserUI(currentUser ? currentUser.email : null);
     }
+    refreshSyncState();
 
-    supabaseClient.auth.onAuthStateChange(async (event, session) => {
+    // 注意: onAuthStateChange コールバック内で Supabase API を await すると
+    // 認証ロックと競合してデッドロックしうるため、ダウンロードは setTimeout で逃がす
+    supabaseClient.auth.onAuthStateChange((event, session) => {
         if (event === 'PASSWORD_RECOVERY') {
             if (session) {
                 currentUser = session.user;
@@ -232,152 +498,320 @@ document.addEventListener('DOMContentLoaded', async () => {
             updateUserUI(currentUser.email);
 
             if (event === 'INITIAL_SESSION' && hasInitialSynced) return;
-            if (event === 'SIGNED_IN' || isNewLogin) {
+            // SIGNED_IN は同一ユーザーで再発火しうる（タブ復帰等）。同期済みなら
+            // 再ダウンロードしない。ただし初回ダウンロード失敗時は再試行する
+            if (isNewLogin || syncedUserId !== session.user.id) {
+                syncDirty = true;
+                refreshSyncState();
                 hasInitialSynced = true;
-                await downloadDataFromCloud();
+                setTimeout(() => { downloadDataFromCloud(); }, 0);
             }
         } else {
             currentUser = null;
             hasInitialSynced = false;
+            syncedUserId = null;
+            syncDirty = false;
+            syncHasError = false;
+            lastSyncedAt = null;
             cancelPendingUpload();
             updateUserUI(null);
         }
     });
 });
 
-// 处理账号注册
+// Supabase の英語エラーを「次に何をすべきか」が分かる文言へ変換する
+function friendlyAuthError(error, fallback) {
+    const msg = String((error && error.message) || error || '');
+    const lower = msg.toLowerCase();
+    console.error('Auth error:', msg);
+    if (lower.includes('invalid login credentials')) {
+        return 'メールアドレスまたはパスワードが正しくありません。確認して再度お試しください。\nパスワードをお忘れの場合は、ログイン画面の「パスワードをお忘れですか？」から再設定してください。';
+    }
+    if (lower.includes('email not confirmed')) {
+        return 'メールアドレスの確認が完了していません。\n確認メールのリンクを開いて有効化してください。届いていない場合は迷惑メールフォルダをご確認ください。';
+    }
+    if (lower.includes('already registered') || lower.includes('already been registered')) {
+        return 'このメールアドレスは登録済みです。そのままログインしてください。\nパスワードをお忘れの場合は、ログイン画面の「パスワードをお忘れですか？」から再設定してください。';
+    }
+    if (lower.includes('same password') || lower.includes('different from the old')) {
+        return '新しいパスワードは現在のパスワードと異なるものにしてください。';
+    }
+    if (lower.includes('password should be') || lower.includes('weak password')) {
+        return 'パスワードの条件を満たしていません。8〜18文字の「英字＋数字」の組み合わせにしてください。';
+    }
+    if (lower.includes('unable to validate email') || lower.includes('invalid email')) {
+        return 'メールアドレスの形式が正しくありません。確認して再度お試しください。';
+    }
+    if (lower.includes('rate limit') || lower.includes('too many requests')) {
+        return '操作が集中しています。少し待ってから再度お試しください。';
+    }
+    if (lower.includes('failed to fetch') || lower.includes('network') || lower.includes('load failed')) {
+        return 'ネットワークに接続できませんでした。接続を確認して再度お試しください。';
+    }
+    if (lower.includes('session') && (lower.includes('expired') || lower.includes('missing') || lower.includes('not found'))) {
+        return 'ログイン状態が切れています。再度ログインしてからお試しください。';
+    }
+    return fallback + (msg ? `\n（${msg}）` : '');
+}
+
+// 送信中はボタンを無効化して二重送信・無反応に見える状態を防ぐ
+function setAuthBusy(busy) {
+    const btn = document.getElementById('auth-submit-btn');
+    if (!btn) return;
+    btn.disabled = busy;
+    btn.classList.toggle('opacity-60', busy);
+    btn.setAttribute('aria-busy', String(busy));
+}
+
+// アカウント登録
 async function handleSignUp(email, password) {
-    if (!supabaseClient) return alert("数据库未连接");
+    if (!supabaseClient) return alert("サーバーに接続できませんでした。ネットワークを確認してページを再読み込みしてください。");
     if (isAuthSubmitting) return;
     isAuthSubmitting = true;
+    setAuthBusy(true);
     try {
-        const { error } = await supabaseClient.auth.signUp({ email, password });
+        const { data, error } = await supabaseClient.auth.signUp({ email, password });
         if (error) {
-            alert("注册失败: " + error.message);
+            alert("登録に失敗しました: " + friendlyAuthError(error, '時間をおいて再度お試しください。'));
+        } else if (data && data.session) {
+            // メール確認が無効な設定では登録と同時にログイン済みになる
+            const passInput = document.getElementById('modal-password');
+            if (passInput) passInput.value = '';
+            alert("🎉 登録が完了し、自動でログインしました。クラウド同期が有効です。");
+            window.closeLoginModal();
+        } else if (data && data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+            // 登録済みメールでも成功扱いで返る設定のため、断定せず両方の案内を出す
+            const safeEmail = escapeAuthHtml(email);
+            showAuthSuccessState(
+                "📩 メールをご確認ください",
+                `<strong class="text-slate-900 font-mono">${safeEmail}</strong> が未登録の場合は確認メールを送信しました。メール内のリンクを開いて有効化してください。<br>登録済みの場合はそのままログインしてください。パスワードをお忘れの場合は再設定機能をご利用ください。<br>メールが届かない場合は迷惑メールフォルダをご確認ください。`
+            );
         } else {
             const safeEmail = escapeAuthHtml(email);
             showAuthSuccessState(
-                "📩 验证邮件已发送！",
-                `我们已向 <strong class="text-slate-900 font-mono">${safeEmail}</strong> 发送了一封激活邮件。<br>请前往您的收件箱点击验证链接，激活后即可畅快刷题。`
+                "📩 確認メールを送信しました",
+                `<strong class="text-slate-900 font-mono">${safeEmail}</strong> 宛に確認メールを送信しました。<br>受信トレイでリンクを開いて有効化すると、すぐに学習を始められます。<br>メールが届かない場合は迷惑メールフォルダとアドレスの入力ミスをご確認ください。`
             );
         }
+    } catch (e) {
+        alert("登録に失敗しました: " + friendlyAuthError(e, '時間をおいて再度お試しください。'));
     } finally {
         isAuthSubmitting = false;
+        setAuthBusy(false);
     }
 }
 
-// 处理登录
+// ログイン
 async function handleSignIn(email, password) {
-    if (!supabaseClient) return alert("数据库未连接");
+    if (!supabaseClient) return alert("サーバーに接続できませんでした。ネットワークを確認してページを再読み込みしてください。");
     if (isAuthSubmitting) return;
     isAuthSubmitting = true;
+    setAuthBusy(true);
     try {
         const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
         if (error) {
-            alert("登录失败: " + error.message);
+            alert("ログインに失敗しました: " + friendlyAuthError(error, '時間をおいて再度お試しください。'));
         } else {
             const passInput = document.getElementById('modal-password');
             if (passInput) passInput.value = '';
-            alert("登录成功！全量同步已激活。");
+            alert("ログインしました。クラウド同期が有効です。");
             window.closeLoginModal();
         }
+    } catch (e) {
+        alert("ログインに失敗しました: " + friendlyAuthError(e, '時間をおいて再度お試しください。'));
     } finally {
         isAuthSubmitting = false;
+        setAuthBusy(false);
     }
 }
 
-// 处理退出登录
-async function handleLogout() {
-    if (!supabaseClient) return;
-    if (!confirm("确定要退出登录吗？（您的云端同步数据将安全保留，本地数据将清空）")) return;
-
-    cancelPendingUpload();
-    const { error } = await supabaseClient.auth.signOut();
-    if (error) {
-        alert("退出登录失败: " + error.message);
-        return;
+// ログアウト前に未送信分を確実に送る。ローカルは退出時に全削除されるため、
+// debounce 待ち・送信中・未同期のいずれもここで解消してから退出する
+async function flushUploadBeforeLogout() {
+    if (!currentUser || !supabaseClient) return true;
+    if (uploadTimer) {
+        clearTimeout(uploadTimer);
+        uploadTimer = null;
     }
-
-    currentUser = null;
-    hasInitialSynced = false;
-    isSyncingFromServer = true;
-    try {
-        const keysToRemove = [];
-        for (let i = 0; i < localStorage.length; i++) {
-            const key = localStorage.key(i);
-            if (key && key.startsWith('toeic_')) {
-                keysToRemove.push(key);
-            }
+    if (syncedUserId !== currentUser.id) {
+        await downloadDataFromCloud();
+        // マージ側が予約したアップロードは直後の直接アップロードで代替する
+        if (uploadTimer) {
+            clearTimeout(uploadTimer);
+            uploadTimer = null;
         }
-        keysToRemove.forEach((k) => originalRemoveItem.call(localStorage, k));
-    } finally {
-        isSyncingFromServer = false;
     }
-
-    alert("已安全退出登录");
-    window.location.reload();
+    let ok = await uploadDataToCloud();
+    const deadline = Date.now() + 8000;
+    while ((isUploading || uploadPendingAfterCurrent || uploadTimer) && Date.now() < deadline) {
+        await new Promise((resolve) => setTimeout(resolve, 100));
+        if (uploadTimer && !isUploading) {
+            clearTimeout(uploadTimer);
+            uploadTimer = null;
+            ok = await uploadDataToCloud();
+        }
+    }
+    if (isUploading || uploadPendingAfterCurrent || uploadTimer) return false;
+    return ok !== false;
 }
 
-// 处理忘记密码
+// ログアウト
+async function handleLogout() {
+    if (!supabaseClient || isLoggingOut) return;
+    if (!confirm("ログアウトしますか？（クラウドの同期データは保持され、この端末のデータは削除されます）")) return;
+
+    isLoggingOut = true;
+    try {
+        const flushed = await flushUploadBeforeLogout();
+        if (!flushed && !confirm(
+            "⚠️ 最新データがクラウドに保存されたことを確認できませんでした（オフラインの可能性があります）。\n" +
+            "今ログアウトするとこの端末のデータが削除され、未同期の進捗が失われる場合があります。\nそれでもログアウトしますか？"
+        )) {
+            return;
+        }
+
+        const { error } = await supabaseClient.auth.signOut();
+        if (error) {
+            alert("ログアウトに失敗しました: " + friendlyAuthError(error, '時間をおいて再度お試しください。'));
+            return;
+        }
+
+        currentUser = null;
+        hasInitialSynced = false;
+        syncedUserId = null;
+        syncDirty = false;
+        syncHasError = false;
+        lastSyncedAt = null;
+        isSyncingFromServer = true;
+        try {
+            const keysToRemove = [];
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key && key.startsWith('toeic_')) {
+                    keysToRemove.push(key);
+                }
+            }
+            keysToRemove.forEach((k) => originalRemoveItem.call(localStorage, k));
+        } finally {
+            isSyncingFromServer = false;
+        }
+
+        alert("ログアウトしました");
+        window.location.reload();
+    } catch (e) {
+        alert("ログアウトに失敗しました: " + friendlyAuthError(e, '時間をおいて再度お試しください。'));
+    } finally {
+        isLoggingOut = false;
+    }
+}
+
+// パスワード再設定メールの送信
 async function handleForgotPassword(email) {
-    if (!supabaseClient) return alert("数据库未连接");
-    if (!email) return alert("⚠️ 请先输入您需要找回密码的邮箱！");
+    if (!supabaseClient) return alert("サーバーに接続できませんでした。ネットワークを確認してページを再読み込みしてください。");
+    if (!email) return alert("⚠️ パスワードを再設定するメールアドレスを入力してください。");
     if (isAuthSubmitting) return;
     isAuthSubmitting = true;
+    setAuthBusy(true);
     try {
         const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
             redirectTo: window.location.origin + window.location.pathname
         });
 
         if (error) {
-            alert("❌ 发送失败: " + error.message);
+            alert("❌ 送信に失敗しました: " + friendlyAuthError(error, '時間をおいて再度お試しください。'));
         } else {
             const safeEmail = escapeAuthHtml(email);
             showAuthSuccessState(
-                "🚀 重置密码邮件已发送！",
-                `系统已向 <strong class="text-slate-900 font-mono">${safeEmail}</strong> 发送了重置凭证。<br>请在 10 分钟内前往邮箱查看并点击安全链接修改您的密码。`
+                "🚀 再設定メールを送信しました",
+                `<strong class="text-slate-900 font-mono">${safeEmail}</strong> が登録済みの場合、再設定メールを送信します。<br>メール内のリンクから早めにパスワードを変更してください（リンクには有効期限があります。期限切れの場合は再送信できます）。<br>メールが届かない場合は迷惑メールフォルダとアドレスの入力ミスをご確認ください。`
             );
         }
+    } catch (e) {
+        alert("❌ 送信に失敗しました: " + friendlyAuthError(e, '時間をおいて再度お試しください。'));
     } finally {
         isAuthSubmitting = false;
+        setAuthBusy(false);
     }
 }
 
-// 处理重置密码
+// パスワードの変更
 async function handleUpdatePassword(newPassword) {
-    if (!supabaseClient) return alert("数据库未连接");
+    if (!supabaseClient) return alert("サーバーに接続できませんでした。ネットワークを確認してページを再読み込みしてください。");
     if (isAuthSubmitting) return;
     isAuthSubmitting = true;
+    setAuthBusy(true);
     try {
         const { error } = await supabaseClient.auth.updateUser({ password: newPassword });
 
         if (error) {
-            alert("❌ 修改失败: " + error.message);
+            alert("❌ 変更に失敗しました: " + friendlyAuthError(error, '時間をおいて再度お試しください。'));
         } else {
             const passInput = document.getElementById('modal-password');
             if (passInput) passInput.value = '';
-            alert("🎉 密码修改成功！新密码已生效，系统已自动为您登录。");
+            alert("🎉 パスワードを変更しました。次回ログイン時は新しいパスワードをご利用ください。");
             window.history.replaceState({}, document.title, window.location.pathname + window.location.search);
             window.closeLoginModal();
         }
+    } catch (e) {
+        alert("❌ 変更に失敗しました: " + friendlyAuthError(e, '時間をおいて再度お試しください。'));
     } finally {
         isAuthSubmitting = false;
+        setAuthBusy(false);
     }
 }
 
-// 从云端数据库加载全部数据并执行增量合并
+// クラウドから全データを取得してマージ
 async function downloadDataFromCloud() {
-    if (!currentUser || !supabaseClient) return;
+    if (!currentUser || !supabaseClient) return false;
+    if (downloadInFlightUserId === currentUser.id) return false;
+    const userId = currentUser.id;
+    downloadInFlightUserId = userId;
+    lastDownloadAttemptAt = Date.now();
+    isDownloading = true;
+    refreshSyncState();
+    try {
+        return await downloadDataFromCloudInner(userId);
+    } finally {
+        if (downloadInFlightUserId === userId) downloadInFlightUserId = null;
+        isDownloading = false;
+        refreshSyncState();
+    }
+}
 
+async function downloadDataFromCloudInner(userId) {
     const { data, error } = await supabaseClient
         .from('user_progress')
         .select('*')
-        .eq('user_id', currentUser.id)
+        .eq('user_id', userId)
         .single();
 
+    // 取得中にユーザーが切り替わっていたら、別ユーザーのデータを混ぜない
+    if (!currentUser || currentUser.id !== userId) return false;
+
     if (error && error.code !== 'PGRST116') {
-        console.error("加载云端同步备份失败:", error.message);
-        return;
+        console.error('クラウドデータの取得に失敗しました:', error.message);
+        syncHasError = true;
+        return false;
+    }
+
+    if (!data) {
+        // クラウドにまだ行が無い初回ログイン時：
+        // ローカルに既存データがあれば初回アップロードする
+        // （次回 setItem まで上がらず、ログアウト時のローカル全削除で失われるため）
+        let hasLocalToeicData = false;
+        for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith('toeic_')) { hasLocalToeicData = true; break; }
+        }
+        syncedUserId = userId;
+        syncHasError = false;
+        lastSyncedAt = Date.now();
+        if (hasLocalToeicData) {
+            scheduleUploadToCloud(800);
+        } else {
+            syncDirty = false;
+        }
+        return true;
     }
 
     if (data && isPlainObject(data.dict_notebook)) {
@@ -385,9 +819,15 @@ async function downloadDataFromCloud() {
         isSyncingFromServer = true;
         try {
             shouldUploadMerged = mergeLocalAndCloudData(data.dict_notebook);
+        } catch (e) {
+            // マージ失敗時は同期済みにせず、アップロードでクラウドを壊さない
+            console.error('クラウドデータのマージに失敗しました:', e);
+            syncHasError = true;
+            return false;
         } finally {
             isSyncingFromServer = false;
         }
+        syncedUserId = userId;
 
         // 各ページの UI 更新
         if (typeof calculateAndRenderStats === 'function') calculateAndRenderStats();
@@ -397,14 +837,30 @@ async function downloadDataFromCloud() {
         if (typeof window.onAuthDataMerged === 'function') window.onAuthDataMerged();
         window.dispatchEvent(new CustomEvent('toeic-data-synced'));
 
+        syncHasError = false;
+        lastSyncedAt = Date.now();
         if (shouldUploadMerged) {
             scheduleUploadToCloud(800);
+        } else {
+            syncDirty = false;
         }
+        return true;
     }
+
+    // dict_notebook が想定外の形式: 全量アップロードで上書き破壊しないよう
+    // 同期済み扱いにせず、アップロードを止めたままにする
+    console.error('クラウドデータの形式が想定外のため、保護のためアップロードを停止しています');
+    syncHasError = true;
+    return false;
 }
 
 // 新単語帳配列（toeic_my_wordbook_v1）のインクリメンタルマージ
-function mergeWordbookLists(localArr, cloudArr) {
+// tombstones を渡さない場合はローカルの tombstone を使う。
+// 有効な削除（d > r）があり、かつエントリの更新時刻（生データの
+// updatedAt / createdAt。無ければ 0）が d 以前のものは除外する。
+// 正規化が「現在時刻」を補完してしまう前に生データで判定するのが要点。
+function mergeWordbookLists(localArr, cloudArr, tombstones) {
+    const tombs = isPlainObject(tombstones) ? tombstones : readLocalTombstones();
     const map = new Map();
     const order = [];
 
@@ -415,6 +871,9 @@ function mergeWordbookLists(localArr, cloudArr) {
             if (!item) return;
             const key = normalizeWbKey(item.word);
             if (!key) return;
+
+            const rawUpdatedMs = toTsMs(raw && (raw.updatedAt ?? raw.createdAt));
+            if (isActiveTombstone(lookupTombstone(tombs, 'wb', key), rawUpdatedMs)) return;
 
             if (!map.has(key)) {
                 map.set(key, item);
@@ -447,7 +906,9 @@ function mergeWordbookLists(localArr, cloudArr) {
                 note: newer.note || older.note,
                 unit: newer.unit || older.unit,
                 book: newer.book || older.book,
-                mastered: Boolean(existing.mastered || item.mastered),
+                // mastered は OR ではなく updatedAt が新しい側を採用する
+                // （習得解除が他端末へ伝播するように）
+                mastered: Boolean(newer.mastered),
                 drillCorrect,
                 drillAttempts,
                 createdAt: earliestCreated,
@@ -462,7 +923,14 @@ function mergeWordbookLists(localArr, cloudArr) {
     return order.map((k) => map.get(k));
 }
 
-// 核心智能合并算法
+// 回答1件の時刻（新形式は ts、旧形式は無し = 0）
+function answeredEntryTs(entry) {
+    return isPlainObject(entry) ? toTsMs(entry.ts) : 0;
+}
+
+// コアのマージ処理。戻り値は「マージ結果をクラウドへ送り返す必要があるか」。
+// tombstone を最初にマージし、その結果で各データの削除を判定する。
+// tombstone が一切無い旧データでは、従来どおり片側のみのキーは素通しする。
 function mergeLocalAndCloudData(cloudData) {
     let changedForCloud = false;
     const localKeys = [];
@@ -472,8 +940,32 @@ function mergeLocalAndCloudData(cloudData) {
     }
     const allKeys = new Set([...localKeys, ...Object.keys(cloudData)]);
 
+    // 1. tombstone 自体を先にマージ（d / r それぞれ max）
+    const localTombRaw = localStorage.getItem(TOMBSTONE_KEY);
+    const rawCloudTomb = cloudData[TOMBSTONE_KEY];
+    const cloudTombRaw = rawCloudTomb === undefined || rawCloudTomb === null
+        ? undefined
+        : (typeof rawCloudTomb === 'string' ? rawCloudTomb : JSON.stringify(rawCloudTomb));
+    const tombstones = mergeTombstoneObjects(
+        safeJsonParse(localTombRaw, {}),
+        safeJsonParse(cloudTombRaw, {})
+    );
+    const hasTombstones = Object.keys(tombstones).length > 0;
+    if (localTombRaw !== null || cloudTombRaw !== undefined) {
+        const mergedTombRaw = JSON.stringify(tombstones);
+        originalSetItem.call(localStorage, TOMBSTONE_KEY, mergedTombRaw);
+        if (mergedTombRaw !== cloudTombRaw) changedForCloud = true;
+    }
+
+    const isKnownMergeKey = (key) =>
+        key === WORDBOOK_KEY ||
+        key === 'toeic_dict_notebook' ||
+        key.startsWith('toeic_ghost_favorites_') ||
+        key.startsWith('toeic_bookmarks_') ||
+        key.startsWith('toeic_answered_list_');
+
     allKeys.forEach((key) => {
-        if (!key || !key.startsWith('toeic_')) return;
+        if (!key || !key.startsWith('toeic_') || key === TOMBSTONE_KEY) return;
 
         const localRaw = localStorage.getItem(key);
         const rawCloudVal = cloudData[key];
@@ -481,33 +973,52 @@ function mergeLocalAndCloudData(cloudData) {
             ? undefined
             : (typeof rawCloudVal === 'string' ? rawCloudVal : JSON.stringify(rawCloudVal));
 
-        // 情况 A: 只有云端有，本地没有 -> 直接同步到本地
-        if (localRaw === null && cloudRaw !== undefined) {
-            originalSetItem.call(localStorage, key, cloudRaw);
-            return;
-        }
-        // 情况 B: 只有本地有，云端没有 -> 保留本地，等待上传云端
-        if (localRaw !== null && cloudRaw === undefined) {
-            changedForCloud = true;
+        // tombstone がある場合は片側のみ・両側同一でも削除判定を通す
+        // （クラウドにだけ残った削除済みデータの復活を防ぐ）
+        const needsMerge = isKnownMergeKey(key)
+            && (hasTombstones || (localRaw !== null && cloudRaw !== undefined));
+
+        if (!needsMerge) {
+            // 従来動作: 片側のみは素通し、両側同一は無変更
+            if (localRaw === null && cloudRaw !== undefined) {
+                originalSetItem.call(localStorage, key, cloudRaw);
+                return;
+            }
+            if (localRaw !== null && cloudRaw === undefined) {
+                changedForCloud = true;
+                return;
+            }
+            if (localRaw === cloudRaw) return;
+        } else if (localRaw !== null && localRaw === cloudRaw && !hasTombstones) {
             return;
         }
 
-        if (localRaw === cloudRaw) return;
-
-        // 情况 C: 两边都有差异 -> 多维度特征合并
         if (key === WORDBOOK_KEY) {
-            const localList = safeJsonParse(localRaw, []);
-            const cloudList = safeJsonParse(cloudRaw, []);
-            const mergedList = mergeWordbookLists(localList, cloudList);
-            const mergedRaw = JSON.stringify(mergedList);
+            const localList = localRaw === null ? [] : safeJsonParse(localRaw, null);
+            const cloudList = cloudRaw === undefined ? [] : safeJsonParse(cloudRaw, null);
+            if (!Array.isArray(localList) || !Array.isArray(cloudList)) {
+                // 想定外の形式は壊さずローカル優先（無ければクラウド素通し）
+                if (localRaw !== null) {
+                    originalSetItem.call(localStorage, key, localRaw);
+                    changedForCloud = true;
+                } else if (cloudRaw !== undefined) {
+                    originalSetItem.call(localStorage, key, cloudRaw);
+                }
+                return;
+            }
+            const mergedRaw = JSON.stringify(mergeWordbookLists(localList, cloudList, tombstones));
             originalSetItem.call(localStorage, key, mergedRaw);
             if (mergedRaw !== cloudRaw) changedForCloud = true;
         } else if (key === 'toeic_dict_notebook') {
-            const localDict = safeJsonParse(localRaw, {});
-            const cloudDict = safeJsonParse(cloudRaw, {});
+            const localDict = localRaw === null ? {} : safeJsonParse(localRaw, null);
+            const cloudDict = cloudRaw === undefined ? {} : safeJsonParse(cloudRaw, null);
             if (!isPlainObject(localDict) || !isPlainObject(cloudDict)) {
-                originalSetItem.call(localStorage, key, localRaw);
-                changedForCloud = true;
+                if (localRaw !== null) {
+                    originalSetItem.call(localStorage, key, localRaw);
+                    changedForCloud = true;
+                } else if (cloudRaw !== undefined) {
+                    originalSetItem.call(localStorage, key, cloudRaw);
+                }
                 return;
             }
             const mergedDict = {};
@@ -515,6 +1026,11 @@ function mergeLocalAndCloudData(cloudData) {
             allWords.forEach((word) => {
                 const localWord = isPlainObject(localDict[word]) ? localDict[word] : null;
                 const cloudWord = isPlainObject(cloudDict[word]) ? cloudDict[word] : null;
+                const newestTs = Math.max(
+                    localWord ? toTsMs(localWord.ts) : 0,
+                    cloudWord ? toTsMs(cloudWord.ts) : 0
+                );
+                if (isActiveTombstone(lookupTombstone(tombstones, 'dict', word), newestTs)) return;
 
                 if (!localWord && cloudWord) {
                     mergedDict[word] = { ...cloudWord };
@@ -537,27 +1053,65 @@ function mergeLocalAndCloudData(cloudData) {
             const mergedRaw = JSON.stringify(mergedDict);
             originalSetItem.call(localStorage, key, mergedRaw);
             if (mergedRaw !== cloudRaw) changedForCloud = true;
-        } else if (key.startsWith('toeic_ghost_favorites_')) {
-            const localFavs = safeJsonParse(localRaw, []);
-            const cloudFavs = safeJsonParse(cloudRaw, []);
+        } else if (key.startsWith('toeic_ghost_favorites_') || key.startsWith('toeic_bookmarks_')) {
+            const isBookmark = key.startsWith('toeic_bookmarks_');
+            const unit = key.slice(isBookmark ? 'toeic_bookmarks_'.length : 'toeic_ghost_favorites_'.length);
+            const tombScope = isBookmark ? 'bm' : 'fav';
+            const localFavs = localRaw === null ? [] : safeJsonParse(localRaw, null);
+            const cloudFavs = cloudRaw === undefined ? [] : safeJsonParse(cloudRaw, null);
             if (Array.isArray(localFavs) && Array.isArray(cloudFavs)) {
-                const mergedRaw = JSON.stringify(Array.from(new Set([...localFavs, ...cloudFavs])));
+                const mergedFavs = Array.from(new Set([...localFavs, ...cloudFavs]))
+                    .filter((qid) => !isActiveTombstone(
+                        lookupTombstone(tombstones, tombScope, `${unit}:${qid}`)
+                    ) && !isActiveTombstone(
+                        lookupTombstone(tombstones, tombScope, `${unit}:*`)
+                    ));
+                const mergedRaw = JSON.stringify(mergedFavs);
                 originalSetItem.call(localStorage, key, mergedRaw);
                 if (mergedRaw !== cloudRaw) changedForCloud = true;
-            } else {
+            } else if (localRaw !== null) {
                 originalSetItem.call(localStorage, key, localRaw);
                 changedForCloud = true;
+            } else if (cloudRaw !== undefined) {
+                originalSetItem.call(localStorage, key, cloudRaw);
             }
         } else if (key.startsWith('toeic_answered_list_')) {
-            const localObj = safeJsonParse(localRaw, null);
-            const cloudObj = safeJsonParse(cloudRaw, null);
+            const unit = key.slice('toeic_answered_list_'.length);
+            const localObj = localRaw === null ? {} : safeJsonParse(localRaw, null);
+            const cloudObj = cloudRaw === undefined ? {} : safeJsonParse(cloudRaw, null);
             if (isPlainObject(localObj) && isPlainObject(cloudObj)) {
-                const mergedRaw = JSON.stringify({ ...cloudObj, ...localObj });
+                const mergedObj = {};
+                const allQids = new Set([...Object.keys(cloudObj), ...Object.keys(localObj)]);
+                allQids.forEach((qid) => {
+                    const hasLocal = Object.prototype.hasOwnProperty.call(localObj, qid);
+                    const hasCloud = Object.prototype.hasOwnProperty.call(cloudObj, qid);
+                    let chosen;
+                    if (hasLocal && hasCloud) {
+                        // ts がある場合は新しい方（LWW）。同点・旧形式同士は
+                        // 従来どおりローカル優先
+                        chosen = answeredEntryTs(localObj[qid]) >= answeredEntryTs(cloudObj[qid])
+                            ? localObj[qid]
+                            : cloudObj[qid];
+                    } else {
+                        chosen = hasLocal ? localObj[qid] : cloudObj[qid];
+                    }
+                    if (isActiveTombstone(
+                        lookupTombstone(tombstones, 'ans', `${unit}:${qid}`),
+                        answeredEntryTs(chosen)
+                    ) || isActiveTombstone(
+                        lookupTombstone(tombstones, 'ans', `${unit}:*`),
+                        answeredEntryTs(chosen)
+                    )) return;
+                    mergedObj[qid] = chosen;
+                });
+                const mergedRaw = JSON.stringify(mergedObj);
                 originalSetItem.call(localStorage, key, mergedRaw);
                 if (mergedRaw !== cloudRaw) changedForCloud = true;
-            } else {
+            } else if (localRaw !== null) {
                 originalSetItem.call(localStorage, key, localRaw);
                 changedForCloud = true;
+            } else if (cloudRaw !== undefined) {
+                originalSetItem.call(localStorage, key, cloudRaw);
             }
         } else if (
             key.startsWith('toeic_total_') ||
@@ -570,10 +1124,12 @@ function mergeLocalAndCloudData(cloudData) {
             originalSetItem.call(localStorage, key, mergedRaw);
             if (mergedRaw !== cloudRaw) changedForCloud = true;
         } else {
-            // 其他未知配置 -> 默认保留本地
+            // その他の未知キー: 従来どおりローカル優先
             if (localRaw !== null) {
                 originalSetItem.call(localStorage, key, localRaw);
                 changedForCloud = true;
+            } else if (cloudRaw !== undefined) {
+                originalSetItem.call(localStorage, key, cloudRaw);
             }
         }
     });
@@ -581,37 +1137,53 @@ function mergeLocalAndCloudData(cloudData) {
     return changedForCloud;
 }
 
-// 打包上传云端
+// 全データをクラウドへアップロード
 async function uploadDataToCloud() {
-    if (!currentUser || !supabaseClient || isSyncingFromServer) return;
+    if (!currentUser || !supabaseClient || isSyncingFromServer) return false;
+    // 初回マージ未完了の全量アップロードはクラウド側だけのデータを消すため禁止
+    if (syncedUserId !== currentUser.id) return false;
     if (isUploading) {
         uploadPendingAfterCurrent = true;
-        return;
+        refreshSyncState();
+        return false;
     }
 
+    const userId = currentUser.id;
     isUploading = true;
+    refreshSyncState();
     try {
         const allToeicData = getAllLocalToeicData();
         const { error } = await supabaseClient
             .from('user_progress')
             .upsert({
-                user_id: currentUser.id,
+                user_id: userId,
                 dict_notebook: allToeicData,
                 updated_at: new Date().toISOString()
             });
-        if (error) console.error("全量同步至云端失败:", error.message);
+        if (error) {
+            console.error('クラウドへのアップロードに失敗しました:', error.message);
+            syncHasError = true;
+            return false;
+        }
+        syncHasError = false;
+        lastSyncedAt = Date.now();
+        if (!uploadPendingAfterCurrent) syncDirty = false;
+        return true;
     } catch (e) {
-        console.error("全量同步至云端异常:", e);
+        console.error('クラウドへのアップロードで例外が発生しました:', e);
+        syncHasError = true;
+        return false;
     } finally {
         isUploading = false;
         if (uploadPendingAfterCurrent && currentUser && supabaseClient && !isSyncingFromServer) {
             uploadPendingAfterCurrent = false;
             scheduleUploadToCloud(500);
         }
+        refreshSyncState();
     }
 }
 
-// 切换顶栏 UI 状态
+// ヘッダーの認証UIを切り替え
 function updateUserUI(email) {
     const loggedOutDiv = document.getElementById('auth-logged-out');
     const loggedInDiv = document.getElementById('auth-logged-in');
@@ -629,9 +1201,10 @@ function updateUserUI(email) {
             loggedInDiv.classList.add('hidden');
         }
     }
+    refreshSyncState();
 }
 
-// 动态重置并恢复弹窗 DOM 状态架构
+// モーダルのDOM状態を初期化
 function resetAuthModalDOM() {
     const emailInput = document.getElementById('modal-email');
     const passInput = document.getElementById('modal-password');
@@ -640,11 +1213,22 @@ function resetAuthModalDOM() {
     const switchText = document.getElementById('auth-switch-text');
     const switchBtn = document.getElementById('auth-switch-btn');
 
-    if (emailInput) emailInput.classList.remove('hidden');
-    if (passInput) passInput.classList.remove('hidden');
+    if (emailInput) {
+        emailInput.classList.remove('hidden');
+        emailInput.placeholder = 'メールアドレス';
+        emailInput.setAttribute('inputmode', 'email');
+        emailInput.setAttribute('autocapitalize', 'none');
+        emailInput.setAttribute('spellcheck', 'false');
+    }
+    if (passInput) {
+        passInput.classList.remove('hidden');
+        passInput.setAttribute('autocapitalize', 'none');
+        passInput.setAttribute('spellcheck', 'false');
+    }
     if (forgotBtn) forgotBtn.classList.remove('hidden');
     if (submitBtn) {
         submitBtn.classList.remove('hidden');
+        submitBtn.disabled = false;
         submitBtn.className = DEFAULT_SUBMIT_BTN_CLASS;
     }
     if (switchText && switchText.parentElement) switchText.parentElement.classList.remove('hidden');
@@ -674,7 +1258,7 @@ window.closeLoginModal = function () {
     if (modal) modal.classList.add('hidden');
 };
 
-// 动态切换登录/注册模式状态机
+// ログイン／新規登録モードの切り替え
 window.toggleAuthMode = function () {
     const title = document.getElementById('auth-modal-title');
     const desc = document.getElementById('auth-modal-desc');
@@ -687,53 +1271,55 @@ window.toggleAuthMode = function () {
 
     if (currentAuthMode === 'register' || currentAuthMode === 'forgot') {
         currentAuthMode = 'login';
-        if (title) title.textContent = 'Sign In (登录账号)';
+        if (title) title.textContent = 'ログイン';
         if (desc) {
-            desc.innerHTML = 'Welcome back! Sign in to restore your cloud progress.<br><span class="text-amber-700 font-medium">欢迎回来！输入邮箱和密码即可同步恢复所有进度。</span>';
+            desc.innerHTML = 'おかえりなさい。メールアドレスとパスワードを入力すると、クラウドの進捗を復元できます。';
         }
         if (emailInput) emailInput.classList.remove('hidden');
         if (passInput) {
             passInput.classList.remove('hidden');
-            passInput.placeholder = 'Password (密码)';
+            passInput.placeholder = 'パスワード';
+            passInput.autocomplete = 'current-password';
         }
         if (forgotBtn) forgotBtn.classList.remove('hidden');
         if (submitBtn) {
             submitBtn.className = DEFAULT_SUBMIT_BTN_CLASS;
-            submitBtn.textContent = 'Sign In (立即登录)';
+            submitBtn.textContent = 'ログインする';
             submitBtn.setAttribute('onclick', "submitAuth('login')");
         }
-        if (switchText) switchText.textContent = 'New here? (新同学请先)';
+        if (switchText) switchText.textContent = '初めての方はこちら';
         if (switchBtn) {
-            switchBtn.textContent = 'Sign Up (去注册)';
+            switchBtn.textContent = '新規登録へ';
             switchBtn.classList.remove('hidden');
         }
     } else {
         currentAuthMode = 'register';
-        if (title) title.textContent = 'Create Account (注册新账号)';
+        if (title) title.textContent = '新規登録';
         if (desc) {
-            desc.innerHTML = 'Sign up first to activate your cloud sync space.<br><span class="text-amber-700 font-medium">请先注册以激活云端同步，防止刷题进度丢失。</span>';
+            desc.innerHTML = '登録するとクラウド同期が有効になり、学習の進捗が失われにくくなります。';
         }
         if (emailInput) emailInput.classList.remove('hidden');
         if (passInput) {
             passInput.classList.remove('hidden');
-            passInput.placeholder = 'Password (常用密码 8-18位字母+数字)';
+            passInput.placeholder = 'パスワード（8〜18文字・英字＋数字）';
+            passInput.autocomplete = 'new-password';
         }
         // バグ修正: forgotBtn.add('hidden') -> forgotBtn.classList.add('hidden')
         if (forgotBtn) forgotBtn.classList.add('hidden');
         if (submitBtn) {
             submitBtn.className = DEFAULT_SUBMIT_BTN_CLASS;
-            submitBtn.textContent = 'Get Started & Sign Up (立即注册并开始)';
+            submitBtn.textContent = '登録して始める';
             submitBtn.setAttribute('onclick', "submitAuth('register')");
         }
-        if (switchText) switchText.textContent = 'Already have an account? (已有账号？)';
+        if (switchText) switchText.textContent = 'アカウントをお持ちの方はこちら';
         if (switchBtn) {
-            switchBtn.textContent = 'Sign In (去登录)';
+            switchBtn.textContent = 'ログインへ';
             switchBtn.classList.remove('hidden');
         }
     }
 };
 
-// 切换至找回密码界面
+// パスワード再設定画面へ
 window.switchToForgotMode = function () {
     resetAuthModalDOM();
     currentAuthMode = 'forgot';
@@ -746,25 +1332,25 @@ window.switchToForgotMode = function () {
     const passInput = document.getElementById('modal-password');
     const forgotBtn = document.getElementById('auth-forgot-btn');
 
-    if (title) title.textContent = 'Reset Password (找回密码)';
+    if (title) title.textContent = 'パスワードの再設定';
     if (desc) {
-        desc.innerHTML = 'Enter your email to receive a password reset link.<br><span class="text-amber-700 font-medium">请输入您的注册邮箱，系统将发送一封重置密码邮件。</span>';
+        desc.innerHTML = '登録メールアドレスを入力すると、パスワード再設定用のリンクを送信します。';
     }
     if (emailInput) emailInput.classList.remove('hidden');
     if (passInput) passInput.classList.add('hidden');
     if (forgotBtn) forgotBtn.classList.add('hidden');
     if (submitBtn) {
-        submitBtn.textContent = 'Send Reset Email (发送重置邮件)';
+        submitBtn.textContent = '再設定メールを送信';
         submitBtn.setAttribute('onclick', "submitAuth('forgot')");
     }
-    if (switchText) switchText.textContent = 'Remembered it? (想起密码了？)';
+    if (switchText) switchText.textContent = 'パスワードを思い出しましたか？';
     if (switchBtn) {
-        switchBtn.textContent = 'Back to Sign In (返回登录)';
+        switchBtn.textContent = 'ログインへ戻る';
         switchBtn.classList.remove('hidden');
     }
 };
 
-// 切换至输入新密码界面
+// 新しいパスワード入力画面へ
 function switchToUpdatePasswordMode() {
     resetAuthModalDOM();
     currentAuthMode = 'reset_new';
@@ -777,26 +1363,27 @@ function switchToUpdatePasswordMode() {
     const passInput = document.getElementById('modal-password');
     const forgotBtn = document.getElementById('auth-forgot-btn');
 
-    if (title) title.textContent = 'Setup New Password (设置新密码)';
+    if (title) title.textContent = '新しいパスワードの設定';
     if (desc) {
-        desc.innerHTML = 'Please enter your secure new password.<br><span class="text-emerald-700 font-medium">安全验证通过！请直接输入您的新密码。</span>';
+        desc.innerHTML = '<span class="text-emerald-700 font-medium">本人確認が完了しました。新しいパスワードを入力してください。</span>';
     }
     if (emailInput) emailInput.classList.add('hidden');
     if (passInput) {
         passInput.classList.remove('hidden');
         passInput.value = '';
-        passInput.placeholder = 'Enter New Password (新密码 8-18位字母+数字)';
+        passInput.placeholder = '新しいパスワード（8〜18文字・英字＋数字）';
+        passInput.autocomplete = 'new-password';
     }
     if (forgotBtn) forgotBtn.classList.add('hidden');
     if (submitBtn) {
-        submitBtn.textContent = 'Save & Sign In (保存新密码并登录)';
+        submitBtn.textContent = '保存してログイン';
         submitBtn.setAttribute('onclick', "submitAuth('reset_new')");
     }
-    if (switchText) switchText.textContent = 'Security Session Active (安全重置通道已激活)';
+    if (switchText) switchText.textContent = '安全な再設定セッションが有効です';
     if (switchBtn) switchBtn.classList.add('hidden');
 }
 
-// UX就地状态重组核心：隐藏输入框，转化为纯提示面板
+// 入力欄を隠して案内パネルに切り替える
 function showAuthSuccessState(title, htmlMessage) {
     const emailInput = document.getElementById('modal-email');
     const passInput = document.getElementById('modal-password');
@@ -815,16 +1402,16 @@ function showAuthSuccessState(title, htmlMessage) {
         descEl.innerHTML = `
             <div class="bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-xl p-3.5 my-2 text-left space-y-2">
                 <div class="flex items-center space-x-1.5 font-bold text-xs text-emerald-800">
-                    <span>📬 Action Required / 需检查邮箱</span>
+                    <span>📬 メールをご確認ください</span>
                 </div>
                 <p class="text-[11px] leading-relaxed font-medium">${htmlMessage}</p>
             </div>
-            <p class="text-[10px] text-slate-400 text-center mt-2">处理完毕后关闭本窗即可。</p>
+            <p class="text-[10px] text-slate-400 text-center mt-2">確認が済んだらこの画面を閉じてください。</p>
         `;
     }
 
     if (submitBtn) {
-        submitBtn.textContent = '我知道了 (Close Alert)';
+        submitBtn.textContent = '閉じる';
         submitBtn.className = 'w-full bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl font-bold transition text-xs cursor-pointer shadow-sm text-center block';
         submitBtn.setAttribute('onclick', 'closeLoginModal()');
     }
@@ -832,27 +1419,52 @@ function showAuthSuccessState(title, htmlMessage) {
     if (switchText && switchText.parentElement) switchText.parentElement.classList.add('hidden');
 }
 
-// 提交表单校验中心
+// フォーム送信と入力チェック
 window.submitAuth = function (type) {
     const emailInput = document.getElementById('modal-email');
     const passInput = document.getElementById('modal-password');
     const email = emailInput ? emailInput.value.trim() : '';
     const pass = passInput ? passInput.value : '';
 
+    const emailLooksValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
     if (type === 'forgot') {
-        if (!email) return alert("⚠️ 请输入邮箱地址！");
+        if (!email) {
+            alert("⚠️ メールアドレスを入力してください。");
+            if (emailInput) emailInput.focus();
+            return;
+        }
+        if (!emailLooksValid) {
+            alert("⚠️ メールアドレスの形式が正しくありません。確認して再度お試しください。");
+            if (emailInput) emailInput.focus();
+            return;
+        }
         return handleForgotPassword(email);
     }
 
     if (type === 'reset_new') {
-        if (!pass) return alert("⚠️ 请输入新密码！");
+        if (!pass) {
+            alert("⚠️ 新しいパスワードを入力してください。");
+            if (passInput) passInput.focus();
+            return;
+        }
     } else {
-        if (!email || !pass) return alert("⚠️ 请输入邮箱和密码！");
+        if (!email || !pass) {
+            alert("⚠️ メールアドレスとパスワードを入力してください。");
+            if (!email && emailInput) emailInput.focus();
+            else if (passInput) passInput.focus();
+            return;
+        }
+        if (!emailLooksValid) {
+            alert("⚠️ メールアドレスの形式が正しくありません。確認して再度お試しください。");
+            if (emailInput) emailInput.focus();
+            return;
+        }
     }
 
     if (type === 'register' || type === 'reset_new') {
-        if (pass.length < 8) return alert("❌ 密码太短啦！请至少设置 8 位。");
-        if (pass.length > 18) return alert("❌ 密码太长啦！请控制在 18 位以内。");
+        if (pass.length < 8) return alert("❌ パスワードが短すぎます。8文字以上にしてください。");
+        if (pass.length > 18) return alert("❌ パスワードが長すぎます。18文字以内にしてください。");
 
         const hasNumber = /\d/.test(pass);
         const hasLetter = /[a-zA-Z]/.test(pass);
@@ -860,9 +1472,9 @@ window.submitAuth = function (type) {
 
         if (isAllSame || !hasNumber || !hasLetter) {
             return alert(
-                "⚠️ 密码太简单有风险！\n\n" +
-                "请使用「字母 + 数字」的常用组合，长度为 8 到 18 位。\n" +
-                "💡 例如: toeic2026, hunter888"
+                "⚠️ パスワードが単純すぎます。\n\n" +
+                "8〜18文字の「英字＋数字」の組み合わせにしてください。\n" +
+                "💡 例: toeic2026, hunter888"
             );
         }
     }
@@ -872,7 +1484,7 @@ window.submitAuth = function (type) {
     if (type === 'reset_new') handleUpdatePassword(pass);
 };
 
-// 未登录免费体验3个单元的权限拦截中心
+// 未ログイン時の無料体験（3ユニットまで）の制限
 window.checkAuthPermission = function (targetUnit) {
     if (currentUser) return true;
 
@@ -889,7 +1501,7 @@ window.checkAuthPermission = function (targetUnit) {
     if (attemptedUnits.has(targetUnit)) return true;
 
     if (attemptedUnits.size >= 3) {
-        alert(`💡 体验额度已满：\n您当前未登录，本地已留下了 ${attemptedUnits.size} 个单元的特训记录。请注册并登录账号，解锁全量隐藏特训章节，并激活多端云同步！`);
+        alert(`💡 無料体験の上限に達しました。\n未ログインのまま ${attemptedUnits.size} ユニット分の記録があります。登録してログインすると、すべてのユニットと端末間のクラウド同期が使えます。`);
         window.openLoginModal();
         return false;
     }

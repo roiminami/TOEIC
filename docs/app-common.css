@@ -3,6 +3,7 @@
  * ============================================================================ */
 
 :root {
+    color-scheme: light;
     --fl-bar-height: 0px;
     --washi-bg: #F6F3EC;
     --washi-card: #FCFBF7;
@@ -15,6 +16,15 @@
     --kincha: #9A6B2F;
     --matcha: #2E6B53;
     --akane: #9B3E3B;
+    /* システムフォントのみ（Webフォント読み込み前提にしない）。
+       中国語解説の表示のため Microsoft YaHei / PingFang SC も含める */
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN",
+        "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP",
+        "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    --font-serif: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho",
+        "YuMincho", "Noto Serif JP", "Songti SC", "SimSun", serif;
+    --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas,
+        "Liberation Mono", monospace;
 }
 
 html, body {
@@ -24,7 +34,7 @@ html, body {
 }
 
 body {
-    font-family: 'Inter', 'Noto Sans JP', 'Noto Sans SC', sans-serif;
+    font-family: var(--font-sans);
     background-image: radial-gradient(rgba(139, 132, 120, 0.06) 1px, transparent 0);
     background-size: 20px 20px;
     min-height: 100vh;
@@ -32,6 +42,7 @@ body {
 }
 
 button, a, select, input, textarea {
+    font-family: inherit;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
 }
@@ -60,11 +71,11 @@ input[type="search"]::-webkit-search-decoration {
 }
 
 .font-mincho {
-    font-family: 'Shippori Mincho', 'Noto Serif JP', serif;
+    font-family: var(--font-serif);
 }
 
 .font-mono-num {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
 }
 
@@ -217,7 +228,7 @@ input[type="search"]::-webkit-search-decoration {
     height: 92px;
     border-radius: 1px 2px 2px 1px;
     box-shadow: inset -1px 0 3px rgba(0, 0, 0, 0.15);
-    font-family: 'Inter', 'Noto Sans JP', sans-serif;
+    font-family: var(--font-sans);
 }
 
 .book-face.back {
@@ -278,11 +289,306 @@ input[type="search"]::-webkit-search-decoration {
     transform: scale(0.85);
 }
 
+/* iOS Safari は font-size 16px 未満の入力欄フォーカス時に自動ズームするため、
+   タッチデバイスでは入力欄のみ 16px に底上げする（select はピッカー表示でズームしないため対象外。
+   test.html の text-[16px] sm:text-xs パターンと同方針を全体へ適用） */
+@media (pointer: coarse) {
+    input, textarea {
+        font-size: 16px !important;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+    }
+}
+/* 同期状態バッジ（auth.js の renderSyncStatus が生成） */
+.toeic-sync-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    line-height: 1;
+    font-weight: 500;
+    color: var(--sumi-muted);
+    white-space: nowrap;
+}
+
+.toeic-sync-status::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background-color: var(--sumi-muted);
+    flex-shrink: 0;
+}
+
+.toeic-sync-status[data-state="idle"] {
+    color: var(--matcha);
+}
+
+.toeic-sync-status[data-state="idle"]::before {
+    background-color: var(--matcha);
+}
+
+.toeic-sync-status[data-state="syncing"] {
+    color: var(--kincha);
+}
+
+.toeic-sync-status[data-state="syncing"]::before {
+    background-color: var(--kincha);
+    animation: toeicSyncPulse 1s ease-in-out infinite;
+}
+
+.toeic-sync-status[data-state="pending"] {
+    color: var(--kincha);
+}
+
+.toeic-sync-status[data-state="pending"]::before {
+    background-color: var(--kincha);
+}
+
+.toeic-sync-status[data-state="error"],
+.toeic-sync-status[data-state="offline"] {
+    color: var(--akane);
+}
+
+.toeic-sync-status[data-state="error"]::before,
+.toeic-sync-status[data-state="offline"]::before {
+    background-color: var(--akane);
+}
+
+@keyframes toeicSyncPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+
+/* ============================================================================
+ * 一覧・単語帳ページの表示整え（index.html / wordbook.html の .app-page 配下のみ。
+ * test.html には .app-page が無いため影響しない）
+ * ============================================================================ */
+.app-page {
+    line-height: 1.55;
+    overflow-x: clip;
+}
+
+.app-page :where(h1, h2, h3) {
+    letter-spacing: 0.01em;
+    text-wrap: balance;
+}
+
+.app-page :where(p, li) {
+    text-wrap: pretty;
+}
+
+.app-page .washi-panel {
+    box-shadow: 0 1px 2px rgba(34, 32, 28, 0.04), 0 10px 24px -18px rgba(34, 32, 28, 0.28);
+}
+
+.app-page :where(select, input, textarea) {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* 横スクロールするチップ列：端で切れてもスクロール可能と分かる余白を確保 */
+.app-page .chip-scroll {
+    padding-block: 2px;
+    scroll-padding-inline: 4px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.app-page .chip-scroll > * {
+    scroll-snap-align: start;
+}
+
+/* サマリー数値タイルの高さ・数字の揃え */
+.app-page .summary-grid > *,
+.app-page .wb-stats > * {
+    min-width: 0;
+}
+
+.app-page .summary-grid .font-mono-num,
+.app-page .wb-stats .font-mono-num {
+    line-height: 1.15;
+}
+
+/* --- 単元カード --- */
+.app-page .unit-card {
+    min-height: 100%;
+}
+
+.app-page .unit-card:hover {
+    box-shadow: 0 2px 4px rgba(34, 32, 28, 0.05), 0 14px 28px -18px rgba(154, 107, 47, 0.45);
+}
+
+.app-page .unit-card:active {
+    transform: translateY(0);
+}
+
+/* タイトル行数を揃え、段階表示・進捗バーの縦位置をカード間で合わせる */
+.app-page .unit-card-title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    min-height: 2.75em;
+    overflow-wrap: anywhere;
+}
+
+/* --- 段階制ガイド --- */
+/* 一覧上部の段階ガイド（1行に収まる控えめな案内） */
+.stage-guide {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    padding: 8px 14px;
+    font-size: 11px;
+    color: var(--sumi-soft);
+}
+
+.stage-guide-label {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    color: var(--sumi);
+    white-space: nowrap;
+}
+
+.stage-guide-note {
+    color: var(--sumi-muted);
+    font-size: 10px;
+}
+
+@media (max-width: 639px) {
+    .stage-guide {
+        padding-inline: 12px;
+        row-gap: 2px;
+    }
+    .stage-guide-note {
+        flex-basis: 100%;
+    }
+}
+
+/* --- 単語帳カード --- */
+.app-page .wb-entry-card {
+    overflow-wrap: anywhere;
+}
+
+.app-page .wb-entry-card :where(p, span, a) {
+    min-width: 0;
+}
+
+/* タッチ端末のタップ領域（単語帳側の既存指定と同方針を一覧にも適用） */
+@media (pointer: coarse) {
+    .app-page :where(button, select, input:not([type="checkbox"]):not([type="file"])) {
+        min-height: 40px;
+    }
+    .app-page .unit-card {
+        min-height: 100%;
+    }
+}
+
+/* ノッチ端末でトップへ戻るボタンがホームインジケータに重ならないように */
+.app-page .sumi-fab {
+    bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* ============================================================================
+ * 最終仕上げ：3ページ共通のデザイン統一
+ * 角丸はパネル16px／内側タイル12px／操作部品8px前後、影は1種類に寄せる
+ * ============================================================================ */
+:root {
+    --radius-panel: 16px;
+    --radius-tile: 12px;
+    --radius-control: 8px;
+    --shadow-panel: 0 1px 2px rgba(34, 32, 28, 0.04), 0 12px 28px -20px rgba(34, 32, 28, 0.32);
+    --shadow-panel-hover: 0 2px 4px rgba(34, 32, 28, 0.05), 0 16px 32px -20px rgba(154, 107, 47, 0.42);
+}
+
+::selection {
+    background-color: rgba(154, 107, 47, 0.22);
+}
+
+/* パネルの影を全ページで統一（test.html 固有指定は撤去済み） */
+.washi-panel,
+.app-page .washi-panel {
+    box-shadow: var(--shadow-panel);
+}
+
+.app-page .unit-card:hover {
+    box-shadow: var(--shadow-panel-hover);
+}
+
+/* 見出しの字間と行間を統一 */
+.app-page :where(h1, h2, h3, h4) {
+    line-height: 1.35;
+}
+
+/* 操作部品の遷移を静かに統一 */
+.app-page :where(button, a, select) {
+    transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+    transition-duration: 0.18s;
+    transition-timing-function: ease;
+}
+
+.app-page :where(button, a):active {
+    transform: translateY(0.5px);
+}
+
+.app-page :where(button, select):disabled {
+    cursor: not-allowed;
+}
+
+/* 入力欄のフォーカスとプレースホルダーを統一 */
+.app-page :where(input, textarea, select):focus {
+    border-color: var(--kincha);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(154, 107, 47, 0.14);
+}
+
+.app-page :where(input, textarea)::placeholder {
+    color: var(--sumi-muted);
+    opacity: 0.85;
+}
+
+/* サブタブ・チップの高さを揃える */
+.wb-subtab {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.app-page .chip-scroll > :where(button, a) {
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+/* サマリータイルの最小高さを揃え、数字の縦位置を合わせる */
+.app-page .summary-grid > *,
+.app-page .wb-stats > * {
+    min-height: 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* 数値の桁揃え */
+.font-mono-num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* タッチ端末では主要操作のタップ領域を確保（test.html にも .app-page 適用済み） */
+@media (pointer: coarse) {
+    .wb-subtab,
+    .app-page .chip-scroll > :where(button, a) {
+        min-height: 40px;
     }
 }

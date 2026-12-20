@@ -5,7 +5,7 @@ const my3DBooksDataset = [
     {
         bookId: "progress",
         enabled: true,
-        title: "学習レポート",
+        title: "学習履歴",
         typeTag: "履歴・分析",
         author: "SYSTEM",
         slogan: "弱点を可視化し克服。",
@@ -40,9 +40,9 @@ const my3DBooksDataset = [
     },
     {
         bookId: "Part5",
-        enabled: true, // config.js に収録されるまで準備中扱い
-        title: "Part 5 2000問チャレンジ",
-        typeTag: "準備中",
+        enabled: true, // config.js に id 1001〜1010（data/p0001-0010.js〜p0091-0100.js）収録済み
+        title: "Part 5（全2000問中100問収録）",
+        typeTag: "文法・語彙",
         author: "TOEIC 990",
         slogan: "頂点を極めよ。",
         sloganColor: "text-neutral-500",
@@ -102,6 +102,7 @@ function render3DBooks() {
         bookContainer.setAttribute('role', 'button');
         bookContainer.setAttribute('tabindex', isEnabled ? '0' : '-1');
         bookContainer.setAttribute('aria-disabled', String(!isEnabled));
+        bookContainer.setAttribute('aria-pressed', 'false');
         bookContainer.setAttribute(
             'aria-label',
             isEnabled ? `${book.title} を表示` : `${book.title}（準備中）`
@@ -130,7 +131,7 @@ function render3DBooks() {
 
         const activate = () => {
             if (!isEnabled) {
-                if (window.MinamiCommon) {
+                if (window.MinamiCommon && typeof window.MinamiCommon.showCustomAlert === 'function') {
                     window.MinamiCommon.showCustomAlert('準備中', `「${book.title}」は現在収録準備中です。`, 'info');
                 }
                 return;
@@ -163,6 +164,7 @@ window.syncBookVisuals = function (activeBookId) {
         const isActive = b.dataset.bookId === activeBookId;
         b.classList.toggle('is-selected', !isAll && isActive);
         b.classList.toggle('is-dimmed', !isAll && !isActive);
+        b.setAttribute('aria-pressed', String(!isAll && isActive));
     });
 };
 
@@ -170,6 +172,10 @@ window.resetBookVisuals = function () {
     window.syncBookVisuals('all');
 };
 
-document.addEventListener('DOMContentLoaded', () => {
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+        render3DBooks();
+    });
+} else {
     render3DBooks();
-});
+}

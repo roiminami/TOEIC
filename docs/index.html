@@ -2,35 +2,62 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="南式TOEIC鬼特訓 — 語彙・弱点克服／Part 5（全2,000問中100問収録）の学習コンソール">
+    <meta name="theme-color" content="#22201C">
     <title>南式TOEIC鬼特訓 | 学習コンソール</title>
+    <link rel="icon" type="image/jpeg" href="table.jpg">
+    <link rel="apple-touch-icon" href="table.jpg">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="南式TOEIC鬼特訓 | 学習コンソール">
+    <meta property="og:description" content="語彙・弱点克服／Part 5（全2,000問中100問収録）の学習コンソール">
+    <meta property="og:url" content="https://toeic.minami.ac.cn/">
+    <meta property="og:image" content="https://toeic.minami.ac.cn/table.jpg">
+    <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts は使わずシステムフォントのみ（app-common.css 側も別途同方針） -->
+    <!-- Tailwind Play CDN は版固定のみ。公式に本番非推奨で配信内容の不変性が保証されないため SRI は付けない -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.485.0/dist/umd/lucide.min.js"
+            integrity="sha384-sAs3HYoNQevMjFALERQAVPbiOtO7/sUe3uIRR0oIMUWaL7L4RgPfCxw8F/sOpQ8i"
+            crossorigin="anonymous"></script>
     <link rel="stylesheet" href="app-common.css">
+    <style>
+        body, button, input, select, textarea {
+            font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans JP", "Microsoft YaHei", sans-serif;
+        }
+        .font-mincho {
+            font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+        }
+        .font-mono-num, .font-mono {
+            font-family: ui-monospace, "SF Mono", Consolas, monospace;
+        }
+    </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="app-page min-h-screen flex flex-col">
 
     <!-- 固定ヘッダー（FocusLinkバーの高さに自動追従） -->
     <header class="washi-header sticky z-40 border-b border-[#E1DCCF]" style="top: var(--fl-bar-height, 0px);">
-        <div class="max-w-6xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+        <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-14 flex items-center justify-between gap-2">
             <!-- ブランド -->
             <a href="index.html" class="flex items-center gap-2.5 shrink-0 group">
                 <span class="hanko-seal w-8 h-8 flex items-center justify-center font-mincho text-sm font-bold tracking-tight select-none">南</span>
                 <div class="leading-tight">
-                    <div class="font-mincho text-sm sm:text-base font-bold text-[#22201C] tracking-tight">南式TOEIC鬼特訓</div>
-                    <div class="text-[10px] text-[#8B8478] hidden sm:block">語彙・弱点克服ワークベンチ</div>
+                    <h1 class="font-mincho text-sm sm:text-base font-bold text-[#22201C] tracking-tight">南式TOEIC鬼特訓</h1>
+                    <div class="text-[10px] text-[#8B8478] hidden sm:block">語彙・Part 5・弱点克服</div>
                 </div>
             </a>
 
             <!-- 右側ナビ・認証 -->
             <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
+                <!-- 同期状態（auth.js の window.ToeicSync / toeic-sync-state イベント連携。API が無ければ非表示） -->
+                <span id="sync-state" role="status" aria-live="polite" title="クラウド同期の状態"
+                      class="hidden items-center gap-1.5 px-2 py-1 rounded-md border border-[#E1DCCF] bg-[#FCFBF7] text-[10px] text-[#57524A] whitespace-nowrap shrink-0">
+                    <span id="sync-state-dot" class="w-1.5 h-1.5 rounded-full bg-[#8B8478]" aria-hidden="true"></span>
+                    <span id="sync-state-label"></span>
+                </span>
                 <a href="wordbook.html"
-                   class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg border border-[#E1DCCF] bg-[#FCFBF7] hover:bg-[#EFECE3] text-xs font-medium text-[#22201C] transition shrink-0">
+                   class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg border border-[#E1DCCF] bg-[#FCFBF7] hover:bg-[#EFECE3] text-xs font-medium text-[#22201C] transition shrink-0">
                     <i data-lucide="book-marked" class="w-3.5 h-3.5 text-[#9A6B2F]"></i>
                     <span>単語帳</span>
                     <span id="header-wordbook-count" class="font-mono-num text-[10px] px-1.5 py-0.5 rounded-full bg-[#EFECE3] text-[#57524A]">0</span>
@@ -39,11 +66,11 @@
                 <!-- 未ログイン表示（auth.js 連携） -->
                 <div id="auth-logged-out" class="flex items-center gap-1.5 shrink-0">
                     <button type="button" onclick="window.openLoginModal?.()"
-                            class="px-2.5 py-1.5 rounded-lg border border-[#E1DCCF] bg-[#FCFBF7] hover:bg-[#EFECE3] text-[11px] sm:text-xs font-medium text-[#57524A] transition cursor-pointer">
+                            class="px-2.5 py-2 rounded-lg border border-[#E1DCCF] bg-[#FCFBF7] hover:bg-[#EFECE3] text-[11px] sm:text-xs font-medium text-[#57524A] transition cursor-pointer">
                         ログイン
                     </button>
                     <button type="button" onclick="window.openRegisterModal?.()"
-                            class="px-2.5 py-1.5 rounded-lg bg-[#22201C] hover:bg-[#9A6B2F] text-[#FCFBF7] text-[11px] sm:text-xs font-medium transition cursor-pointer hidden sm:inline-flex">
+                            class="px-2.5 py-2 rounded-lg bg-[#22201C] hover:bg-[#9A6B2F] text-[#FCFBF7] text-[11px] sm:text-xs font-medium transition cursor-pointer hidden sm:inline-flex">
                         新規登録
                     </button>
                 </div>
@@ -54,34 +81,34 @@
                           class="w-7 h-7 rounded-full bg-[#22201C] text-[#FCFBF7] text-xs font-bold flex items-center justify-center shrink-0">U</span>
                     <span id="user-email-display"
                           class="text-[11px] text-[#57524A] max-w-[110px] sm:max-w-[160px] truncate hidden md:inline"></span>
-                    <button type="button" onclick="handleLogout?.()"
-                            class="px-2 py-1.5 rounded-lg border border-[#E1DCCF] bg-[#FCFBF7] hover:bg-[#F8EFEE] hover:text-[#9B3E3B] hover:border-[#E5C7C6] text-[11px] font-medium text-[#57524A] transition shrink-0 cursor-pointer">
-                        退出
+                    <button type="button" onclick="window.handleLogout?.()"
+                            class="px-2 py-2 rounded-lg border border-[#E1DCCF] bg-[#FCFBF7] hover:bg-[#F8EFEE] hover:text-[#9B3E3B] hover:border-[#E5C7C6] text-[11px] font-medium text-[#57524A] transition shrink-0 cursor-pointer">
+                        ログアウト
                     </button>
                 </div>
             </div>
         </div>
     </header>
 
-    <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-5">
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-6 py-4 sm:py-7 space-y-4 sm:space-y-5">
 
         <!-- 3D本棚デスク & サマリー -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 items-stretch">
             <!-- 3D本棚デスク（books.js が #deskAssetWrapper に描画） -->
             <div class="lg:col-span-7 washi-panel washi-accent-top rounded-2xl overflow-hidden flex flex-col">
                 <div class="px-4 py-2.5 border-b border-[#E1DCCF] flex items-center justify-between gap-2 bg-[#FCFBF7]">
                     <div class="flex items-center gap-2 min-w-0">
                         <i data-lucide="library" class="w-4 h-4 text-[#9A6B2F] shrink-0"></i>
-                        <h1 class="font-mincho text-sm font-bold text-[#22201C] truncate">教材デスク</h1>
+                        <h2 class="font-mincho text-sm font-bold text-[#22201C] truncate">教材デスク</h2>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
                         <span id="desk-filter-status"
-                              class="text-[10px] font-medium text-[#57524A] bg-[#EFECE3] border border-[#E1DCCF] px-2 py-0.5 rounded-md shrink-0 whitespace-nowrap">
-                            表示中: 全ユニット
+                              class="text-[10px] font-medium text-[#57524A] bg-[#EFECE3] border border-[#E1DCCF] px-2 py-0.5 rounded-md whitespace-nowrap max-w-[46vw] sm:max-w-[320px] truncate">
+                            表示中：全単元
                         </span>
                         <button type="button" id="desk-reset-btn"
-                                class="text-[10px] font-medium text-[#8B8478] hover:text-[#22201C] underline underline-offset-2 cursor-pointer whitespace-nowrap">
-                            全表示
+                                class="text-[11px] font-medium text-[#8B8478] hover:text-[#22201C] underline underline-offset-2 cursor-pointer whitespace-nowrap px-1.5 py-1.5 -my-1">
+                            絞り込みを解除
                         </button>
                     </div>
                 </div>
@@ -94,7 +121,7 @@
                     <div class="absolute inset-0 bg-gradient-to-t from-[#1C1812]/55 via-transparent to-[#1C1812]/15 pointer-events-none"></div>
                     <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
                         <span class="text-[10px] text-[#FCFBF7]/85 bg-[#22201C]/65 backdrop-blur-sm px-2 py-1 rounded-md border border-white/10">
-                            本をクリック（または Enter）して絞り込み
+                            本を選ぶ
                         </span>
                     </div>
                 </div>
@@ -105,18 +132,18 @@
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
                         <i data-lucide="bar-chart-3" class="w-4 h-4 text-[#9A6B2F]"></i>
-                        <h2 class="font-mincho text-sm font-bold text-[#22201C]">学習状況サマリー</h2>
+                        <h2 class="font-mincho text-sm font-bold text-[#22201C]">学習サマリー</h2>
                     </div>
                     <button type="button" id="open-progress-tab-btn"
-                            class="text-[11px] font-medium text-[#9A6B2F] hover:text-[#22201C] inline-flex items-center gap-1 cursor-pointer">
-                        <span>履歴ビュー</span>
+                            class="text-[11px] font-medium text-[#9A6B2F] hover:text-[#22201C] inline-flex items-center gap-1 cursor-pointer px-1.5 py-1.5 -my-1">
+                        <span>学習履歴</span>
                         <i data-lucide="arrow-right" class="w-3 h-3"></i>
                     </button>
                 </div>
 
-                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2.5">
+                <div class="summary-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2.5">
                     <div class="rounded-xl bg-[#EFECE3]/60 border border-[#E1DCCF] p-3">
-                        <div class="text-[10px] text-[#8B8478]">累計解答数</div>
+                        <div class="text-[10px] text-[#8B8478]">完了した問題数</div>
                         <div class="mt-0.5 flex items-baseline gap-1">
                             <span id="stat-total-answered" class="font-mono-num text-xl font-semibold text-[#22201C]">0</span>
                             <span class="text-[10px] text-[#8B8478]">問</span>
@@ -124,40 +151,42 @@
                     </div>
 
                     <div class="rounded-xl bg-[#EFF5F2] border border-[#C5DDD2] p-3">
-                        <div class="text-[10px] text-[#2E6B53]">総合正答率</div>
+                        <div class="text-[10px] text-[#2E6B53]">ベスト正答率</div>
                         <div class="mt-0.5 flex items-baseline gap-0.5">
-                            <span id="stat-accuracy" class="font-mono-num text-xl font-semibold text-[#2E6B53]">0</span>
-                            <span class="text-[11px] text-[#2E6B53]">%</span>
+                            <span id="stat-accuracy" class="font-mono-num text-xl font-semibold text-[#2E6B53]">—</span>
+                            <span id="stat-accuracy-unit" class="text-[11px] text-[#2E6B53] hidden">%</span>
                         </div>
                     </div>
 
                     <div class="rounded-xl bg-[#FCFBF7] border border-[#E1DCCF] p-3">
-                        <div class="text-[10px] text-[#8B8478]">着手ユニット</div>
+                        <div class="text-[10px] text-[#8B8478]">着手単元</div>
                         <div class="mt-0.5 flex items-baseline gap-1">
                             <span id="stat-units-started" class="font-mono-num text-lg font-semibold text-[#22201C]">0</span>
                             <span class="text-[10px] text-[#8B8478]">/ <span id="stat-units-total" class="font-mono-num">0</span></span>
                         </div>
                     </div>
 
-                    <div class="rounded-xl bg-[#F8EFEE] border border-[#E5C7C6] p-3">
-                        <div class="text-[10px] text-[#9B3E3B]">要復習（誤答）</div>
+                    <button type="button" id="summary-mistakes-btn" aria-label="誤答ノートのある単元を表示"
+                            class="rounded-xl bg-[#F8EFEE] border border-[#E5C7C6] hover:border-[#9B3E3B] p-3 text-left transition cursor-pointer">
+                        <div class="text-[10px] text-[#9B3E3B] flex items-center justify-between"><span>誤答ノート</span><i data-lucide="chevron-right" class="w-3 h-3"></i></div>
                         <div class="mt-0.5 flex items-baseline gap-1">
                             <span id="stat-mistakes" class="font-mono-num text-lg font-semibold text-[#9B3E3B]">0</span>
                             <span class="text-[10px] text-[#9B3E3B]">件</span>
                         </div>
-                    </div>
+                    </button>
 
-                    <div class="rounded-xl bg-[#FAF3E3] border border-[#E8D4A2] p-3">
-                        <div class="text-[10px] text-[#9A6B2F]">途中保存あり</div>
+                    <button type="button" id="summary-inprogress-btn" aria-label="途中保存のある単元を表示"
+                            class="rounded-xl bg-[#FAF3E3] border border-[#E8D4A2] hover:border-[#9A6B2F] p-3 text-left transition cursor-pointer">
+                        <div class="text-[10px] text-[#9A6B2F] flex items-center justify-between"><span>途中保存あり</span><i data-lucide="chevron-right" class="w-3 h-3"></i></div>
                         <div class="mt-0.5 flex items-baseline gap-1">
                             <span id="stat-inprogress" class="font-mono-num text-lg font-semibold text-[#9A6B2F]">0</span>
                             <span class="text-[10px] text-[#9A6B2F]">単元</span>
                         </div>
-                    </div>
+                    </button>
 
                     <a href="wordbook.html" class="rounded-xl bg-[#FCFBF7] border border-[#E1DCCF] hover:border-[#9A6B2F] p-3 transition block">
                         <div class="text-[10px] text-[#8B8478] flex items-center justify-between">
-                            <span>マイ単語帳</span>
+                            <span>単語帳</span>
                             <i data-lucide="chevron-right" class="w-3 h-3 text-[#8B8478]"></i>
                         </div>
                         <div class="mt-0.5 flex items-baseline gap-1">
@@ -167,39 +196,41 @@
                     </a>
                 </div>
 
-                <div class="text-[11px] text-[#8B8478] flex items-center justify-between pt-1 border-t border-[#E1DCCF]/70">
-                    <span>累計復習回数: <strong id="stat-reviews" class="font-mono-num text-[#57524A]">0</strong> 回</span>
-                    <span class="text-[10px]">未ログイン時は3単元まで体験可</span>
+                <div class="text-[11px] text-[#8B8478] flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between pt-1 border-t border-[#E1DCCF]/70">
+                    <span class="shrink-0">累計復習：<strong id="stat-reviews" class="font-mono-num text-[#57524A]">0</strong> 回</span>
+                    <span id="guest-limit-note" class="text-[10px] leading-relaxed sm:text-right">未ログイン時は完了済み3単元まで体験可（再学習は上限外）</span>
                 </div>
             </div>
         </section>
 
         <!-- 履歴モード専用：セクション別進捗パネル -->
-        <section id="stats-panel" class="hidden washi-panel rounded-2xl p-4 sm:p-5 fade-in-soft">
+        <section id="stats-panel" class="hidden washi-panel rounded-2xl p-4 fade-in-soft">
             <div class="flex items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-2">
                     <i data-lucide="activity" class="w-4 h-4 text-[#9A6B2F]"></i>
-                    <h2 class="font-mincho text-sm font-bold text-[#22201C]">セクション別 進捗レポート</h2>
+                    <h2 class="font-mincho text-sm font-bold text-[#22201C]">セクション別進捗</h2>
                 </div>
-                <span class="text-[10px] text-[#8B8478]">※ 学習データがある単元を中心に集計</span>
+                <span class="text-[10px] text-[#8B8478]">着手＝履歴あり／正答率＝ベスト記録</span>
             </div>
             <div id="progress-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
         </section>
 
         <!-- 教材タブ・検索・絞り込み -->
         <section id="modules-section" class="space-y-3 scroll-mt-20">
+            <h2 class="sr-only">単元一覧</h2>
             <div class="washi-panel rounded-2xl p-3.5 sm:p-4 space-y-3">
                 <!-- 上段：教材クイックチップ + 検索バー -->
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                    <div id="book-quick-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+                    <div id="book-quick-chips" class="chip-scroll flex items-center gap-1.5 overflow-x-auto no-scrollbar min-w-0"></div>
 
                     <div class="relative w-full md:w-72 shrink-0">
                         <i data-lucide="search" class="w-4 h-4 text-[#8B8478] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                         <input id="searchConsoleInput" type="search" autocomplete="off"
-                               placeholder="単元・語番号・補①・難語 で検索..."
-                               class="w-full pl-9 pr-8 py-2 rounded-xl border border-[#E1DCCF] bg-[#F6F3EC] text-xs text-[#22201C] placeholder:text-[#8B8478] focus:bg-[#FCFBF7] transition">
+                               aria-label="単元検索"
+                               placeholder="単元・語番号・補①・難語・Part 5で検索…"
+                               class="w-full pl-9 pr-10 py-2 rounded-xl border border-[#E1DCCF] bg-[#F6F3EC] text-base sm:text-xs text-[#22201C] placeholder:text-[#8B8478] focus:bg-[#FCFBF7] transition">
                         <button type="button" id="search-clear-btn" aria-label="検索をクリア"
-                                class="hidden absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-md text-[#8B8478] hover:text-[#22201C] hover:bg-[#EFECE3] cursor-pointer">
+                                class="hidden absolute right-1 top-1/2 -translate-y-1/2 p-2 rounded-md text-[#8B8478] hover:text-[#22201C] hover:bg-[#EFECE3] cursor-pointer">
                             <i data-lucide="x" class="w-3.5 h-3.5"></i>
                         </button>
                     </div>
@@ -207,41 +238,58 @@
 
                 <!-- 下段：セクションフィルタ & ステータスフィルタ -->
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-[#E1DCCF]/70">
-                    <div id="section-filter-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
-                    <div id="status-filter-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0"></div>
+                    <div id="section-filter-chips" class="chip-scroll flex items-center gap-1.5 overflow-x-auto no-scrollbar min-w-0"></div>
+                    <div id="status-filter-chips" class="chip-scroll flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:shrink-0 min-w-0"></div>
                 </div>
 
                 <!-- 現在のフィルタ状態・件数 -->
-                <div class="flex items-center justify-between gap-2 pt-1 text-[11px] text-[#57524A]">
-                    <div id="active-filter-banner" class="flex items-center gap-2 min-w-0">
-                        <span id="result-count-label" class="font-medium text-[#22201C] truncate">0 ユニット</span>
+                <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 pt-1 text-[11px] text-[#57524A]">
+                    <div id="active-filter-banner" class="flex items-center gap-2 min-w-0" aria-live="polite">
+                        <span id="result-count-label" class="font-medium text-[#22201C] truncate">0単元</span>
                         <span id="result-questions-label" class="text-[10px] text-[#8B8478] shrink-0"></span>
                     </div>
-                    <button type="button" id="reset-all-filters-btn"
-                            class="hidden text-[11px] font-medium text-[#A63D36] hover:underline underline-offset-2 shrink-0 cursor-pointer">
-                        条件をリセット
-                    </button>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <label class="flex items-center gap-1 text-[10px] text-[#8B8478]">並び替え
+                            <select id="sort-select" aria-label="単元の並び替え"
+                                    class="py-1.5 pl-1.5 pr-1 rounded-lg border border-[#E1DCCF] bg-[#FCFBF7] text-[11px] text-[#57524A] cursor-pointer">
+                                <option value="standard">教材順</option>
+                                <option value="priority">途中保存・誤答ノート優先</option>
+                                <option value="accuracy">正答率が低い順</option>
+                                <option value="unstarted">未着手優先</option>
+                            </select>
+                        </label>
+                        <button type="button" id="reset-all-filters-btn"
+                                class="hidden text-[11px] font-medium text-[#A63D36] hover:underline underline-offset-2 shrink-0 cursor-pointer px-1 py-1.5">
+                            絞り込みを解除
+                        </button>
+                    </div>
                 </div>
             </div>
 
-            <!-- ユニットカード一覧 -->
-            <div id="modules-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+            <!-- 段階制の案内 -->
+            <div class="stage-guide washi-panel rounded-2xl" aria-label="学習の進め方">
+                <span class="stage-guide-label">段階的にレベルアップ</span>
+                <span class="stage-guide-note">解き終えると次へ進めます</span>
+            </div>
+
+            <!-- 単元カード一覧 -->
+            <div id="modules-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
         </section>
     </main>
 
-    <footer class="max-w-6xl w-full mx-auto px-4 py-6 text-center text-[11px] text-[#8B8478]">
-        南式TOEIC鬼特訓 — 学習記録はこのブラウザに自動保存されます。ログインするとクラウド同期が有効になります。
+    <footer class="max-w-6xl w-full mx-auto px-3.5 sm:px-6 pt-2 pb-7 text-center text-[11px] leading-relaxed text-[#8B8478]">
+        学習記録はブラウザに自動保存され、ログインでクラウド同期されます。
     </footer>
 
-    <!-- モバイル向けトップへ戻るボタン（無効クラス /92 を .sumi-fab で置換） -->
-    <button type="button" id="mobile-top-btn" aria-label="ページ上部へ戻る"
+    <!-- モバイル向けトップへ戻るボタン -->
+    <button type="button" id="mobile-top-btn" aria-label="ページ上部へ戻る" tabindex="-1"
             class="sumi-fab fixed right-4 bottom-5 z-30 w-10 h-10 rounded-full text-[#FCFBF7] shadow-lg flex items-center justify-center opacity-0 pointer-events-none translate-y-2 transition-all duration-200 cursor-pointer">
         <i data-lucide="arrow-up" class="w-4 h-4"></i>
     </button>
 
     <!-- ログイン／登録／パスワード再設定モーダル（auth.js 必須ID準拠） -->
     <div id="login-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title"
-         class="hidden fixed inset-0 z-50 bg-[#22201C]/50 backdrop-blur-xs flex items-center justify-center p-4">
+         class="hidden fixed inset-0 z-50 bg-[#22201C]/50 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="washi-panel washi-accent-top rounded-2xl w-full max-w-sm p-5 relative fade-in-soft">
             <button type="button" onclick="window.closeLoginModal?.()" aria-label="閉じる"
                     class="absolute right-3 top-3 p-1.5 rounded-lg text-[#8B8478] hover:text-[#22201C] hover:bg-[#EFECE3] cursor-pointer">
@@ -250,17 +298,17 @@
 
             <div class="flex items-center gap-2 mb-2 pr-6">
                 <span class="hanko-seal w-6 h-6 flex items-center justify-center font-mincho text-xs font-bold shrink-0">南</span>
-                <h2 id="auth-modal-title" class="font-mincho text-base font-bold text-[#22201C]">Sign In (ログイン)</h2>
+                <h2 id="auth-modal-title" class="font-mincho text-base font-bold text-[#22201C]">ログイン</h2>
             </div>
             <p id="auth-modal-desc" class="text-[11px] text-[#57524A] leading-relaxed mb-4">
-                メールアドレスとパスワードを入力してクラウド同期を有効にします。
+                ログインすると学習記録がクラウド同期されます。
             </p>
 
             <form class="space-y-3" onsubmit="event.preventDefault(); document.getElementById('auth-submit-btn')?.click();">
-                <input id="modal-email" type="email" autocomplete="email" placeholder="Email (メールアドレス)"
-                       class="w-full px-3 py-2.5 rounded-xl border border-[#E1DCCF] bg-[#F6F3EC] text-xs text-[#22201C] focus:bg-[#FCFBF7] transition">
-                <input id="modal-password" type="password" autocomplete="current-password" placeholder="Password (パスワード)"
-                       class="w-full px-3 py-2.5 rounded-xl border border-[#E1DCCF] bg-[#F6F3EC] text-xs text-[#22201C] focus:bg-[#FCFBF7] transition">
+                <input id="modal-email" type="email" autocomplete="email" aria-label="メールアドレス" placeholder="メールアドレス"
+                       class="w-full px-3 py-2.5 rounded-xl border border-[#E1DCCF] bg-[#F6F3EC] text-base sm:text-xs text-[#22201C] focus:bg-[#FCFBF7] transition">
+                <input id="modal-password" type="password" autocomplete="current-password" aria-label="パスワード" placeholder="パスワード"
+                       class="w-full px-3 py-2.5 rounded-xl border border-[#E1DCCF] bg-[#F6F3EC] text-base sm:text-xs text-[#22201C] focus:bg-[#FCFBF7] transition">
 
                 <div class="flex justify-end">
                     <button type="button" id="auth-forgot-btn" onclick="window.switchToForgotMode?.()"
@@ -270,8 +318,8 @@
                 </div>
 
                 <button type="button" id="auth-submit-btn" onclick="window.submitAuth?.('login')"
-                        class="w-full bg-slate-900 text-white py-2.5 rounded-xl font-bold hover:bg-amber-600 transition text-xs cursor-pointer shadow-sm">
-                    Sign In (立即登录)
+                        class="w-full bg-[#22201C] text-[#FCFBF7] py-2.5 rounded-xl font-bold hover:bg-[#9A6B2F] transition text-xs cursor-pointer shadow-sm">
+                    ログインする
                 </button>
             </form>
 
@@ -287,7 +335,7 @@
 
     <!-- 共通アラート／確認モーダル（app-common.js 必須ID準拠） -->
     <div id="custom-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
-         class="hidden fixed inset-0 z-50 bg-[#22201C]/50 backdrop-blur-xs flex items-center justify-center p-4">
+         class="hidden fixed inset-0 z-50 bg-[#22201C]/50 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="washi-panel rounded-2xl w-full max-w-sm p-5 fade-in-soft">
             <div class="flex items-start gap-2.5">
                 <div id="modal-icon-container" class="mt-0.5 shrink-0"></div>
@@ -310,14 +358,16 @@
     </div>
 
     <!-- 依存スクリプト（読み込み順に注意） -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"
+            integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV"
+            crossorigin="anonymous"></script>
     <script src="config.js"></script>
     <script src="unit-meta.js"></script>
     <script src="app-common.js"></script>
     <script src="books.js"></script>
     <script src="auth.js"></script>
     <!-- 外部バー利用時はそのまま維持（未配置ならコメントアウト可） -->
-    <script src="focuslink-bar.js" defer></script>
+    <script src="https://focuslink.minami.ac.cn/focuslink-bar.js" defer></script>
 
     <script>
         (function () {
@@ -326,17 +376,32 @@
             const C = window.MinamiCommon;
             const UM = window.UnitMeta;
 
+            if (!C || !UM) {
+                // app-common.js / unit-meta.js の読み込み失敗時に無言で空表示にしない
+                const grid = document.getElementById('modules-grid');
+                if (grid) {
+                    grid.textContent = '学習コンソールの読み込みに失敗しました。ページを再読み込みしてください。';
+                }
+                return;
+            }
+
             let currentBookFilter = 'all';
             let currentSectionFilter = 'all';
             let currentStatusFilter = 'all';
+            let currentSort = 'standard';
             let lastFilterChangeAt = 0;
+            const sectionLabelByKey = new Map();
 
+            // 「苦手」は完了済み（受験済み）でベスト正答率が70%未満の単元のみ。未受験・途中のみは含めない。
+            // 「誤答ノート」は誤答の記録（toeic_ghost_favorites_*）で、ブックマーク／単語帳とは別表示。
+            const WEAK_ACCURACY_THRESHOLD = 70;
             const STATUS_OPTIONS = [
                 { key: 'all', label: '全状態' },
                 { key: 'unstarted', label: '未着手' },
-                { key: 'inprogress', label: '途中あり' },
-                { key: 'mistakes', label: '誤答あり' },
-                { key: 'completed', label: '学習済' }
+                { key: 'inprogress', label: '途中保存あり' },
+                { key: 'weak', label: '苦手', title: '完了済みで正答率70%未満の単元のみ（未受験は含みません）' },
+                { key: 'mistakes', label: '誤答ノートあり' },
+                { key: 'completed', label: '完了済み' }
             ];
 
             function getModules() {
@@ -352,7 +417,7 @@
             }
 
             function getBookLabel(bookId) {
-                if (bookId === 'all') return '全ユニット';
+                if (bookId === 'all') return '全単元';
                 if (bookId === 'progress') return '学習履歴';
                 const found = getBooksDataset().find((b) => b && b.bookId === bookId);
                 return found ? found.title : bookId;
@@ -368,6 +433,24 @@
                 const accuracy = total > 0 ? Math.round((correct / total) * 100) : null;
                 const hasHistory = total > 0 || inProgress > 0 || mistakes > 0 || reviews > 0;
                 return { total, correct, reviews, inProgress, mistakes, accuracy, hasHistory };
+            }
+
+            // 未ログイン制限の見せ方用。数え方は auth.js checkAuthPermission と同一
+            // （toeic_total_ > 0 の単元数。途中保存のみ・完了済みの再学習は上限に数えない）
+            function getGuestState() {
+                const loggedInEl = document.getElementById('auth-logged-in');
+                const isLoggedIn = Boolean(loggedInEl && !loggedInEl.classList.contains('hidden'));
+                const attempted = new Set();
+                try {
+                    for (let i = 0; i < localStorage.length; i++) {
+                        const key = localStorage.key(i);
+                        if (key && key.startsWith('toeic_total_')
+                            && parseInt(localStorage.getItem(key) || '0', 10) > 0) {
+                            attempted.add(key.replace('toeic_total_', ''));
+                        }
+                    }
+                } catch { /* localStorage 不可時は制限表示なし */ }
+                return { isLoggedIn, attempted, limitReached: !isLoggedIn && attempted.size >= 3 };
             }
 
             function getTypeBadgeLabel(normType) {
@@ -388,7 +471,7 @@
                 );
 
                 const items = [
-                    { bookId: 'all', label: 'すべて' },
+                    { bookId: 'all', label: '全教材' },
                     ...books.map((b) => ({ bookId: b.bookId, label: b.title })),
                     { bookId: 'progress', label: '学習履歴' }
                 ];
@@ -398,8 +481,8 @@
                     const cls = active
                         ? 'bg-[#22201C] text-[#FCFBF7] border-[#22201C]'
                         : 'bg-[#FCFBF7] text-[#57524A] border-[#E1DCCF] hover:bg-[#EFECE3]';
-                    return `<button type="button" data-book-chip="${C.escapeHtml(item.bookId)}"
-                                class="px-3 py-1.5 rounded-xl border text-xs font-medium whitespace-nowrap shrink-0 transition cursor-pointer ${cls}">
+                    return `<button type="button" data-book-chip="${C.escapeHtml(item.bookId)}" aria-pressed="${active}"
+                                class="px-3 py-2 rounded-xl border text-xs font-medium whitespace-nowrap shrink-0 transition cursor-pointer ${cls}">
                                 ${C.escapeHtml(item.label)}
                             </button>`;
                 }).join('');
@@ -428,6 +511,11 @@
                     if (UM.getNormalizedType(m).startsWith('supplement')) hasSupp = true;
                 });
 
+                sectionLabelByKey.clear();
+                seen.forEach((label, key) => sectionLabelByKey.set(key, label));
+                sectionLabelByKey.set('__standard__', '標準のみ');
+                sectionLabelByKey.set('__supplement__', '補充のみ');
+
                 const chips = [{ key: 'all', label: '全セクション' }];
                 seen.forEach((label, key) => chips.push({ key, label }));
                 if (hasSupp) {
@@ -444,8 +532,8 @@
                     const cls = active
                         ? 'bg-[#FAF3E3] text-[#9A6B2F] border-[#E8D4A2] font-semibold'
                         : 'bg-[#FCFBF7] text-[#57524A] border-[#E1DCCF] hover:bg-[#EFECE3]';
-                    return `<button type="button" data-section-chip="${C.escapeHtml(chip.key)}"
-                                class="px-2.5 py-1 rounded-lg border text-[11px] whitespace-nowrap shrink-0 transition cursor-pointer ${cls}">
+                    return `<button type="button" data-section-chip="${C.escapeHtml(chip.key)}" aria-pressed="${active}"${chip.key !== 'all' && !chip.key.startsWith('__') && chip.key !== chip.label ? ` title="原文: ${C.escapeHtml(chip.key)}"` : ''}
+                                class="px-2.5 py-1.5 rounded-lg border text-[11px] whitespace-nowrap shrink-0 transition cursor-pointer ${cls}">
                                 ${C.escapeHtml(chip.label)}
                             </button>`;
                 }).join('');
@@ -465,15 +553,17 @@
 
                 container.innerHTML = STATUS_OPTIONS.map((opt) => {
                     const active = currentStatusFilter === opt.key;
+                    // 学習履歴表示では未着手は定義上存在しないため選択不可にする
+                    const disabled = currentBookFilter === 'progress' && opt.key === 'unstarted';
                     let cls = 'bg-[#FCFBF7] text-[#57524A] border-[#E1DCCF] hover:bg-[#EFECE3]';
                     if (active) {
-                        if (opt.key === 'mistakes') cls = 'bg-[#F8EFEE] text-[#9B3E3B] border-[#E5C7C6] font-semibold';
+                        if (opt.key === 'mistakes' || opt.key === 'weak') cls = 'bg-[#F8EFEE] text-[#9B3E3B] border-[#E5C7C6] font-semibold';
                         else if (opt.key === 'inprogress') cls = 'bg-[#FAF3E3] text-[#9A6B2F] border-[#E8D4A2] font-semibold';
                         else if (opt.key === 'completed') cls = 'bg-[#EFF5F2] text-[#2E6B53] border-[#C5DDD2] font-semibold';
                         else cls = 'bg-[#EFECE3] text-[#22201C] border-[#C2B8A4] font-semibold';
                     }
-                    return `<button type="button" data-status-chip="${opt.key}"
-                                class="px-2.5 py-1 rounded-lg border text-[11px] whitespace-nowrap shrink-0 transition cursor-pointer ${cls}">
+                    return `<button type="button" data-status-chip="${opt.key}" aria-pressed="${active}"${disabled ? ' disabled title="学習履歴では未着手単元は表示されません"' : (opt.title ? ` title="${C.escapeHtml(opt.title)}"` : '')}
+                                class="px-2.5 py-1.5 rounded-lg border text-[11px] whitespace-nowrap shrink-0 transition ${disabled ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer'} ${cls}">
                                 ${C.escapeHtml(opt.label)}
                             </button>`;
                 }).join('');
@@ -491,29 +581,34 @@
                 const deskStatus = document.getElementById('desk-filter-status');
                 const bookLabel = getBookLabel(currentBookFilter);
 
+                const searchVal = (document.getElementById('searchConsoleInput')?.value || '').trim();
+
                 if (deskStatus) {
-                    if (currentStatusFilter === 'inprogress') {
-                        deskStatus.textContent = '表示中: 途中あり';
-                        deskStatus.className = 'text-[10px] font-medium text-[#9A6B2F] bg-[#FAF3E3] border border-[#E8D4A2] px-2 py-0.5 rounded-md shrink-0 whitespace-nowrap';
-                    } else if (currentStatusFilter === 'mistakes') {
-                        deskStatus.textContent = '表示中: 誤答あり';
-                        deskStatus.className = 'text-[10px] font-medium text-[#9B3E3B] bg-[#F8EFEE] border border-[#E5C7C6] px-2 py-0.5 rounded-md shrink-0 whitespace-nowrap';
-                    } else if (currentBookFilter === 'progress') {
-                        deskStatus.textContent = '表示中: 学習履歴';
-                        deskStatus.className = 'text-[10px] font-medium text-[#57524A] bg-[#EFECE3] border border-[#E1DCCF] px-2 py-0.5 rounded-md shrink-0 whitespace-nowrap';
-                    } else if (currentBookFilter === 'all') {
-                        deskStatus.textContent = '表示中: 全ユニット';
-                        deskStatus.className = 'text-[10px] font-medium text-[#57524A] bg-[#EFECE3] border border-[#E1DCCF] px-2 py-0.5 rounded-md shrink-0 whitespace-nowrap';
+                    const parts = [bookLabel];
+                    if (currentSectionFilter !== 'all') {
+                        parts.push(sectionLabelByKey.get(currentSectionFilter) || currentSectionFilter);
+                    }
+                    if (currentStatusFilter !== 'all') {
+                        const opt = STATUS_OPTIONS.find((o) => o.key === currentStatusFilter);
+                        if (opt) parts.push(opt.label);
+                    }
+                    if (searchVal) parts.push(`検索「${searchVal}」`);
+                    deskStatus.textContent = `表示中：${parts.join('・')}`;
+                    deskStatus.title = deskStatus.textContent;
+                    const base = 'text-[10px] font-medium px-2 py-0.5 rounded-md whitespace-nowrap max-w-[46vw] sm:max-w-[320px] truncate border ';
+                    if (currentStatusFilter === 'mistakes') {
+                        deskStatus.className = base + 'text-[#9B3E3B] bg-[#F8EFEE] border-[#E5C7C6]';
+                    } else if (parts.length > 1 || currentBookFilter !== 'all') {
+                        deskStatus.className = base + 'text-[#9A6B2F] bg-[#FAF3E3] border-[#E8D4A2]';
                     } else {
-                        deskStatus.textContent = `選択中: ${bookLabel}`;
-                        deskStatus.className = 'text-[10px] font-medium text-[#9A6B2F] bg-[#FAF3E3] border border-[#E8D4A2] px-2 py-0.5 rounded-md shrink-0 whitespace-nowrap';
+                        deskStatus.className = base + 'text-[#57524A] bg-[#EFECE3] border-[#E1DCCF]';
                     }
                 }
 
-                const searchVal = (document.getElementById('searchConsoleInput')?.value || '').trim();
                 const isFiltered = currentBookFilter !== 'all'
                     || currentSectionFilter !== 'all'
                     || currentStatusFilter !== 'all'
+                    || currentSort !== 'standard'
                     || Boolean(searchVal);
 
                 const resetBtn = document.getElementById('reset-all-filters-btn');
@@ -540,13 +635,14 @@
                     sumCorrect += st.correct;
                     sumReviews += st.reviews;
                     sumMistakes += st.mistakes;
-                    if (st.total > 0 || st.inProgress > 0) unitsStarted++;
+                    if (st.hasHistory) unitsStarted++;
                     if (st.inProgress > 0) unitsInProgress++;
 
                     const secMeta = UM.getSectionMeta(mod);
                     if (!sectionMap.has(secMeta.key)) {
                         sectionMap.set(secMeta.key, {
                             label: secMeta.label,
+                            original: secMeta.key,
                             badgeClass: secMeta.badgeClass,
                             units: 0,
                             started: 0,
@@ -557,7 +653,7 @@
                     }
                     const bucket = sectionMap.get(secMeta.key);
                     bucket.units++;
-                    if (st.total > 0 || st.inProgress > 0) bucket.started++;
+                    if (st.hasHistory) bucket.started++;
                     bucket.total += st.total;
                     bucket.correct += st.correct;
                     bucket.mistakes += st.mistakes;
@@ -572,7 +668,20 @@
                 };
 
                 setText('stat-total-answered', sumTotal);
-                setText('stat-accuracy', overallAcc);
+                setText('stat-accuracy', sumTotal > 0 ? overallAcc : '—');
+                document.getElementById('stat-accuracy-unit')?.classList.toggle('hidden', sumTotal === 0);
+
+                const guestNote = document.getElementById('guest-limit-note');
+                if (guestNote) {
+                    const guest = getGuestState();
+                    if (guest.isLoggedIn) {
+                        guestNote.textContent = `ログイン中：全${modules.length}単元＋クラウド同期`;
+                    } else if (guest.limitReached) {
+                        guestNote.textContent = `未ログイン：体験上限（3単元完了）に到達。再学習は可、ログインで全${modules.length}単元＋同期`;
+                    } else {
+                        guestNote.textContent = `未ログイン：完了済み${guest.attempted.size}/3単元（残り${3 - guest.attempted.size}単元・再学習は上限外）。ログインで全${modules.length}単元＋同期`;
+                    }
+                }
                 setText('stat-units-started', unitsStarted);
                 setText('stat-units-total', modules.length);
                 setText('stat-inprogress', unitsInProgress);
@@ -582,7 +691,16 @@
                 setText('header-wordbook-count', wbCount);
 
                 const breakdownEl = document.getElementById('progress-breakdown');
-                if (breakdownEl) {
+                if (breakdownEl && unitsStarted === 0) {
+                    breakdownEl.innerHTML = `
+                        <div class="col-span-full text-center space-y-2.5 py-2">
+                            <p class="text-xs text-[#57524A]">まだ学習履歴がありません。まずは1単元選んで特訓を始めましょう。</p>
+                            <button type="button" onclick="window.showAllUnits?.()"
+                                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#22201C] hover:bg-[#9A6B2F] text-[#FCFBF7] text-xs font-medium transition cursor-pointer">
+                                単元を選ぶ
+                            </button>
+                        </div>`;
+                } else if (breakdownEl) {
                     const cards = [];
                     sectionMap.forEach((b) => {
                         const pct = b.units > 0 ? Math.round((b.started / b.units) * 100) : 0;
@@ -590,15 +708,15 @@
                         cards.push(`
                             <div class="rounded-xl border border-[#E1DCCF] bg-[#F6F3EC]/60 p-3 space-y-2">
                                 <div class="flex items-center justify-between gap-2">
-                                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md border ${C.escapeHtml(b.badgeClass)}">${C.escapeHtml(b.label)}</span>
-                                    <span class="font-mono-num text-[11px] text-[#57524A]">${b.started} / ${b.units} 単元</span>
+                                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md border ${C.escapeHtml(b.badgeClass)}"${b.original && b.original !== b.label ? ` title="原文: ${C.escapeHtml(b.original)}"` : ''}>${C.escapeHtml(b.label)}</span>
+                                    <span class="font-mono-num text-[11px] text-[#57524A]">着手 ${b.started}/${b.units}単元（${pct}%）</span>
                                 </div>
-                                <div class="h-1.5 rounded-full bg-[#E1DCCF] overflow-hidden">
+                                <div class="h-1.5 rounded-full bg-[#E1DCCF] overflow-hidden" aria-hidden="true">
                                     <div class="h-full bg-[#9A6B2F] rounded-full transition-all" style="width: ${pct}%"></div>
                                 </div>
                                 <div class="flex items-center justify-between text-[10px] text-[#8B8478]">
-                                    <span>正答率: <strong class="font-mono-num text-[#22201C]">${acc === null ? '—' : acc + '%'}</strong></span>
-                                    <span>誤答: <strong class="font-mono-num ${b.mistakes > 0 ? 'text-[#9B3E3B]' : 'text-[#57524A]'}">${b.mistakes}</strong> 件</span>
+                                    <span>ベスト正答率: <strong class="font-mono-num text-[#22201C]">${acc === null ? '—' : acc + '%'}</strong></span>
+                                    <span>誤答ノート: <strong class="font-mono-num ${b.mistakes > 0 ? 'text-[#9B3E3B]' : 'text-[#57524A]'}">${b.mistakes}</strong> 件</span>
                                 </div>
                             </div>
                         `);
@@ -614,6 +732,9 @@
 
                 currentBookFilter = nextBook;
                 lastFilterChangeAt = Date.now();
+                if (nextBook === 'progress' && currentStatusFilter === 'unstarted') {
+                    currentStatusFilter = 'all';
+                }
 
                 if (typeof window.syncBookVisuals === 'function') {
                     window.syncBookVisuals(nextBook);
@@ -626,6 +747,7 @@
 
                 renderBookQuickChips();
                 renderSectionFilterChips();
+                renderStatusFilterChips();
                 window.filterToeicModules();
 
                 if (fromChip || shouldScrollMobile) {
@@ -646,6 +768,9 @@
                 if (input) input.value = '';
                 currentSectionFilter = 'all';
                 currentStatusFilter = 'all';
+                currentSort = 'standard';
+                const sortSelect = document.getElementById('sort-select');
+                if (sortSelect) sortSelect.value = 'standard';
                 renderStatusFilterChips();
                 window.resetBookVisuals?.();
                 window.setBookFilter('all');
@@ -657,14 +782,18 @@
                 const rawQuery = (document.getElementById('searchConsoleInput')?.value || '').trim().toLowerCase();
                 const tokens = rawQuery ? rawQuery.split(/\s+/).filter(Boolean) : [];
 
+                const statsByUnit = new Map(modules.map((m) => [m.unit, getUnitStats(m.unit)]));
+                const anyHistory = modules.some((m) => statsByUnit.get(m.unit).hasHistory);
+
                 const filtered = modules.filter((mod) => {
-                    const st = getUnitStats(mod.unit);
+                    const st = statsByUnit.get(mod.unit);
                     const { displayId } = UM.getDisambiguatedId(mod, collisionMap);
                     const secMeta = UM.getSectionMeta(mod);
                     const normType = UM.getNormalizedType(mod);
 
                     if (currentBookFilter === 'progress') {
-                        if (currentStatusFilter === 'all' && !st.hasHistory) return false;
+                        // 学習履歴表示はステータスによらず履歴のある単元のみ
+                        if (!st.hasHistory) return false;
                     } else if (currentBookFilter !== 'all' && mod.book !== currentBookFilter) {
                         return false;
                     }
@@ -680,9 +809,12 @@
                         return false;
                     }
 
-                    if (currentStatusFilter === 'unstarted' && (st.total > 0 || st.inProgress > 0)) return false;
+                    if (currentStatusFilter === 'unstarted' && st.hasHistory) return false;
                     if (currentStatusFilter === 'inprogress' && st.inProgress === 0) return false;
                     if (currentStatusFilter === 'mistakes' && st.mistakes === 0) return false;
+                    // 苦手: 受験済み（完了記録あり）かつ正答率70%未満のみ。未受験（accuracy=null）は除外
+                    if (currentStatusFilter === 'weak'
+                        && !(st.total > 0 && st.accuracy !== null && st.accuracy < WEAK_ACCURACY_THRESHOLD)) return false;
                     if (currentStatusFilter === 'completed' && st.total === 0) return false;
 
                     if (tokens.length > 0) {
@@ -692,15 +824,38 @@
                     return true;
                 });
 
+                if (currentSort !== 'standard') {
+                    const order = new Map(modules.map((m, i) => [m.unit, i]));
+                    const byOrder = (a, b) => order.get(a.unit) - order.get(b.unit);
+                    filtered.sort((a, b) => {
+                        const sa = statsByUnit.get(a.unit);
+                        const sb = statsByUnit.get(b.unit);
+                        if (currentSort === 'priority') {
+                            return (sb.inProgress > 0) - (sa.inProgress > 0)
+                                || sb.mistakes - sa.mistakes
+                                || byOrder(a, b);
+                        }
+                        if (currentSort === 'accuracy') {
+                            // 完了済みを正答率の低い順に先頭へ、未完了は後ろ
+                            if ((sa.accuracy === null) !== (sb.accuracy === null)) {
+                                return sa.accuracy === null ? 1 : -1;
+                            }
+                            return (sa.accuracy ?? 0) - (sb.accuracy ?? 0) || byOrder(a, b);
+                        }
+                        // unstarted: 未着手を先頭へ
+                        return (sb.hasHistory ? 0 : 1) - (sa.hasHistory ? 0 : 1) || byOrder(a, b);
+                    });
+                }
+
                 updateActiveFilterBanner();
 
                 const est = UM.getEstimatedQuestionCount(filtered);
                 const countLabel = document.getElementById('result-count-label');
                 const qLabel = document.getElementById('result-questions-label');
-                if (countLabel) countLabel.textContent = `${filtered.length} ユニット`;
+                if (countLabel) countLabel.textContent = `${filtered.length}単元`;
                 if (qLabel) {
                     qLabel.textContent = filtered.length > 0
-                        ? `（約 ${est.total} 問${est.isEstimated ? '・推定含む' : ''}）`
+                        ? (est.isEstimated ? `（約${est.total}問・推定含む）` : `（${est.total}問）`)
                         : '';
                 }
 
@@ -708,16 +863,24 @@
                 if (!grid) return;
 
                 if (filtered.length === 0) {
-                    const emptyMsg = currentBookFilter === 'progress'
-                        ? '該当する学習履歴がまだありません。ユニットを選んで特訓を始めましょう。'
-                        : '条件に一致するユニットが見つかりません。検索語や絞り込みを変更してみてください。';
+                    const searchVal = (document.getElementById('searchConsoleInput')?.value || '').trim();
+                    let emptyMsg;
+                    if (currentBookFilter === 'progress' && !anyHistory) {
+                        emptyMsg = 'まだ学習履歴がありません。まずは1単元選んで特訓を始めましょう。';
+                    } else if (currentBookFilter === 'progress') {
+                        emptyMsg = '学習履歴に一致する単元がありません。状態や検索条件を変えてみてください。';
+                    } else if (searchVal) {
+                        emptyMsg = `「${searchVal}」に一致する単元がありません。補①・難語・Part 5・語番号（101-110など）でも検索できます。`;
+                    } else {
+                        emptyMsg = '条件に一致する単元がありません。絞り込みを変えてみてください。';
+                    }
                     grid.innerHTML = `
-                        <div class="col-span-full washi-panel rounded-2xl p-8 text-center space-y-3">
+                        <div class="col-span-full washi-panel rounded-2xl p-6 text-center space-y-3">
                             <i data-lucide="inbox" class="w-8 h-8 text-[#8B8478] mx-auto"></i>
                             <p class="text-xs text-[#57524A]">${C.escapeHtml(emptyMsg)}</p>
                             <button type="button" id="empty-reset-btn"
                                     class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#22201C] hover:bg-[#9A6B2F] text-[#FCFBF7] text-xs font-medium transition cursor-pointer">
-                                全ユニットを表示
+                                全単元を表示
                             </button>
                         </div>
                     `;
@@ -726,13 +889,23 @@
                     return;
                 }
 
+                const guest = getGuestState();
                 grid.innerHTML = filtered.map((mod) => {
                     const { displayId } = UM.getDisambiguatedId(mod, collisionMap);
                     const secMeta = UM.getSectionMeta(mod);
                     const normType = UM.getNormalizedType(mod);
                     const title = UM.getDisplayTitle(mod);
-                    const st = getUnitStats(mod.unit);
+                    const st = statsByUnit.get(mod.unit);
                     const estOne = UM.getEstimatedQuestionCount([mod]);
+                    // 未ログインで体験上限に達し、未完了の単元はクリック前に要ログインと分かるようにする
+                    const lockedForGuest = guest.limitReached && !guest.attempted.has(mod.unit);
+                    const statusText = st.total > 0
+                        ? `完了済み・ベスト ${st.correct}/${st.total}問`
+                        : st.inProgress > 0
+                            ? `学習中・${st.inProgress}問解答済み`
+                            : st.hasHistory
+                                ? '未完了・履歴あり'
+                                : '未着手';
 
                     const accColor = st.accuracy === null
                         ? 'text-[#8B8478]'
@@ -743,13 +916,19 @@
 
                     const badges = [];
                     if (st.inProgress > 0) {
-                        badges.push(`<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-[#FAF3E3] text-[#9A6B2F] border border-[#E8D4A2]">途中 ${st.inProgress}</span>`);
+                        badges.push(`<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-[#FAF3E3] text-[#9A6B2F] border border-[#E8D4A2]">途中保存 ${st.inProgress}</span>`);
+                    }
+                    if (st.total > 0 && st.accuracy !== null && st.accuracy < WEAK_ACCURACY_THRESHOLD) {
+                        badges.push(`<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-[#F8EFEE] text-[#9B3E3B] border border-[#E5C7C6]" title="完了済みで正答率70%未満">苦手</span>`);
                     }
                     if (st.mistakes > 0) {
-                        badges.push(`<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-[#F8EFEE] text-[#9B3E3B] border border-[#E5C7C6]">誤答 ${st.mistakes}</span>`);
+                        badges.push(`<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-[#F8EFEE] text-[#9B3E3B] border border-[#E5C7C6]">誤答ノート ${st.mistakes}</span>`);
                     }
                     if (st.reviews > 0) {
                         badges.push(`<span class="text-[10px] px-1.5 py-0.5 rounded bg-[#EFECE3] text-[#57524A]">復習 ${st.reviews}</span>`);
+                    }
+                    if (lockedForGuest) {
+                        badges.push(`<span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-[#EFECE3] text-[#57524A] border border-[#C2B8A4]">要ログイン</span>`);
                     }
 
                     const typeChip = normType !== 'standard'
@@ -758,29 +937,31 @@
 
                     return `
                         <button type="button" data-launch-unit="${C.escapeHtml(mod.unit)}" data-launch-book="${C.escapeHtml(mod.book)}"
-                                class="washi-panel rounded-2xl p-4 text-left hover:border-[#9A6B2F] hover:-translate-y-0.5 transition flex flex-col justify-between gap-3 cursor-pointer group">
+                                aria-label="${C.escapeHtml(title)}（${C.escapeHtml(statusText)}${lockedForGuest ? '・要ログイン' : ''}）"
+                                class="unit-card washi-panel rounded-2xl p-3.5 sm:p-4 text-left hover:border-[#9A6B2F] hover:-translate-y-0.5 transition flex flex-col justify-between gap-2.5 cursor-pointer group">
                             <div class="space-y-2 w-full">
                                 <div class="flex items-center justify-between gap-2">
                                     <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
                                         <span class="font-mono-num text-[10px] text-[#8B8478]">#${C.escapeHtml(displayId)}</span>
-                                        <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md border ${C.escapeHtml(secMeta.badgeClass)}">${C.escapeHtml(secMeta.label)}</span>
+                                        <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md border ${C.escapeHtml(secMeta.badgeClass)}"${secMeta.key !== secMeta.label ? ` title="原文: ${C.escapeHtml(secMeta.key)}"` : ''}>${C.escapeHtml(secMeta.label)}</span>
                                         ${typeChip}
                                     </div>
-                                    <span class="font-mono-num text-[10px] text-[#8B8478] shrink-0">${estOne.total}問${estOne.isEstimated ? '※' : ''}</span>
+                                    <span class="font-mono-num text-[10px] text-[#8B8478] shrink-0">${estOne.isEstimated ? '約' : ''}${estOne.total}問</span>
                                 </div>
 
-                                <div class="text-sm font-semibold text-[#22201C] group-hover:text-[#9A6B2F] transition leading-snug">
+                                <div class="unit-card-title text-sm font-semibold text-[#22201C] group-hover:text-[#9A6B2F] transition leading-snug">
                                     ${C.escapeHtml(title)}
                                 </div>
+
                             </div>
 
                             <div class="w-full space-y-2">
                                 <div class="space-y-1">
                                     <div class="flex items-center justify-between text-[11px]">
-                                        <span class="text-[#8B8478]">${st.total > 0 ? `解答 ${st.total} 問` : '未着手'}</span>
-                                        <span class="font-mono-num font-semibold ${accColor}">${st.accuracy === null ? '—' : `${st.accuracy}%`}</span>
+                                        <span class="text-[#8B8478]">${C.escapeHtml(statusText)}</span>
+                                        <span class="font-mono-num font-semibold ${accColor}">${st.accuracy === null ? '—' : `正答率 ${st.accuracy}%`}</span>
                                     </div>
-                                    <div class="h-1.5 rounded-full bg-[#EFECE3] overflow-hidden">
+                                    <div class="h-1.5 rounded-full bg-[#EFECE3] overflow-hidden" aria-hidden="true">
                                         <div class="h-full rounded-full transition-all ${barColor}" style="width: ${st.accuracy ?? 0}%"></div>
                                     </div>
                                 </div>
@@ -788,7 +969,7 @@
                                 <div class="flex items-center justify-between gap-2 pt-0.5 min-h-[20px]">
                                     <div class="flex items-center gap-1 flex-wrap">${badges.join('')}</div>
                                     <span class="text-[11px] font-medium text-[#9A6B2F] opacity-80 group-hover:opacity-100 inline-flex items-center gap-0.5 shrink-0">
-                                        開始 <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                                        ${lockedForGuest ? 'ログインで解放' : (st.inProgress > 0 ? '続きから' : '開始')} <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
                                     </span>
                                 </div>
                             </div>
@@ -810,6 +991,64 @@
                 C.refreshIcons();
             };
 
+            // ---- 同期状態表示（auth.js: window.ToeicSync.getSyncState() / 'toeic-sync-state' イベント） ----
+            // API・イベントが無い環境では非表示のまま壊れない。状態値は文字列／オブジェクト両対応。
+            const SYNC_STATE_LABELS = {
+                synced: '同期済み', ok: '同期済み', success: '同期済み', idle: '同期済み',
+                syncing: '同期中…', uploading: '同期中…', downloading: '同期中…', pending: '同期待ち',
+                offline: 'オフライン', error: '同期エラー', failed: '同期エラー',
+                'signed-out': 'ローカル保存', guest: 'ローカル保存', local: 'ローカル保存',
+                unauthenticated: 'ローカル保存'
+            };
+            function renderSyncState(raw) {
+                const wrap = document.getElementById('sync-state');
+                const labelEl = document.getElementById('sync-state-label');
+                const dotEl = document.getElementById('sync-state-dot');
+                if (!wrap || !labelEl) return;
+                let state = raw;
+                if (state && typeof state === 'object') {
+                    state = state.state ?? state.status ?? state.syncState ?? state;
+                }
+                if (!state || state === 'disabled' || state === 'unknown') {
+                    wrap.classList.add('hidden');
+                    wrap.classList.remove('sm:inline-flex');
+                    return;
+                }
+                let label;
+                if (typeof state === 'object') {
+                    label = state.label || state.message || SYNC_STATE_LABELS[state.state || state.status] || '';
+                } else {
+                    label = SYNC_STATE_LABELS[String(state)] || String(state);
+                }
+                if (!label) {
+                    wrap.classList.add('hidden');
+                    wrap.classList.remove('sm:inline-flex');
+                    return;
+                }
+                let tone = '#8B8478';
+                if (label.includes('済み')) tone = '#2E6B53';
+                else if (label.includes('中') || label.includes('待ち')) tone = '#9A6B2F';
+                else if (label.includes('エラー') || label.includes('オフライン')) tone = '#9B3E3B';
+                labelEl.textContent = label;
+                if (dotEl) dotEl.style.background = tone;
+                wrap.classList.remove('hidden');
+                wrap.classList.add('sm:inline-flex');
+            }
+            function refreshSyncStateFromApi() {
+                try {
+                    const api = window.ToeicSync;
+                    if (!api || typeof api.getSyncState !== 'function') return;
+                    const result = api.getSyncState();
+                    if (result && typeof result.then === 'function') {
+                        result.then(renderSyncState).catch(() => { /* 表示のみ・失敗時は現状維持 */ });
+                    } else {
+                        renderSyncState(result);
+                    }
+                } catch { /* API 未実装・例外時は非表示のまま */ }
+            }
+            window.addEventListener('toeic-sync-state', (e) => renderSyncState(e.detail));
+            window.addEventListener('toeic-data-synced', refreshSyncStateFromApi);
+
             function initMobileTopButton() {
                 const btn = document.getElementById('mobile-top-btn');
                 if (!btn) return;
@@ -818,6 +1057,7 @@
                     btn.classList.toggle('opacity-0', !show);
                     btn.classList.toggle('pointer-events-none', !show);
                     btn.classList.toggle('translate-y-2', !show);
+                    btn.tabIndex = show ? 0 : -1;
                 };
                 window.addEventListener('scroll', toggle, { passive: true });
                 btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
@@ -861,15 +1101,55 @@
                     window.setBookFilter('progress', { fromChip: true, fromUserClick: true });
                 });
 
+                // サマリーの「要復習」「途中保存あり」から該当単元へ直接移動
+                const jumpToStatus = (status) => {
+                    currentStatusFilter = status;
+                    window.setBookFilter('all');
+                    document.getElementById('modules-section')
+                        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                };
+                document.getElementById('summary-mistakes-btn')
+                    ?.addEventListener('click', () => jumpToStatus('mistakes'));
+                document.getElementById('summary-inprogress-btn')
+                    ?.addEventListener('click', () => jumpToStatus('inprogress'));
+
+                document.getElementById('sort-select')?.addEventListener('change', (e) => {
+                    currentSort = e.target.value;
+                    window.filterToeicModules();
+                });
+
+                // ログイン状態が確定・変化したら未ログイン制限の表示を追従させる
+                // （auth.js は #auth-logged-in の hidden クラスで状態を表す）
+                const loggedInEl = document.getElementById('auth-logged-in');
+                if (loggedInEl && typeof MutationObserver !== 'undefined') {
+                    let wasLoggedIn = !loggedInEl.classList.contains('hidden');
+                    new MutationObserver(() => {
+                        const isLoggedIn = !loggedInEl.classList.contains('hidden');
+                        if (isLoggedIn !== wasLoggedIn) {
+                            wasLoggedIn = isLoggedIn;
+                            refreshAll();
+                        }
+                    }).observe(loggedInEl, { attributes: true, attributeFilter: ['class'] });
+                }
+
                 renderBookQuickChips();
                 renderSectionFilterChips();
                 renderStatusFilterChips();
+                refreshSyncStateFromApi();
                 initMobileTopButton();
                 refreshAll();
                 C.refreshIcons();
 
-                // books.js 初期描画と選択状態の同期を保証
-                if (typeof window.syncBookVisuals === 'function' && lastFilterChangeAt === 0) {
+                // test.html から戻る際の ?book= を復元する（教材絞り込みを維持して一覧へ）
+                const bookParam = new URLSearchParams(window.location.search).get('book') || '';
+                const validBook = bookParam === 'all' || bookParam === 'progress'
+                    || getBooksDataset().some((b) => b && b.enabled !== false && b.bookId === bookParam);
+                if (validBook && bookParam !== 'all') {
+                    window.setBookFilter(bookParam);
+                    document.getElementById('modules-section')
+                        ?.scrollIntoView({ block: 'start' });
+                } else if (typeof window.syncBookVisuals === 'function' && lastFilterChangeAt === 0) {
+                    // books.js 初期描画と選択状態の同期を保証
                     window.syncBookVisuals(currentBookFilter);
                 }
             });

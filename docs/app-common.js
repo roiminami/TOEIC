@@ -18,7 +18,13 @@
     }
 
     function escapeCsv(value) {
-        return `"${String(value ?? '').replace(/"/g, '""')}"`;
+        let str = String(value ?? '');
+        // 数式インジェクション対策: =, +, -, @, タブ, CR で始まるセル（先頭空白の後も含む）は
+        // Excel / Sheets が数式として解釈しうるため、シングルクォートを前置して文字列化する
+        if (/^\s*[=+\-@\t\r]/.test(str)) {
+            str = `'${str}`;
+        }
+        return `"${str.replace(/"/g, '""')}"`;
     }
 
     function dateStamp() {
@@ -53,6 +59,50 @@
         const ms = toTimestampMs(value);
         if (ms > 0) return new Date(ms).toISOString();
         return fallbackIso || new Date().toISOString();
+    }
+
+    function isPlainObject(value) {
+        return value !== null && typeof value === 'object' && !Array.isArray(value);
+    }
+
+    // JSON文字列を安全に読む。壊れている・プリミティブの場合は fallback
+    function safeJsonParse(raw, fallback) {
+        try {
+            const parsed = JSON.parse(raw);
+            return parsed !== null && typeof parsed === 'object' ? parsed : fallback;
+        } catch {
+            return fallback;
+        }
+    }
+
+    // localStorage の安全な読み書き（容量不足・プライベートモードでも例外を投げない）。
+    // 失敗をユーザーへ知らせるかどうかは呼び出し側（各ページ）の責務。
+    // ※ auth.js が setItem / removeItem を監視しているため、toeic_ キーの
+    //   書き込みは通常どおりクラウド同期の予約に乗る。
+    function safeStorageGet(key) {
+        try {
+            return localStorage.getItem(key);
+        } catch {
+            return null;
+        }
+    }
+
+    function safeStorageSet(key, value) {
+        try {
+            localStorage.setItem(key, String(value));
+            return true;
+        } catch {
+            return false;
+        }
+    }
+
+    function safeStorageRemove(key) {
+        try {
+            localStorage.removeItem(key);
+            return true;
+        } catch {
+            return false;
+        }
     }
 
     function getStoredInt(key) {
@@ -104,6 +154,8 @@
         }
     }
 
+    let focusLinkBarObserved = false;
+
     function syncFocusLinkBarHeight() {
         const applyHeight = () => {
             const bar = document.getElementById('focuslink-global-bar');
@@ -113,6 +165,8 @@
         };
 
         const observe = (bar) => {
+            if (focusLinkBarObserved) return;
+            focusLinkBarObserved = true;
             if (typeof ResizeObserver !== 'undefined') {
                 new ResizeObserver(applyHeight).observe(bar);
             }
@@ -186,17 +240,16 @@
         const unit = String(raw.unit ?? '').trim();
         const resolvedBook = typeof resolveBook === 'function' ? resolveBook(unit) : '';
 
-        // 旧 test.html キー (correctCount/wrongCount) と wordbook.html キー (drillCorrect/drillAttempts) を統合
-        const hasNewStats = raw.drillCorrect !== undefined || raw.drillAttempts !== undefined;
+        // 旧 test.html キー (correctCount/wrongCount) と wordbook.html キー (drillCorrect/drillAttempts) を統合。
+        // 両スキーマ併記の保存では同値になるため max で二重計上にならず、
+        // 片側だけ進んだデータ（旧画面での特訓等）も取りこぼさない
         const oldCorrect = Math.max(0, parseInt(raw.correctCount || 0, 10) || 0);
         const oldWrong = Math.max(0, parseInt(raw.wrongCount || 0, 10) || 0);
+        const newCorrect = Math.max(0, parseInt(raw.drillCorrect || 0, 10) || 0);
+        const newAttempts = Math.max(0, parseInt(raw.drillAttempts || 0, 10) || 0);
 
-        const drillCorrect = hasNewStats
-            ? Math.max(0, parseInt(raw.drillCorrect || 0, 10) || 0)
-            : oldCorrect;
-        const drillAttempts = hasNewStats
-            ? Math.max(drillCorrect, parseInt(raw.drillAttempts || 0, 10) || 0)
-            : oldCorrect + oldWrong;
+        const drillCorrect = Math.max(newCorrect, oldCorrect);
+        const drillAttempts = Math.max(drillCorrect, newAttempts, oldCorrect + oldWrong);
 
         const createdAt = toIsoStringSafe(raw.createdAt, nowIso);
         const updatedAt = toIsoStringSafe(raw.updatedAt ?? raw.createdAt, createdAt);
@@ -210,7 +263,8 @@
             example: String(raw.example ?? raw.sentence ?? raw.stem ?? '').trim(),
             note: String(raw.note ?? raw.memo ?? raw.explanation ?? '').trim(),
             unit,
-            book: String(raw.book ?? resolvedBook ?? '').trim(),
+            // book が空文字で保存されていても単元から補完する（?? は空文字を素通しするため）
+            book: String(raw.book ?? '').trim() || String(resolvedBook ?? '').trim(),
             mastered: Boolean(raw.mastered),
             drillCorrect,
             drillAttempts,
@@ -249,7 +303,10 @@
     }
 
     function downloadCsv(filename, csvContent) {
-        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        // Excel で日本語・中国語が文字化けしないよう UTF-8 BOM を付与（付与済みなら二重に付けない）
+        const content = String(csvContent ?? '');
+        const withBom = content.startsWith('\uFEFF') ? content : `\uFEFF${content}`;
+        const blob = new Blob([withBom], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
@@ -263,8 +320,13 @@
     function createSpeechEngine(selectId, speedId) {
         const synth = global.speechSynthesis || null;
         let selectedVoice = null;
+        // ユーザーが選んだ値（'auto' 含む）。voiceschanged のたびに populate() が
+        // auto 選択を最良ボイス名で上書きしないよう、希望値を別に保持する
+        let desiredVoiceName = null;
+        let speakSeq = 0;
         let activeUtterance = null;
         let populated = false;
+        let initialized = false;
 
         function isJapaneseVoice(v) {
             const lang = String(v.lang || '').toLowerCase();
@@ -326,17 +388,23 @@
                 select.appendChild(opt);
             });
 
-            if (prevValue && prevValue !== 'auto' && enVoices.some(v => v.name === prevValue)) {
-                select.value = prevValue;
-                selectedVoice = enVoices.find(v => v.name === prevValue) || null;
-            } else if (enVoices.length > 0) {
-                selectedVoice = enVoices[0];
-                select.value = selectedVoice.name;
+            const wanted = desiredVoiceName ?? prevValue ?? 'auto';
+            desiredVoiceName = wanted;
+            if (wanted !== 'auto' && enVoices.some(v => v.name === wanted)) {
+                select.value = wanted;
+                selectedVoice = enVoices.find(v => v.name === wanted) || null;
+            } else {
+                // auto 選択時は表示を auto のまま維持し、実ボイスだけ最良のものを割り当てる。
+                // 希望ボイスが一時的に一覧から消えた場合も desiredVoiceName を残し、
+                // 戻ってきた voiceschanged で復元する（表示はその間 auto）
+                selectedVoice = enVoices[0] || null;
+                select.value = 'auto';
             }
         }
 
         function init() {
-            if (!synth) return;
+            if (!synth || initialized) return;
+            initialized = true;
             const select = selectId ? document.getElementById(selectId) : null;
             populate();
             if (synth.onvoiceschanged !== undefined) {
@@ -344,6 +412,7 @@
             }
             if (select) {
                 select.addEventListener('change', () => {
+                    desiredVoiceName = select.value;
                     selectedVoice = select.value === 'auto'
                         ? getBestVoice()
                         : (synth.getVoices().find(v => v.name === select.value) || null);
@@ -352,30 +421,45 @@
         }
 
         function stop() {
-            if (synth && synth.speaking) synth.cancel();
+            speakSeq += 1; // 遅延実行待ちの speak を無効化
+            if (synth) synth.cancel();
         }
 
         function speak(text) {
             if (!synth || !text) return;
             if (!populated) populate();
-            synth.resume();
-            if (synth.speaking) synth.cancel();
+            const cleaned = String(text).replace(/<[^>]*>/g, '').replace(/____+/g, 'blank').trim();
+            if (!cleaned) return;
 
-            if (!selectedVoice || selectedVoice.name === 'auto') {
-                selectedVoice = getBestVoice();
+            if (!selectedVoice || desiredVoiceName === 'auto') {
+                selectedVoice = getBestVoice() || selectedVoice;
             }
 
-            const cleaned = String(text).replace(/<[^>]*>/g, '').replace(/____+/g, 'blank');
-            activeUtterance = new SpeechSynthesisUtterance(cleaned);
-            if (selectedVoice) {
-                activeUtterance.voice = selectedVoice;
-                activeUtterance.lang = selectedVoice.lang;
+            const seq = ++speakSeq;
+            const start = () => {
+                if (seq !== speakSeq) return; // 後続の speak / stop に追い越された
+                synth.resume();
+                // activeUtterance に保持し続ける（Chrome の GC で無音になる問題の回避）
+                activeUtterance = new SpeechSynthesisUtterance(cleaned);
+                if (selectedVoice) {
+                    activeUtterance.voice = selectedVoice;
+                    activeUtterance.lang = selectedVoice.lang;
+                } else {
+                    activeUtterance.lang = 'en-US';
+                }
+                const speedEl = speedId ? document.getElementById(speedId) : null;
+                const rate = speedEl ? parseFloat(speedEl.value) : NaN;
+                activeUtterance.rate = Number.isFinite(rate) && rate > 0 ? Math.min(2, Math.max(0.5, rate)) : 1.0;
+                synth.speak(activeUtterance);
+            };
+
+            if (synth.speaking || synth.pending) {
+                // cancel() 直後の speak() は Chrome 等で無音になることがあるため少し遅らせる
+                synth.cancel();
+                setTimeout(start, 60);
             } else {
-                activeUtterance.lang = 'en-US';
+                start();
             }
-            const speedEl = speedId ? document.getElementById(speedId) : null;
-            activeUtterance.rate = speedEl ? (parseFloat(speedEl.value) || 1.0) : 1.0;
-            synth.speak(activeUtterance);
         }
 
         function unfreezeOnFirstClick() {
@@ -465,6 +549,11 @@
         debounce,
         toTimestampMs,
         toIsoStringSafe,
+        isPlainObject,
+        safeJsonParse,
+        safeStorageGet,
+        safeStorageSet,
+        safeStorageRemove,
         getStoredInt,
         getStoredJson,
         getInProgressCount,

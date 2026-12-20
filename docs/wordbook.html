@@ -2,47 +2,84 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>マイ単語帳 | 南式TOEIC鬼特訓</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>単語帳 | 南式TOEIC鬼特訓</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+    <meta name="description" content="登録したTOEIC単語を暗記カードと4択特訓で復習できる単語帳。">
+    <link rel="icon" type="image/jpeg" href="table.jpg">
+    <link rel="apple-touch-icon" href="table.jpg">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="単語帳 | 南式TOEIC鬼特訓">
+    <meta property="og:description" content="登録したTOEIC単語を暗記カードと4択特訓で復習できる単語帳。">
+    <meta property="og:url" content="https://toeic.minami.ac.cn/wordbook.html">
+    <meta property="og:image" content="https://toeic.minami.ac.cn/table.jpg">
+    <meta name="twitter:card" content="summary_large_image">
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- CDNは固定版のみ。Tailwind Play CDNは公式SRIが無く生成物のため integrity 未付与 -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.485.0/dist/umd/lucide.min.js" integrity="sha384-sAs3HYoNQevMjFALERQAVPbiOtO7/sUe3uIRR0oIMUWaL7L4RgPfCxw8F/sOpQ8i" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="app-common.css">
+    <style>
+        /* Google Fonts不使用：システムフォントのみ（app-common.css の指定を上書き） */
+        body, button, input, select, textarea {
+            font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans JP", "Microsoft YaHei", sans-serif;
+        }
+        .font-mincho {
+            font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+        }
+        .font-mono-num {
+            font-family: ui-monospace, "SF Mono", Consolas, monospace;
+        }
+        /* iOS Safari は 16px 未満の入力欄で自動ズームするため、タッチ端末では入力系を 16px にする */
+        @media (pointer: coarse) {
+            input, select, textarea { font-size: 16px !important; }
+            /* 小さいアイコンボタン等のタップ領域を確保（チェックボックス/ファイル選択は除く） */
+            button, select, textarea,
+            input:not([type="checkbox"]):not([type="file"]) { min-height: 40px; }
+            button { min-width: 40px; }
+        }
+        /* viewport-fit=cover 時のノッチ回避 */
+        @supports (padding: env(safe-area-inset-left)) {
+            body {
+                padding-left: env(safe-area-inset-left);
+                padding-right: env(safe-area-inset-right);
+            }
+        }
+    </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="app-page min-h-screen flex flex-col">
 
     <!-- 固定ヘッダー（.washi-header で /92 代替） -->
     <header class="washi-header sticky z-40 border-b border-[#E1DCCF]" style="top: var(--fl-bar-height, 0px);">
-        <div class="max-w-5xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+        <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-14 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
                 <a href="index.html"
                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#E1DCCF] bg-[#FCFBF7] hover:bg-[#EFECE3] text-xs font-medium text-[#57524A] transition shrink-0">
                     <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-                    <span class="hidden sm:inline">一覧へ</span>
+                    <span class="hidden sm:inline">一覧へ戻る</span>
                 </a>
                 <div class="flex items-center gap-2 min-w-0">
                     <span class="hanko-seal w-7 h-7 flex items-center justify-center font-mincho text-xs font-bold shrink-0">語</span>
                     <div class="leading-tight min-w-0">
-                        <h1 class="font-mincho text-sm sm:text-base font-bold text-[#22201C] truncate">マイ単語帳</h1>
-                        <div class="text-[10px] text-[#8B8478] hidden sm:block">登録数 <span id="header-total-count" class="font-mono-num">0</span> 語</div>
+                        <h1 class="font-mincho text-sm sm:text-base font-bold text-[#22201C] truncate">単語帳</h1>
+                        <div class="text-[10px] text-[#8B8478] hidden sm:block">総登録数 <span id="header-total-count" class="font-mono-num">0</span> 語</div>
                     </div>
                 </div>
             </div>
 
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <!-- 同期状態（auth.js の window.ToeicSync が無い場合は非表示のまま） -->
+                <span id="wb-sync-state" aria-live="polite"
+                      class="hidden items-center gap-1 text-[10px] text-[#8B8478] whitespace-nowrap"></span>
                 <button type="button" id="wb-open-add-btn"
                         class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#22201C] hover:bg-[#9A6B2F] text-[#FCFBF7] text-xs font-medium transition cursor-pointer">
                     <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                    <span>単語を追加</span>
+                    <span class="hidden min-[420px]:inline">単語を追加</span>
                 </button>
 
                 <!-- 未ログイン表示（auth.js 連携） -->
                 <div id="auth-logged-out" class="flex items-center gap-1">
-                    <button type="button" onclick="window.openLoginModal?.()"
+                    <button type="button" onclick="window.openLoginModal ? window.openLoginModal() : alert('ログイン機能を読み込めませんでした。通信環境を確認して再読み込みしてください。')"
                             class="px-2.5 py-1.5 rounded-lg border border-[#E1DCCF] bg-[#FCFBF7] hover:bg-[#EFECE3] text-[11px] font-medium text-[#57524A] transition cursor-pointer">
                         ログイン
                     </button>
@@ -54,66 +91,66 @@
                           class="w-7 h-7 rounded-full bg-[#22201C] text-[#FCFBF7] text-xs font-bold flex items-center justify-center shrink-0">U</span>
                     <span id="user-email-display"
                           class="text-[11px] text-[#57524A] max-w-[120px] truncate hidden md:inline"></span>
-                    <button type="button" onclick="handleLogout?.()"
+                    <button type="button" onclick="window.handleLogout ? window.handleLogout() : alert('ログアウト機能を読み込めませんでした。再読み込みしてください。')"
                             class="px-2 py-1.5 rounded-lg border border-[#E1DCCF] bg-[#FCFBF7] hover:bg-[#F8EFEE] hover:text-[#9B3E3B] text-[11px] font-medium text-[#57524A] transition cursor-pointer">
-                        退出
+                        ログアウト
                     </button>
                 </div>
             </div>
         </div>
     </header>
 
-    <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-4">
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-6 py-4 sm:py-7 space-y-4 sm:space-y-5">
 
         <!-- サマリー指標 -->
-        <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div class="washi-panel rounded-2xl p-3">
+        <section class="wb-stats grid grid-cols-2 sm:grid-cols-4 gap-2.5" aria-label="単語帳サマリー">
+            <div class="washi-panel rounded-2xl px-3.5 py-3">
                 <div class="text-[10px] text-[#8B8478]">総登録数</div>
                 <div class="mt-0.5 font-mono-num text-xl font-semibold text-[#22201C]"><span id="wb-stat-total">0</span><span class="text-[10px] font-normal text-[#8B8478] ml-1">語</span></div>
             </div>
-            <div class="washi-panel rounded-2xl p-3">
+            <div class="washi-panel rounded-2xl px-3.5 py-3">
                 <div class="text-[10px] text-[#9A6B2F]">学習中</div>
                 <div class="mt-0.5 font-mono-num text-xl font-semibold text-[#9A6B2F]"><span id="wb-stat-learning">0</span><span class="text-[10px] font-normal text-[#9A6B2F]/80 ml-1">語</span></div>
             </div>
-            <div class="washi-panel rounded-2xl p-3">
+            <div class="washi-panel rounded-2xl px-3.5 py-3">
                 <div class="text-[10px] text-[#2E6B53]">習得済み</div>
                 <div class="mt-0.5 font-mono-num text-xl font-semibold text-[#2E6B53]"><span id="wb-stat-mastered">0</span><span class="text-[10px] font-normal text-[#2E6B53]/80 ml-1">語</span></div>
             </div>
-            <div class="washi-panel rounded-2xl p-3">
+            <div class="washi-panel rounded-2xl px-3.5 py-3">
                 <div class="text-[10px] text-[#8B8478]">特訓正答率</div>
                 <div class="mt-0.5 font-mono-num text-xl font-semibold text-[#22201C]"><span id="wb-stat-accuracy">—</span></div>
             </div>
         </section>
 
         <!-- サブタブ + 音声設定 -->
-        <section class="washi-panel rounded-2xl p-3 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
-            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                <button type="button" data-wb-tab="list"
+        <section class="washi-panel rounded-2xl p-2.5 sm:p-3 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+            <div class="chip-scroll flex items-center gap-1.5 overflow-x-auto no-scrollbar min-w-0" role="tablist" aria-label="単語帳の表示切替">
+                <button type="button" role="tab" aria-selected="true" aria-controls="wb-panel-list" data-wb-tab="list"
                         class="wb-subtab is-active px-3 py-1.5 rounded-xl border border-[#E1DCCF] text-xs font-medium text-[#57524A] inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition">
                     <i data-lucide="list" class="w-3.5 h-3.5"></i>
                     <span>一覧</span>
                 </button>
-                <button type="button" data-wb-tab="flashcard"
+                <button type="button" role="tab" aria-selected="false" aria-controls="wb-panel-flashcard" data-wb-tab="flashcard"
                         class="wb-subtab px-3 py-1.5 rounded-xl border border-[#E1DCCF] text-xs font-medium text-[#57524A] inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition">
                     <i data-lucide="layers" class="w-3.5 h-3.5"></i>
                     <span>暗記カード</span>
                 </button>
-                <button type="button" data-wb-tab="drill"
+                <button type="button" role="tab" aria-selected="false" aria-controls="wb-panel-drill" data-wb-tab="drill"
                         class="wb-subtab px-3 py-1.5 rounded-xl border border-[#E1DCCF] text-xs font-medium text-[#57524A] inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition">
                     <i data-lucide="zap" class="w-3.5 h-3.5"></i>
                     <span>4択特訓</span>
                 </button>
-                <button type="button" data-wb-tab="manage"
+                <button type="button" role="tab" aria-selected="false" aria-controls="wb-panel-manage" data-wb-tab="manage"
                         class="wb-subtab px-3 py-1.5 rounded-xl border border-[#E1DCCF] text-xs font-medium text-[#57524A] inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition">
                     <i data-lucide="database" class="w-3.5 h-3.5"></i>
-                    <span>バックアップ</span>
+                    <span>データ管理</span>
                 </button>
             </div>
 
-            <div class="flex items-center gap-2 text-[11px] text-[#57524A] shrink-0">
+            <div class="flex items-center gap-2 text-[11px] text-[#57524A] min-w-0 md:shrink-0">
                 <i data-lucide="volume-2" class="w-3.5 h-3.5 text-[#9A6B2F] shrink-0"></i>
                 <select id="voiceSelect" aria-label="英語音声"
-                        class="max-w-[165px] px-2 py-1 rounded-lg border border-[#E1DCCF] bg-[#F6F3EC] text-[11px] text-[#22201C]">
+                        class="flex-1 min-w-0 md:flex-none md:max-w-[165px] px-2 py-1 rounded-lg border border-[#E1DCCF] bg-[#F6F3EC] text-[11px] text-[#22201C]">
                     <option value="auto">自動（主要アクセント）</option>
                 </select>
                 <select id="voiceSpeed" aria-label="再生速度"
@@ -128,14 +165,14 @@
         </section>
 
         <!-- パネル1：一覧 -->
-        <section id="wb-panel-list" class="space-y-3 fade-in-soft">
+        <section id="wb-panel-list" role="tabpanel" class="space-y-3 fade-in-soft">
             <div class="washi-panel rounded-2xl p-3.5 space-y-2.5">
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-2">
                     <div class="relative md:col-span-5">
                         <i data-lucide="search" class="w-3.5 h-3.5 text-[#8B8478] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                        <input id="wb-search-input" type="search" autocomplete="off"
-                               placeholder="単語・意味・例文・メモで検索..."
-                               class="w-full pl-8 pr-8 py-2 rounded-xl border border-[#E1DCCF] bg-[#F6F3EC] text-xs text-[#22201C] focus:bg-[#FCFBF7]">
+                        <input id="wb-search-input" type="search" autocomplete="off" aria-label="単語・意味・例文・メモで検索"
+                               placeholder="単語・意味・例文・メモで検索…"
+                               class="w-full pl-8 pr-11 py-2 rounded-xl border border-[#E1DCCF] bg-[#F6F3EC] text-xs text-[#22201C] focus:bg-[#FCFBF7]">
                         <button type="button" id="wb-search-clear" aria-label="検索をクリア"
                                 class="hidden absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#8B8478] hover:text-[#22201C] cursor-pointer">
                             <i data-lucide="x" class="w-3.5 h-3.5"></i>
@@ -143,23 +180,24 @@
                     </div>
 
                     <select id="wb-status-filter" aria-label="習得状態"
-                            class="md:col-span-2 px-2.5 py-2 rounded-xl border border-[#E1DCCF] bg-[#F6F3EC] text-xs text-[#22201C]">
-                        <option value="all">全状態</option>
+                            class="w-full min-w-0 md:col-span-2 px-2.5 py-2 rounded-xl border border-[#E1DCCF] bg-[#F6F3EC] text-xs text-[#22201C]">
+                        <option value="all">すべての状態</option>
                         <option value="learning">学習中のみ</option>
-                        <option value="mastered">習得済のみ</option>
-                        <option value="weak">苦手（正答率低）</option>
+                        <option value="mastered">習得済みのみ</option>
+                        <option value="weak">苦手・未挑戦（正答率80%未満）</option>
                     </select>
 
                     <select id="wb-book-filter" aria-label="教材"
-                            class="md:col-span-2 px-2.5 py-2 rounded-xl border border-[#E1DCCF] bg-[#F6F3EC] text-xs text-[#22201C]">
-                        <option value="all">全教材</option>
+                            class="w-full min-w-0 md:col-span-2 px-2.5 py-2 rounded-xl border border-[#E1DCCF] bg-[#F6F3EC] text-xs text-[#22201C]">
+                        <option value="all">すべての教材</option>
                         <option value="gold">金フレーズ</option>
                         <option value="xueda-cocreate">学搭共創</option>
+                        <option value="Part5">Part 5</option>
                         <option value="manual">手動追加</option>
                     </select>
 
                     <select id="wb-sort-select" aria-label="並び替え"
-                            class="md:col-span-3 px-2.5 py-2 rounded-xl border border-[#E1DCCF] bg-[#F6F3EC] text-xs text-[#22201C]">
+                            class="w-full min-w-0 md:col-span-3 px-2.5 py-2 rounded-xl border border-[#E1DCCF] bg-[#F6F3EC] text-xs text-[#22201C]">
                         <option value="newest">更新が新しい順</option>
                         <option value="oldest">登録が古い順</option>
                         <option value="alpha">アルファベット順</option>
@@ -170,14 +208,14 @@
 
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-[#E1DCCF]/70">
                     <div class="flex items-center gap-2 min-w-0">
-                        <label for="wb-unit-filter" class="text-[11px] text-[#8B8478] shrink-0">単元:</label>
+                        <label for="wb-unit-filter" class="text-[11px] text-[#8B8478] shrink-0">単元</label>
                         <select id="wb-unit-filter"
                                 class="min-w-0 flex-1 sm:max-w-xs px-2.5 py-1.5 rounded-lg border border-[#E1DCCF] bg-[#F6F3EC] text-[11px] text-[#22201C]">
                             <option value="all">すべての単元</option>
                         </select>
                     </div>
                     <div class="text-[11px] text-[#57524A] shrink-0">
-                        表示中: <strong id="wb-list-count" class="font-mono-num text-[#22201C]">0</strong> 語
+                        表示中 <strong id="wb-list-count" class="font-mono-num text-[#22201C]">0</strong> 語
                     </div>
                 </div>
             </div>
@@ -186,23 +224,29 @@
         </section>
 
         <!-- パネル2：暗記カード -->
-        <section id="wb-panel-flashcard" class="hidden space-y-3 fade-in-soft">
+        <section id="wb-panel-flashcard" role="tabpanel" class="hidden space-y-3 fade-in-soft">
             <div class="washi-panel rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2 flex-wrap">
                     <select id="fc-scope" aria-label="出題対象"
                             class="px-2.5 py-1.5 rounded-lg border border-[#E1DCCF] bg-[#F6F3EC] text-xs text-[#22201C]">
                         <option value="filtered">現在の一覧フィルタ</option>
                         <option value="learning">学習中のみ</option>
-                        <option value="weak">苦手のみ</option>
-                        <option value="all">全単語</option>
+                        <option value="weak">苦手・未挑戦のみ</option>
+                        <option value="mistakes">直近の特訓で間違えた語</option>
+                        <option value="all">すべての単語</option>
                     </select>
                     <label class="inline-flex items-center gap-1.5 text-xs text-[#57524A] cursor-pointer">
                         <input id="fc-mask-toggle" type="checkbox" class="accent-[#9A6B2F]">
                         <span>例文の単語を穴埋め</span>
                     </label>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center justify-end gap-2">
                     <span id="fc-counter" class="font-mono-num text-xs text-[#57524A]">0 / 0</span>
+                    <button type="button" id="fc-to-drill-btn"
+                            class="px-2.5 py-1.5 rounded-lg bg-[#22201C] hover:bg-[#9A6B2F] text-[#FCFBF7] text-xs inline-flex items-center gap-1 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                        <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                        <span>この範囲で4択特訓</span>
+                    </button>
                     <button type="button" id="fc-shuffle-btn"
                             class="px-2.5 py-1.5 rounded-lg border border-[#E1DCCF] bg-[#FCFBF7] hover:bg-[#EFECE3] text-xs text-[#22201C] inline-flex items-center gap-1 cursor-pointer">
                         <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
@@ -211,26 +255,26 @@
                 </div>
             </div>
 
-            <div id="fc-stage" class="washi-panel washi-accent-top rounded-2xl p-6 sm:p-10 min-h-[290px] flex flex-col justify-center items-center text-center cursor-pointer select-none"></div>
+            <div id="fc-stage" class="washi-panel washi-accent-top rounded-2xl px-5 py-8 sm:p-10 min-h-[270px] sm:min-h-[300px] flex flex-col justify-center items-center text-center cursor-pointer select-none [overflow-wrap:anywhere]"></div>
 
             <div class="flex items-center justify-between gap-2 flex-wrap">
                 <button type="button" id="fc-prev-btn"
-                        class="px-4 py-2 rounded-xl border border-[#E1DCCF] bg-[#FCFBF7] hover:bg-[#EFECE3] text-xs font-medium text-[#22201C] inline-flex items-center gap-1 cursor-pointer">
+                        class="px-4 py-2 rounded-xl border border-[#E1DCCF] bg-[#FCFBF7] hover:bg-[#EFECE3] text-xs font-medium text-[#22201C] inline-flex items-center gap-1 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                     <i data-lucide="chevron-left" class="w-4 h-4"></i>
                     <span>前へ</span>
                 </button>
-                <div class="flex items-center gap-2">
+                <div class="flex items-center justify-center gap-2 flex-1 min-w-[230px] order-first sm:order-none basis-full sm:basis-auto">
                     <button type="button" id="fc-flip-btn"
-                            class="px-4 py-2 rounded-xl border border-[#9A6B2F] bg-[#FAF3E3] hover:bg-[#f2e5c6] text-xs font-semibold text-[#9A6B2F] cursor-pointer">
-                        答えを表示 (Space)
+                            class="px-4 py-2 rounded-xl border border-[#9A6B2F] bg-[#FAF3E3] hover:bg-[#f2e5c6] text-xs font-semibold text-[#9A6B2F] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                        答えを表示（Space）
                     </button>
                     <button type="button" id="fc-toggle-mastered-btn"
-                            class="px-4 py-2 rounded-xl bg-[#2E6B53] hover:bg-[#245642] text-xs font-medium text-[#FCFBF7] cursor-pointer">
+                            class="px-4 py-2 rounded-xl bg-[#2E6B53] hover:bg-[#245642] text-xs font-medium text-[#FCFBF7] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                         習得済みにする
                     </button>
                 </div>
                 <button type="button" id="fc-next-btn"
-                        class="px-4 py-2 rounded-xl border border-[#E1DCCF] bg-[#FCFBF7] hover:bg-[#EFECE3] text-xs font-medium text-[#22201C] inline-flex items-center gap-1 cursor-pointer">
+                        class="px-4 py-2 rounded-xl border border-[#E1DCCF] bg-[#FCFBF7] hover:bg-[#EFECE3] text-xs font-medium text-[#22201C] inline-flex items-center gap-1 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                     <span>次へ</span>
                     <i data-lucide="chevron-right" class="w-4 h-4"></i>
                 </button>
@@ -238,28 +282,29 @@
         </section>
 
         <!-- パネル3：4択特訓 -->
-        <section id="wb-panel-drill" class="hidden space-y-3 fade-in-soft">
-            <div id="drill-setup" class="washi-panel washi-accent-top rounded-2xl p-6 text-center space-y-4">
+        <section id="wb-panel-drill" role="tabpanel" class="hidden space-y-3 fade-in-soft">
+            <div id="drill-setup" class="washi-panel washi-accent-top rounded-2xl p-5 sm:p-7 text-center space-y-4">
                 <div class="space-y-1">
-                    <h2 class="font-mincho text-base font-bold text-[#22201C]">単語帳 4択特訓</h2>
-                    <p class="text-xs text-[#57524A]">登録した単語の意味を選ぶクイズです。結果は一覧の正答率と同期されます。</p>
+                    <h2 class="font-mincho text-base font-bold text-[#22201C]">4択特訓</h2>
+                    <p class="text-xs text-[#57524A]">単語の意味を選ぶクイズです。結果は正答率に反映されます。</p>
                 </div>
                 <div class="flex flex-wrap items-center justify-center gap-3">
                     <select id="drill-scope" aria-label="出題範囲"
                             class="px-3 py-2 rounded-xl border border-[#E1DCCF] bg-[#F6F3EC] text-xs text-[#22201C]">
                         <option value="learning">学習中のみ</option>
-                        <option value="weak">苦手優先（正答率低）</option>
+                        <option value="weak">苦手・未挑戦優先（正答率80%未満）</option>
                         <option value="filtered">現在の一覧フィルタ</option>
                         <option value="all">すべての単語</option>
                     </select>
                     <select id="drill-count-select" aria-label="出題数"
                             class="px-3 py-2 rounded-xl border border-[#E1DCCF] bg-[#F6F3EC] text-xs text-[#22201C]">
-                        <option value="5">5 問</option>
-                        <option value="10" selected>10 問</option>
-                        <option value="20">20 問</option>
+                        <option value="5">5問</option>
+                        <option value="10" selected>10問</option>
+                        <option value="20">20問</option>
                         <option value="9999">全問</option>
                     </select>
                 </div>
+                <p id="drill-scope-hint" aria-live="polite" class="text-[11px] text-[#57524A]"></p>
                 <button type="button" id="drill-start-btn"
                         class="px-6 py-2.5 rounded-xl bg-[#22201C] hover:bg-[#9A6B2F] text-[#FCFBF7] text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1.5">
                     <i data-lucide="play" class="w-3.5 h-3.5"></i>
@@ -267,7 +312,7 @@
                 </button>
             </div>
 
-            <div id="drill-active" class="hidden washi-panel washi-accent-top rounded-2xl p-5 space-y-4">
+            <div id="drill-active" class="hidden washi-panel washi-accent-top rounded-2xl p-4 sm:p-5 space-y-4">
                 <div class="flex items-center justify-between text-xs text-[#57524A]">
                     <span id="drill-progress-label" class="font-mono-num font-semibold text-[#22201C]">1 / 10</span>
                     <div class="flex items-center gap-3">
@@ -279,26 +324,26 @@
                 <div class="flex justify-end">
                     <button type="button" id="drill-next-btn"
                             class="hidden px-5 py-2 rounded-xl bg-[#22201C] hover:bg-[#9A6B2F] text-[#FCFBF7] text-xs font-semibold cursor-pointer inline-flex items-center gap-1">
-                        <span>次へ (Enter)</span>
+                        <span>次へ（Enter）</span>
                         <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                     </button>
                 </div>
             </div>
 
-            <div id="drill-result" class="hidden washi-panel washi-accent-top rounded-2xl p-6 text-center space-y-4"></div>
+            <div id="drill-result" class="hidden washi-panel washi-accent-top rounded-2xl p-5 sm:p-7 text-center space-y-4"></div>
         </section>
 
         <!-- パネル4：バックアップ・管理 -->
-        <section id="wb-panel-manage" class="hidden space-y-3 fade-in-soft">
+        <section id="wb-panel-manage" role="tabpanel" class="hidden space-y-3 fade-in-soft">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <!-- エクスポート -->
-                <div class="washi-panel rounded-2xl p-4 space-y-3">
+                <div class="washi-panel rounded-2xl p-4 sm:p-5 space-y-3">
                     <h2 class="font-mincho text-sm font-bold text-[#22201C] flex items-center gap-2">
                         <i data-lucide="download" class="w-4 h-4 text-[#9A6B2F]"></i>
-                        エクスポート（保存）
+                        エクスポート
                     </h2>
                     <p class="text-xs text-[#57524A] leading-relaxed">
-                        JSON は完全復元用のバックアップ、CSV（UTF-8 BOM付）は Excel 等での閲覧・編集向けです。
+                        JSONは復元用、CSV（UTF-8 BOM付）はExcelなどでの閲覧・編集用です。
                     </p>
                     <div class="flex flex-wrap gap-2">
                         <button type="button" id="wb-export-json-btn"
@@ -312,21 +357,22 @@
                             <span>CSV で保存</span>
                         </button>
                     </div>
+                    <p id="wb-export-summary" aria-live="polite" class="text-[11px] text-[#2E6B53] hidden"></p>
                 </div>
 
                 <!-- インポート -->
-                <div class="washi-panel rounded-2xl p-4 space-y-3">
+                <div class="washi-panel rounded-2xl p-4 sm:p-5 space-y-3">
                     <h2 class="font-mincho text-sm font-bold text-[#22201C] flex items-center gap-2">
                         <i data-lucide="upload" class="w-4 h-4 text-[#9A6B2F]"></i>
-                        インポート（復元・取込）
+                        インポート
                     </h2>
                     <p class="text-xs text-[#57524A] leading-relaxed">
-                        JSON / CSV を読み込みます。「マージ」では既存の習得状態・特訓回数・古い登録日時を保護します。
+                        JSON / CSVを読み込みます。「マージ」では既存の習得状態・特訓回数と、古い方の登録日時を保護します。
                     </p>
                     <div class="space-y-2.5">
-                        <input id="wb-import-file" type="file" accept=".json,.csv,application/json,text/csv"
+                        <input id="wb-import-file" type="file" accept=".json,.csv,application/json,text/csv" aria-label="インポートするJSONまたはCSVファイル"
                                class="block w-full text-xs text-[#57524A] file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-[#E1DCCF] file:bg-[#EFECE3] file:text-xs file:font-medium file:text-[#22201C] hover:file:bg-[#e5dfd0] cursor-pointer">
-                        <div class="flex items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
                             <select id="wb-import-mode" aria-label="取込モード"
                                     class="px-2.5 py-1.5 rounded-lg border border-[#E1DCCF] bg-[#F6F3EC] text-xs text-[#22201C]">
                                 <option value="merge">マージ（履歴を保護）</option>
@@ -337,13 +383,13 @@
                                 取り込む
                             </button>
                         </div>
-                        <p id="wb-import-summary" class="text-[11px] text-[#2E6B53] hidden"></p>
+                        <p id="wb-import-summary" aria-live="polite" class="text-[11px] text-[#2E6B53] hidden"></p>
                     </div>
                 </div>
             </div>
 
             <!-- 一括整理 -->
-            <div class="washi-panel rounded-2xl p-4 space-y-2.5 border-[#E5C7C6]">
+            <div class="washi-panel rounded-2xl p-4 sm:p-5 space-y-2.5 border-[#E5C7C6]">
                 <h2 class="font-mincho text-sm font-bold text-[#9B3E3B] flex items-center gap-2">
                     <i data-lucide="trash-2" class="w-4 h-4"></i>
                     データ整理
@@ -363,6 +409,10 @@
         </section>
     </main>
 
+    <footer class="max-w-6xl w-full mx-auto px-3.5 sm:px-6 pt-2 pb-7 text-center text-[11px] leading-relaxed text-[#8B8478]">
+        学習記録はブラウザに自動保存され、ログインでクラウド同期されます。
+    </footer>
+
     <!-- 単語追加／編集モーダル -->
     <div id="wb-entry-modal" role="dialog" aria-modal="true" aria-labelledby="wb-entry-modal-title"
          class="hidden fixed inset-0 z-50 bg-[#22201C]/50 backdrop-blur-xs flex items-center justify-center p-4">
@@ -377,7 +427,7 @@
                 <div class="grid grid-cols-3 gap-2">
                     <div class="col-span-2">
                         <label for="wb-f-word" class="block text-[11px] font-medium text-[#57524A] mb-1">単語・熟語 <span class="text-[#A63D36]">*</span></label>
-                        <input id="wb-f-word" type="text" required placeholder="e.g. accommodate"
+                        <input id="wb-f-word" type="text" required placeholder="例）accommodate"
                                class="w-full px-3 py-2 rounded-xl border border-[#E1DCCF] bg-[#F6F3EC] text-xs text-[#22201C] focus:bg-[#FCFBF7]">
                     </div>
                     <div>
@@ -397,13 +447,13 @@
                 </div>
 
                 <div>
-                    <label for="wb-f-meaning" class="block text-[11px] font-medium text-[#57524A] mb-1">意味</label>
+                    <label for="wb-f-meaning" class="block text-[11px] font-medium text-[#57524A] mb-1">意味 <span class="text-[#8B8478]">（4択特訓の出題には必須）</span></label>
                     <input id="wb-f-meaning" type="text" placeholder="収容する、対応する"
                            class="w-full px-3 py-2 rounded-xl border border-[#E1DCCF] bg-[#F6F3EC] text-xs text-[#22201C] focus:bg-[#FCFBF7]">
                 </div>
 
                 <div>
-                    <label for="wb-f-unit" class="block text-[11px] font-medium text-[#57524A] mb-1">関連ユニット（任意）</label>
+                    <label for="wb-f-unit" class="block text-[11px] font-medium text-[#57524A] mb-1">関連単元（任意）</label>
                     <select id="wb-f-unit"
                             class="w-full px-3 py-2 rounded-xl border border-[#E1DCCF] bg-[#F6F3EC] text-xs text-[#22201C] focus:bg-[#FCFBF7]">
                         <option value="">手動追加（指定なし）</option>
@@ -436,7 +486,7 @@
                     </button>
                     <button type="submit" id="wb-entry-save-btn"
                             class="px-4 py-2 rounded-xl bg-[#22201C] hover:bg-[#9A6B2F] text-xs font-semibold text-[#FCFBF7] cursor-pointer">
-                        保存する
+                        保存
                     </button>
                 </div>
             </form>
@@ -453,15 +503,15 @@
             </button>
             <div class="flex items-center gap-2 mb-2 pr-6">
                 <span class="hanko-seal w-6 h-6 flex items-center justify-center font-mincho text-xs font-bold shrink-0">南</span>
-                <h2 id="auth-modal-title" class="font-mincho text-base font-bold text-[#22201C]">Sign In (ログイン)</h2>
+                <h2 id="auth-modal-title" class="font-mincho text-base font-bold text-[#22201C]">ログイン</h2>
             </div>
             <p id="auth-modal-desc" class="text-[11px] text-[#57524A] leading-relaxed mb-4">
-                メールアドレスとパスワードを入力してクラウド同期を有効にします。
+                ログインすると、単語帳をクラウドに同期できます。
             </p>
             <form class="space-y-3" onsubmit="event.preventDefault(); document.getElementById('auth-submit-btn')?.click();">
-                <input id="modal-email" type="email" autocomplete="email" placeholder="Email (メールアドレス)"
+                <input id="modal-email" type="email" autocomplete="email" aria-label="メールアドレス" placeholder="メールアドレス"
                        class="w-full px-3 py-2.5 rounded-xl border border-[#E1DCCF] bg-[#F6F3EC] text-xs text-[#22201C] focus:bg-[#FCFBF7]">
-                <input id="modal-password" type="password" autocomplete="current-password" placeholder="Password (パスワード)"
+                <input id="modal-password" type="password" autocomplete="current-password" aria-label="パスワード" placeholder="パスワード"
                        class="w-full px-3 py-2.5 rounded-xl border border-[#E1DCCF] bg-[#F6F3EC] text-xs text-[#22201C] focus:bg-[#FCFBF7]">
                 <div class="flex justify-end">
                     <button type="button" id="auth-forgot-btn" onclick="window.switchToForgotMode?.()"
@@ -470,8 +520,8 @@
                     </button>
                 </div>
                 <button type="button" id="auth-submit-btn" onclick="window.submitAuth?.('login')"
-                        class="w-full bg-slate-900 text-white py-2.5 rounded-xl font-bold hover:bg-amber-600 transition text-xs cursor-pointer shadow-sm">
-                    Sign In (立即登录)
+                        class="w-full bg-[#22201C] text-[#FCFBF7] py-2.5 rounded-xl font-bold hover:bg-[#9A6B2F] transition text-xs cursor-pointer shadow-sm">
+                    ログイン
                 </button>
             </form>
             <div class="mt-4 pt-3 border-t border-[#E1DCCF] text-center text-[11px] text-[#57524A]">
@@ -509,19 +559,36 @@
     </div>
 
     <!-- 依存スクリプト -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
     <script src="config.js"></script>
     <script src="unit-meta.js"></script>
     <script src="app-common.js"></script>
     <script src="auth.js"></script>
-    <script src="focuslink-bar.js" defer></script>
+    <script src="https://focuslink.minami.ac.cn/focuslink-bar.js" defer></script>
 
     <script>
         (function () {
             'use strict';
 
             const C = window.MinamiCommon;
-            const UM = window.UnitMeta;
+            if (!C) {
+                // app-common.js 読込失敗時は白画面にせず理由を表示して終了
+                const box = document.getElementById('wb-list-container');
+                if (box) {
+                    box.innerHTML = '<div class="washi-panel rounded-2xl p-6 text-center space-y-3">'
+                        + '<p class="text-xs text-[#57524A]">共通スクリプト（app-common.js）の読み込みに失敗しました。単語データ自体は消えていません。通信環境を確認して再読み込みしてください。</p>'
+                        + '<button type="button" id="wb-reload-btn" class="px-4 py-2 rounded-xl bg-[#22201C] hover:bg-[#9A6B2F] text-[#FCFBF7] text-xs font-medium cursor-pointer">再読み込み</button>'
+                        + ' <a href="index.html" class="inline-block px-4 py-2 rounded-xl border border-[#E1DCCF] bg-[#FCFBF7] text-xs font-medium text-[#22201C]">一覧へ戻る</a>'
+                        + '</div>';
+                    document.getElementById('wb-reload-btn')?.addEventListener('click', () => window.location.reload());
+                }
+                return;
+            }
+            // unit-meta.js 読込失敗時も単元ラベル表示だけで全体が落ちないよう最小限の代替を用意
+            const UM = window.UnitMeta || {
+                getSectionMeta: () => ({ label: '' }),
+                getDisplayTitle: (mod) => String(mod?.title || mod?.unit || '')
+            };
             const speech = C.createSpeechEngine('voiceSelect', 'voiceSpeed');
 
             let entries = [];
@@ -539,6 +606,11 @@
             let drillCorrect = 0;
             let drillMistakes = [];
             let drillLocked = false;
+            let drillState = 'setup'; // 'setup' | 'active' | 'result'
+            // 外部更新（クラウド同期・他タブ）の二重通知／無変化通知で再描画しないための署名
+            let lastSyncedRaw = undefined;
+            let storageCorrupt = false;
+            let storageCorruptWarned = false;
 
             function getModules() {
                 return (typeof toeicModulesConfig !== 'undefined' && Array.isArray(toeicModulesConfig))
@@ -556,39 +628,154 @@
                 return found ? String(found.book || '') : '';
             }
 
+            // section/unit ラベルは表示のみ日本語化する（config のデータ値は変更しない）
+            const SECTION_LABEL_JA = [
+                ['词性问题', '品詞問題'],
+                ['牛刀小试', '腕試し'],
+                ['实战演练', '実戦演習'],
+                ['基础篇', '基礎編'],
+                ['应用篇', '応用編'],
+                ['例题', '例題'],
+                ['难词巩固', '難語強化']
+            ];
+            function localizeSectionLabel(text) {
+                let out = String(text ?? '');
+                SECTION_LABEL_JA.forEach(([zh, ja]) => { out = out.split(zh).join(ja); });
+                return out.replace(/例題与/g, '例題と');
+            }
+
             function getUnitLabel(unitId) {
                 if (!unitId) return '手動追加';
                 const found = getModules().find((m) => m.unit === unitId);
                 if (!found) return unitId;
-                const sec = UM.getSectionMeta(found).label;
-                const title = UM.getDisplayTitle(found);
+                const sec = localizeSectionLabel(UM.getSectionMeta(found).label);
+                const title = localizeSectionLabel(UM.getDisplayTitle(found));
                 if (!sec || title.includes(sec)) return title;
                 return `${sec}・${title}`;
+            }
+
+            // --- tombstone（auth.js の window.ToeicSync。未実装でも壊れないよう存在チェック） ---
+            // 正規化は auth.js の normalizeWbKey と同じ規則
+            // （MinamiCommon.normalizeWordKey = trim + 空白圧縮 + 小文字化）
+            function wbTombstoneKey(word) {
+                if (C && typeof C.normalizeWordKey === 'function') return C.normalizeWordKey(word);
+                return String(word ?? '').trim().replace(/\s+/g, ' ').toLowerCase();
+            }
+            function recordWbTombstone(word) {
+                try { window.ToeicSync?.recordTombstone?.('wb', wbTombstoneKey(word)); } catch { /* 同期側の失敗で削除自体を巻き戻さない */ }
+            }
+            function clearWbTombstone(word) {
+                try { window.ToeicSync?.clearTombstone?.('wb', wbTombstoneKey(word)); } catch { /* 同上 */ }
             }
 
             function getBookLabel(bookKey) {
                 if (bookKey === 'gold') return '金フレーズ';
                 if (bookKey === 'xueda-cocreate') return '学搭共創';
-                return '手動追加';
+                if (bookKey === 'Part5') return 'Part 5';
+                // 未知の教材キーを「手動追加」と誤表示しない
+                return bookKey ? String(bookKey) : '手動追加';
             }
 
             function isValidUnit(unitId) {
                 return Boolean(unitId && getModules().some((m) => m.unit === unitId));
             }
 
+            const BOOK_LABEL_TO_KEY = {
+                '金フレーズ': 'gold',
+                '学搭共創': 'xueda-cocreate',
+                '学搭共创': 'xueda-cocreate',
+                'Part 5': 'Part5',
+                '手動追加': ''
+            };
+
             function normalizeEntry(raw, index = 0) {
-                return C.normalizeWordbookEntry(raw, index, getUnitBook);
+                const entry = C.normalizeWordbookEntry(raw, index, getUnitBook);
+                if (!entry) return null;
+                // CSV等で教材が表示名のまま入ってきた場合はキーへ寄せる
+                if (Object.prototype.hasOwnProperty.call(BOOK_LABEL_TO_KEY, entry.book)) {
+                    entry.book = BOOK_LABEL_TO_KEY[entry.book];
+                }
+                // book は単元から決まる値。空文字や古い値で保存されていても単元側を正とする
+                // （app-common の正規化は raw.book が空文字だと単元から補完しないため）
+                if (isValidUnit(entry.unit)) {
+                    entry.book = getUnitBook(entry.unit);
+                }
+                // 旧 test.html スキーマ（correctCount/wrongCount）側だけが進んでいる場合は取りこぼさない
+                const oldCorrect = Math.max(0, parseInt(raw.correctCount || 0, 10) || 0);
+                const oldWrong = Math.max(0, parseInt(raw.wrongCount || 0, 10) || 0);
+                if (oldCorrect > 0 || oldWrong > 0) {
+                    entry.drillCorrect = Math.max(entry.drillCorrect || 0, oldCorrect);
+                    entry.drillAttempts = Math.max(
+                        entry.drillAttempts || 0,
+                        entry.drillCorrect,
+                        oldCorrect + oldWrong
+                    );
+                }
+                return entry;
             }
 
             function loadEntriesFromStorage() {
-                entries = C.loadWordbook(getUnitBook);
+                let raw = null;
+                try { raw = localStorage.getItem(C.WORDBOOK_STORAGE_KEY); } catch { raw = null; }
+                lastSyncedRaw = raw;
+                if (!raw) {
+                    storageCorrupt = false;
+                    storageCorruptWarned = false;
+                    entries = [];
+                    return true;
+                }
+                let parsed = null;
+                try { parsed = JSON.parse(raw); } catch { parsed = null; }
+                if (!Array.isArray(parsed)) {
+                    // 破損した保存データを「0件」と誤認して上書きしないようフラグを立てる
+                    storageCorrupt = true;
+                    entries = [];
+                    return false;
+                }
+                storageCorrupt = false;
+                storageCorruptWarned = false;
+                entries = parsed.map((item, i) => normalizeEntry(item, i)).filter(Boolean);
+                return true;
+            }
+
+            function warnIfStorageCorrupt() {
+                if (!storageCorrupt || storageCorruptWarned) return;
+                storageCorruptWarned = true;
+                C.showCustomAlert(
+                    '保存データを読み取れませんでした',
+                    '単語帳の保存データが壊れているため、0件として表示しています。バックアップ（JSON/CSV）があれば「データ管理」タブから取り込んでください。元の壊れたデータは、新しく保存する前に退避コピーを残します。',
+                    'warning'
+                );
+            }
+
+            function snapshotEntries() {
+                return JSON.parse(JSON.stringify(entries));
             }
 
             function saveEntries() {
-                if (!C.saveWordbook(entries)) {
-                    C.showCustomAlert('保存エラー', 'ブラウザの保存容量が不足している可能性があります。', 'warning');
+                // test.html 側の旧スキーマ（correctCount/wrongCount）とも同期して保存
+                const toStore = entries.map((e) => ({
+                    ...e,
+                    correctCount: e.drillCorrect || 0,
+                    wrongCount: Math.max(0, (e.drillAttempts || 0) - (e.drillCorrect || 0))
+                }));
+                if (storageCorrupt) {
+                    // 破損データを上書きする前に退避する（toeic_ 接頭辞を避けてクラウド同期対象外にする）
+                    try {
+                        const raw = localStorage.getItem(C.WORDBOOK_STORAGE_KEY);
+                        if (raw) localStorage.setItem('wordbook_corrupt_backup_v1', raw);
+                    } catch { /* 退避失敗時も保存自体は試みる */ }
+                }
+                if (!C.saveWordbook(toStore)) {
+                    C.showCustomAlert(
+                        '保存できませんでした',
+                        'この変更は保存されていません（画面を再読み込みすると元に戻ります）。ブラウザの保存容量が不足している可能性があります。不要な単語を削除するか、バックアップを保存してからもう一度お試しください。',
+                        'warning'
+                    );
                     return false;
                 }
+                storageCorrupt = false;
+                try { lastSyncedRaw = localStorage.getItem(C.WORDBOOK_STORAGE_KEY); } catch { /* noop */ }
                 return true;
             }
 
@@ -659,6 +846,7 @@
                         unitSelect.value = prevVal;
                     }
                 }
+                updateDrillHint();
             }
 
             function getFilteredEntries() {
@@ -678,7 +866,8 @@
                     }
 
                     if (book === 'manual') {
-                        if (e.book || e.unit) return false;
+                        // 旧単元（config 外）で book が引けない登録も手動扱いに含める
+                        if (e.book) return false;
                     } else if (book !== 'all' && e.book !== book) {
                         return false;
                     }
@@ -686,7 +875,8 @@
                     if (unit !== 'all' && e.unit !== unit) return false;
 
                     if (q) {
-                        const hay = `${e.word} ${e.meaning} ${e.pos} ${e.example} ${e.note} ${e.unit}`.toLowerCase();
+                        const sectionAlias = e.book === 'Part5' ? '词性问题 牛刀小试 实战演练 基础篇 应用篇 例题' : '';
+                        const hay = `${e.word} ${e.meaning} ${e.pos} ${e.example} ${e.note} ${e.unit} ${getUnitLabel(e.unit)} ${getBookLabel(e.book)} ${sectionAlias}`.toLowerCase();
                         if (!hay.includes(q)) return false;
                     }
                     return true;
@@ -729,18 +919,48 @@
                 if (!container) return;
 
                 if (list.length === 0) {
+                    const isEmptyBook = entries.length === 0;
                     container.innerHTML = `
-                        <div class="washi-panel rounded-2xl p-8 text-center space-y-3">
+                        <div class="washi-panel rounded-2xl p-6 text-center space-y-3">
                             <i data-lucide="book-open" class="w-8 h-8 text-[#8B8478] mx-auto"></i>
-                            <p class="text-xs text-[#57524A]">${entries.length === 0 ? 'まだ単語が登録されていません。「単語を追加」またはテスト画面から登録できます。' : '条件に一致する単語が見つかりません。'}</p>
-                            <button type="button" id="wb-empty-add-btn"
-                                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#22201C] hover:bg-[#9A6B2F] text-[#FCFBF7] text-xs font-medium cursor-pointer">
-                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                                <span>単語を追加</span>
-                            </button>
+                            <p class="text-xs text-[#57524A] leading-relaxed">${isEmptyBook
+                                ? 'まだ単語がありません。'
+                                : `条件に合う単語がありません（全${entries.length}語）。`}</p>
+                            <div class="flex flex-wrap justify-center gap-2">
+                                ${isEmptyBook ? `
+                                <button type="button" id="wb-empty-add-btn"
+                                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#22201C] hover:bg-[#9A6B2F] text-[#FCFBF7] text-xs font-medium cursor-pointer">
+                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                    <span>単語を追加</span>
+                                </button>
+                                <a href="test.html"
+                                   class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[#E1DCCF] bg-[#FCFBF7] hover:bg-[#EFECE3] text-[#22201C] text-xs font-medium">
+                                    <i data-lucide="pencil-line" class="w-3.5 h-3.5"></i>
+                                    <span>演習で登録</span>
+                                </a>` : `
+                                <button type="button" id="wb-empty-reset-btn"
+                                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#22201C] hover:bg-[#9A6B2F] text-[#FCFBF7] text-xs font-medium cursor-pointer">
+                                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                                    <span>絞り込みを解除</span>
+                                </button>
+                                <button type="button" id="wb-empty-add-btn"
+                                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[#E1DCCF] bg-[#FCFBF7] hover:bg-[#EFECE3] text-[#22201C] text-xs font-medium cursor-pointer">
+                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                    <span>単語を追加</span>
+                                </button>`}
+                            </div>
                         </div>
                     `;
                     document.getElementById('wb-empty-add-btn')?.addEventListener('click', () => openEntryModal(null));
+                    document.getElementById('wb-empty-reset-btn')?.addEventListener('click', () => {
+                        const search = document.getElementById('wb-search-input');
+                        if (search) search.value = '';
+                        ['wb-status-filter', 'wb-book-filter', 'wb-unit-filter'].forEach((id) => {
+                            const el = document.getElementById(id);
+                            if (el) el.value = 'all';
+                        });
+                        renderList();
+                    });
                     C.refreshIcons();
                     return;
                 }
@@ -762,7 +982,7 @@
                         : 'bg-[#FCFBF7] text-[#57524A] border-[#E1DCCF] hover:bg-[#EFECE3]';
 
                     return `
-                        <article class="washi-panel rounded-2xl p-4 space-y-2.5" data-entry-id="${C.escapeHtml(entry.id)}">
+                        <article class="wb-entry-card washi-panel rounded-2xl p-3.5 sm:p-4 space-y-2.5" data-entry-id="${C.escapeHtml(entry.id)}">
                             <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                                 <div class="min-w-0 flex-1 space-y-1">
                                     <div class="flex items-center gap-2 flex-wrap">
@@ -774,13 +994,13 @@
                                         ${posChip}
                                         ${unitBadge}
                                     </div>
-                                    <div class="text-sm text-[#22201C]">${entry.meaning ? C.escapeHtml(entry.meaning) : '<span class="text-xs text-[#8B8478]">（意味未設定）</span>'}</div>
+                                    <div class="text-sm leading-relaxed text-[#22201C]">${entry.meaning ? C.escapeHtml(entry.meaning) : '<span class="text-xs text-[#8B8478]">（意味未設定）</span>'}</div>
                                 </div>
 
-                                <div class="flex items-center gap-1.5 shrink-0">
+                                <div class="flex items-center gap-1.5 shrink-0 self-start">
                                     <button type="button" data-action="toggle-mastered"
                                             class="px-2.5 py-1 rounded-lg border text-[11px] font-medium transition cursor-pointer ${masterCls}">
-                                        ${entry.mastered ? '習得済 ✓' : '学習中'}
+                                        ${entry.mastered ? '習得済み ✓' : '学習中'}
                                     </button>
                                     <button type="button" data-action="edit" aria-label="編集"
                                             class="p-1.5 rounded-lg border border-[#E1DCCF] bg-[#FCFBF7] hover:bg-[#EFECE3] text-[#57524A] cursor-pointer">
@@ -805,7 +1025,7 @@
                             ${entry.note ? `<p class="text-[11px] text-[#57524A] bg-[#FAF3E3]/50 border-l-2 border-[#9A6B2F] pl-2.5 py-1 leading-relaxed">${C.escapeHtml(entry.note)}</p>` : ''}
 
                             <div class="flex items-center justify-between gap-2 text-[10px] text-[#8B8478] pt-1 border-t border-[#E1DCCF]/60">
-                                <span class="font-mono-num">特訓: ○ ${entry.drillCorrect || 0} / × ${wrong}</span>
+                                <span class="font-mono-num">特訓 ○ ${entry.drillCorrect || 0} / × ${wrong}</span>
                                 <span class="font-mono-num">登録 ${C.escapeHtml(formatShortDate(entry.createdAt))}</span>
                             </div>
                         </article>
@@ -831,9 +1051,14 @@
                 } else if (action === 'speak-example') {
                     speech.speak(entry.example);
                 } else if (action === 'toggle-mastered') {
+                    const prevMastered = entry.mastered;
+                    const prevUpdatedAt = entry.updatedAt;
                     entry.mastered = !entry.mastered;
                     entry.updatedAt = new Date().toISOString();
-                    saveEntries();
+                    if (!saveEntries()) {
+                        entry.mastered = prevMastered;
+                        entry.updatedAt = prevUpdatedAt;
+                    }
                     refreshAll();
                 } else if (action === 'edit') {
                     openEntryModal(entry);
@@ -842,8 +1067,13 @@
                         '単語を削除',
                         `「${entry.word}」を単語帳から削除しますか？`,
                         () => {
+                            const prevEntries = entries;
                             entries = entries.filter((item) => item.id !== id);
-                            saveEntries();
+                            if (saveEntries()) {
+                                recordWbTombstone(entry.word);
+                            } else {
+                                entries = prevEntries;
+                            }
                             refreshAll();
                         }
                     );
@@ -851,13 +1081,25 @@
             });
 
             // モーダル：追加・編集
+            let entryModalReturnFocus = null;
             function openEntryModal(entry) {
+                entryModalReturnFocus = document.activeElement;
                 editingId = entry ? entry.id : null;
                 document.getElementById('wb-entry-modal-title').textContent = entry ? '単語を編集' : '単語を追加';
                 document.getElementById('wb-f-word').value = entry ? entry.word : '';
                 document.getElementById('wb-f-pos').value = entry ? entry.pos : '';
                 document.getElementById('wb-f-meaning').value = entry ? entry.meaning : '';
-                document.getElementById('wb-f-unit').value = entry && isValidUnit(entry.unit) ? entry.unit : '';
+                const unitSel = document.getElementById('wb-f-unit');
+                unitSel.querySelector('option[data-legacy-unit]')?.remove();
+                if (entry && entry.unit && !isValidUnit(entry.unit)) {
+                    // config 外の旧単元（例: test.html 既定の '1-10'）を編集保存で消さないよう一時選択肢を足す
+                    const legacyOpt = document.createElement('option');
+                    legacyOpt.value = entry.unit;
+                    legacyOpt.textContent = `${entry.unit}（旧単元）`;
+                    legacyOpt.dataset.legacyUnit = '1';
+                    unitSel.appendChild(legacyOpt);
+                }
+                unitSel.value = entry ? (entry.unit || '') : '';
                 document.getElementById('wb-f-example').value = entry ? entry.example : '';
                 document.getElementById('wb-f-note').value = entry ? entry.note : '';
                 document.getElementById('wb-f-mastered').checked = Boolean(entry?.mastered);
@@ -873,6 +1115,10 @@
             function closeEntryModal() {
                 document.getElementById('wb-entry-modal')?.classList.add('hidden');
                 editingId = null;
+                if (entryModalReturnFocus && typeof entryModalReturnFocus.focus === 'function') {
+                    entryModalReturnFocus.focus();
+                }
+                entryModalReturnFocus = null;
             }
 
             function bindEntryModal() {
@@ -910,6 +1156,9 @@
                     const dup = entries.find((item) => C.normalizeWordKey(item.word) === normKey && item.id !== editingId);
 
                     const commitSave = (overwriteTarget) => {
+                        const prevEntries = snapshotEntries();
+                        const editingEntry = editingId ? entries.find((item) => item.id === editingId) : null;
+                        const oldWord = editingEntry ? editingEntry.word : '';
                         const nowIso = new Date().toISOString();
                         if (overwriteTarget) {
                             overwriteTarget.word = word;
@@ -919,8 +1168,13 @@
                             overwriteTarget.book = getUnitBook(overwriteTarget.unit);
                             overwriteTarget.example = example || overwriteTarget.example;
                             overwriteTarget.note = note || overwriteTarget.note;
-                            overwriteTarget.mastered = mastered;
+                            // 追加フォーム経由の上書きで習得済みを未習得に戻さない（インポートのマージと同方針）
+                            overwriteTarget.mastered = mastered || overwriteTarget.mastered;
                             overwriteTarget.updatedAt = nowIso;
+                            // 編集中の別エントリを改名して重複に当たった場合は元の行を残さない
+                            if (editingId && editingId !== overwriteTarget.id) {
+                                entries = entries.filter((item) => item.id !== editingId);
+                            }
                         } else if (editingId) {
                             const target = entries.find((item) => item.id === editingId);
                             if (target) {
@@ -933,6 +1187,11 @@
                                 target.note = note;
                                 target.mastered = mastered;
                                 target.updatedAt = nowIso;
+                            } else {
+                                // 編集中に他タブ／クラウド同期で削除された場合は、保存できたように見せない
+                                errEl.textContent = 'この単語は別のタブまたは同期で削除されています。入力内容をコピーしてから閉じ、必要なら新規追加してください。';
+                                errEl.classList.remove('hidden');
+                                return;
                             }
                         } else {
                             entries.unshift(normalizeEntry({
@@ -951,7 +1210,18 @@
                                 updatedAt: nowIso
                             }, entries.length));
                         }
-                        saveEntries();
+                        if (!saveEntries()) {
+                            // 保存失敗時は入力を失わないようモーダルを開いたまま元に戻す
+                            entries = prevEntries;
+                            refreshAll();
+                            return;
+                        }
+                        // 再追加・新規追加は削除記録を取り消し、改名で消えた旧語は削除として伝播する
+                        clearWbTombstone(word);
+                        if (oldWord && wbTombstoneKey(oldWord) !== wbTombstoneKey(word)
+                            && !entries.some((item) => wbTombstoneKey(item.word) === wbTombstoneKey(oldWord))) {
+                            recordWbTombstone(oldWord);
+                        }
                         closeEntryModal();
                         refreshAll();
                     };
@@ -974,17 +1244,40 @@
                 if (scope === 'filtered') return getFilteredEntries();
                 if (scope === 'learning') return entries.filter((e) => !e.mastered);
                 if (scope === 'weak') {
+                    // 現仕様: 未挑戦（drillAttempts=0）も「苦手・未挑戦」に含める
                     return entries.filter((e) => !e.mastered && (e.drillAttempts === 0 || (e.drillCorrect / e.drillAttempts) < 0.8));
+                }
+                if (scope === 'mistakes') {
+                    const byId = new Map(entries.map((e) => [e.id, e]));
+                    const seen = new Set();
+                    return drillMistakes
+                        .map((m) => byId.get(m.id))
+                        .filter((e) => e && !seen.has(e.id) && seen.add(e.id));
                 }
                 return [...entries];
             }
 
-            function rebuildFlashcardList(shouldShuffle = false) {
+            function rebuildFlashcardList(shouldShuffle = false, preservePosition = false) {
+                const prevId = preservePosition ? fcList[fcIndex]?.id : null;
+                const prevIndex = fcIndex;
+                const prevFlipped = fcFlipped;
                 const scope = document.getElementById('fc-scope')?.value || 'filtered';
                 const list = getScopedEntries(scope);
                 fcList = shouldShuffle ? C.shuffleArray(list) : list;
-                fcIndex = 0;
-                fcFlipped = false;
+                if (preservePosition && fcList.length > 0) {
+                    // タブ往復・一覧側の更新で見ていたカード位置と表裏を維持する
+                    const found = prevId ? fcList.findIndex((e) => e.id === prevId) : -1;
+                    if (found >= 0) {
+                        fcIndex = found;
+                        fcFlipped = prevFlipped;
+                    } else {
+                        fcIndex = Math.min(prevIndex, fcList.length - 1);
+                        fcFlipped = false;
+                    }
+                } else {
+                    fcIndex = 0;
+                    fcFlipped = false;
+                }
                 renderFlashcard();
             }
 
@@ -996,13 +1289,52 @@
                 const maskEx = Boolean(document.getElementById('fc-mask-toggle')?.checked);
                 if (!stage) return;
 
+                const prevBtn = document.getElementById('fc-prev-btn');
+                const nextBtn = document.getElementById('fc-next-btn');
+                const toDrillBtn = document.getElementById('fc-to-drill-btn');
                 if (fcList.length === 0) {
                     if (counter) counter.textContent = '0 / 0';
-                    stage.innerHTML = `<p class="text-xs text-[#57524A]">対象の単語がありません。条件を変更するか単語を追加してください。</p>`;
+                    const scope = document.getElementById('fc-scope')?.value || 'filtered';
+                    const emptyMsg = entries.length === 0
+                        ? 'まだ単語が登録されていません。単語を追加するか、テスト画面で登録してください。'
+                        : scope === 'mistakes'
+                            ? '直近の特訓で間違えた単語はありません（未実施か、全問正解です）。出題対象を変えるか、4択特訓に挑戦してください。'
+                            : scope === 'learning'
+                                ? '学習中の単語がありません（すべて習得済みです）。出題対象を「すべての単語」に変えると復習できます。'
+                                : 'この条件に合う単語がありません。出題対象を変えるか、一覧タブでフィルタを変えてください。';
+                    stage.innerHTML = `
+                        <div class="space-y-3">
+                            <p class="text-xs text-[#57524A] leading-relaxed">${emptyMsg}</p>
+                            <div class="flex flex-wrap justify-center gap-2">
+                                ${entries.length === 0 ? `
+                                <button type="button" id="fc-empty-add-btn" class="px-4 py-2 rounded-xl bg-[#22201C] hover:bg-[#9A6B2F] text-[#FCFBF7] text-xs font-medium cursor-pointer">単語を追加</button>
+                                <a href="test.html" class="inline-block px-4 py-2 rounded-xl border border-[#E1DCCF] bg-[#FCFBF7] hover:bg-[#EFECE3] text-[#22201C] text-xs font-medium">テスト画面で登録する</a>` : `
+                                <button type="button" id="fc-empty-all-btn" class="px-4 py-2 rounded-xl bg-[#22201C] hover:bg-[#9A6B2F] text-[#FCFBF7] text-xs font-medium cursor-pointer">すべての単語で表示</button>
+                                <button type="button" id="fc-empty-list-btn" class="px-4 py-2 rounded-xl border border-[#E1DCCF] bg-[#FCFBF7] hover:bg-[#EFECE3] text-[#22201C] text-xs font-medium cursor-pointer">一覧で条件を確認</button>`}
+                            </div>
+                        </div>`;
+                    // ステージ全体のクリック（表裏切替）へ伝播させない
+                    stage.querySelectorAll('button, a').forEach((el) => {
+                        el.addEventListener('click', (e) => e.stopPropagation());
+                    });
+                    document.getElementById('fc-empty-add-btn')?.addEventListener('click', () => openEntryModal(null));
+                    document.getElementById('fc-empty-all-btn')?.addEventListener('click', () => {
+                        const sel = document.getElementById('fc-scope');
+                        if (sel) sel.value = 'all';
+                        rebuildFlashcardList(false);
+                    });
+                    document.getElementById('fc-empty-list-btn')?.addEventListener('click', () => switchTab('list'));
                     if (flipBtn) flipBtn.disabled = true;
                     if (masterBtn) masterBtn.disabled = true;
+                    if (prevBtn) prevBtn.disabled = true;
+                    if (nextBtn) nextBtn.disabled = true;
+                    if (toDrillBtn) toDrillBtn.disabled = true;
+                    C.refreshIcons();
                     return;
                 }
+                if (prevBtn) prevBtn.disabled = false;
+                if (nextBtn) nextBtn.disabled = false;
+                if (toDrillBtn) toDrillBtn.disabled = false;
 
                 if (fcIndex >= fcList.length) fcIndex = 0;
                 if (fcIndex < 0) fcIndex = fcList.length - 1;
@@ -1011,7 +1343,7 @@
                 if (counter) counter.textContent = `${fcIndex + 1} / ${fcList.length}`;
                 if (flipBtn) {
                     flipBtn.disabled = false;
-                    flipBtn.textContent = fcFlipped ? '問題面に戻す (Space)' : '答えを表示 (Space)';
+                    flipBtn.textContent = fcFlipped ? '問題面に戻す（Space）' : '答えを表示（Space）';
                 }
                 if (masterBtn) {
                     masterBtn.disabled = false;
@@ -1026,7 +1358,7 @@
                     <div class="space-y-4 w-full max-w-xl">
                         <div class="flex items-center justify-center gap-2">
                             ${current.pos ? `<span class="text-[10px] px-2 py-0.5 rounded bg-[#EFECE3] text-[#57524A]">${C.escapeHtml(current.pos)}</span>` : ''}
-                            ${current.mastered ? `<span class="text-[10px] px-2 py-0.5 rounded bg-[#EFF5F2] text-[#2E6B53] border border-[#C5DDD2]">習得済</span>` : ''}
+                            ${current.mastered ? `<span class="text-[10px] px-2 py-0.5 rounded bg-[#EFF5F2] text-[#2E6B53] border border-[#C5DDD2]">習得済み</span>` : ''}
                         </div>
                         <div class="flex items-center justify-center gap-2.5">
                             <div class="font-mincho text-2xl sm:text-4xl font-bold text-[#22201C] break-words">${C.escapeHtml(current.word)}</div>
@@ -1041,7 +1373,7 @@
                                 <div class="text-base sm:text-lg font-semibold text-[#9A6B2F]">${current.meaning ? C.escapeHtml(current.meaning) : '（意味未設定）'}</div>
                                 ${current.note ? `<p class="text-xs text-[#57524A] leading-relaxed">${C.escapeHtml(current.note)}</p>` : ''}
                             </div>
-                        ` : `<div class="pt-4 text-[11px] text-[#8B8478]">カードをクリックまたは Space で意味を表示</div>`}
+                        ` : `<div class="pt-4 text-[11px] text-[#8B8478]">クリックまたは Space で意味を表示</div>`}
                     </div>
                 `;
 
@@ -1053,23 +1385,76 @@
             }
 
             // 4択特訓
+            function updateDrillHint() {
+                const hint = document.getElementById('drill-scope-hint');
+                if (!hint) return;
+                const scope = document.getElementById('drill-scope')?.value || 'learning';
+                const limit = parseInt(document.getElementById('drill-count-select')?.value || '10', 10) || 10;
+                const scoped = getScopedEntries(scope);
+                const withMeaning = scoped.filter((e) => e.meaning);
+                const distinctMeanings = new Set(entries.filter((e) => e.meaning).map((e) => e.meaning)).size;
+                let text = '';
+                let warn = false;
+                if (entries.length === 0) {
+                    text = 'まだ単語がありません。「単語を追加」か、テスト画面で登録してください。';
+                    warn = true;
+                } else if (scoped.length === 0) {
+                    text = scope === 'learning'
+                        ? '学習中の単語がありません（すべて習得済みです）。出題範囲を「すべての単語」に変えると復習できます。'
+                        : scope === 'filtered'
+                            ? '現在の一覧フィルタに一致する単語がありません。一覧タブで条件を変えるか、出題範囲を変えてください。'
+                            : 'この範囲の単語がありません。出題範囲を変えてください。';
+                    warn = true;
+                } else if (withMeaning.length === 0) {
+                    text = `対象 ${scoped.length}語すべて意味が未設定のため出題できません。一覧タブで意味を設定してください。`;
+                    warn = true;
+                } else if (distinctMeanings < 2) {
+                    text = '選択肢を作るには、意味の異なる単語が2語以上必要です。単語を追加してください。';
+                    warn = true;
+                } else {
+                    const n = Math.min(limit, withMeaning.length);
+                    text = `対象 ${scoped.length}語（意味あり ${withMeaning.length}語）から ${n}問出題します。`
+                        + (withMeaning.length < scoped.length ? `意味未設定の ${scoped.length - withMeaning.length}語は出題されません。` : '');
+                }
+                hint.textContent = text;
+                hint.className = `text-[11px] ${warn ? 'text-[#9B3E3B]' : 'text-[#57524A]'}`;
+            }
+
             function startDrill(overrideList = null) {
                 const scope = document.getElementById('drill-scope')?.value || 'learning';
-                const limit = parseInt(document.getElementById('drill-count-select')?.value || '10', 10);
-                let pool = overrideList ? [...overrideList] : getScopedEntries(scope).filter((e) => e.meaning);
+                const limit = parseInt(document.getElementById('drill-count-select')?.value || '10', 10) || 10;
+                const byId = new Map(entries.map((e) => [e.id, e]));
+                // 再挑戦リスト等が古い参照（削除・意味変更済み）を含んでも最新状態で出題する
+                const scopedAll = overrideList
+                    ? overrideList.map((e) => byId.get(e.id)).filter(Boolean)
+                    : getScopedEntries(scope);
+                let pool = scopedAll.filter((e) => e.meaning);
+                const distractPool = entries.filter((e) => e.meaning);
+                const distinctMeanings = new Set(distractPool.map((e) => e.meaning)).size;
 
-                if (pool.length < 2) {
-                    C.showCustomAlert('単語が不足しています', '4択特訓を始めるには、意味が設定された単語が2語以上必要です。', 'info');
+                // 出題対象は1語でも可（間違えた1語だけの再挑戦を含む）。選択肢用に意味の異なる語が別途必要
+                if (pool.length < 1 || distinctMeanings < 2) {
+                    updateDrillHint();
+                    const reason = entries.length === 0
+                        ? 'まだ単語が登録されていません。「単語を追加」か、テスト画面で登録してください。'
+                        : scopedAll.length === 0
+                            ? 'この出題範囲に単語がありません。出題範囲を変えるか、一覧タブでフィルタを確認してください。'
+                            : pool.length === 0
+                                ? `対象 ${scopedAll.length}語すべて意味が未設定です。一覧タブで意味を設定してください。`
+                                : '選択肢を作るには、意味の異なる単語が2語以上必要です。単語を追加してください。';
+                    C.showCustomAlert('特訓を始められません', reason, 'info');
                     return;
                 }
 
                 pool = C.shuffleArray(pool).slice(0, limit);
-                const distractPool = entries.filter((e) => e.meaning);
 
                 drillQuestions = pool.map((target) => {
+                    // 同じ意味の選択肢が並ぶと「意味は合っているのに不正解」になるため意味で重複除去する
+                    const seenMeanings = new Set([target.meaning]);
                     const others = C.shuffleArray(
                         distractPool.filter((e) => e.id !== target.id && e.meaning !== target.meaning)
-                    ).slice(0, 3);
+                    ).filter((e) => !seenMeanings.has(e.meaning) && seenMeanings.add(e.meaning))
+                     .slice(0, 3);
                     const options = C.shuffleArray([target, ...others]).map((o) => ({
                         id: o.id,
                         label: o.meaning
@@ -1082,6 +1467,7 @@
                 drillMistakes = [];
                 drillLocked = false;
 
+                drillState = 'active';
                 document.getElementById('drill-setup')?.classList.add('hidden');
                 document.getElementById('drill-result')?.classList.add('hidden');
                 document.getElementById('drill-active')?.classList.remove('hidden');
@@ -1121,7 +1507,7 @@
                             </button>
                         `).join('')}
                     </div>
-                    <div id="drill-feedback" class="hidden rounded-xl p-3 text-xs leading-relaxed"></div>
+                    <div id="drill-feedback" aria-live="polite" class="hidden rounded-xl p-3 text-xs leading-relaxed"></div>
                 `;
 
                 document.getElementById('drill-speak-btn')?.addEventListener('click', () => speech.speak(q.entry.word));
@@ -1142,10 +1528,36 @@
                 else drillMistakes.push(q.entry);
 
                 const stored = entries.find((e) => e.id === q.entry.id);
+                let masterySuggestion = null;
                 if (stored) {
+                    const prevStats = {
+                        drillCorrect: stored.drillCorrect,
+                        drillAttempts: stored.drillAttempts,
+                        drillStreak: stored.drillStreak,
+                        updatedAt: stored.updatedAt
+                    };
                     C.recordWordbookDrillResult(stored, isCorrect);
-                    saveEntries();
+                    // 連続正解数はセッションを跨いで数えるためエントリに保持する
+                    stored.drillStreak = isCorrect ? (parseInt(stored.drillStreak, 10) || 0) + 1 : 0;
+                    q.entry = stored;
+                    if (!saveEntries()) Object.assign(stored, prevStats);
                     refreshStatsAndFilters();
+                    // 習得提案: 連続3回正解、または試行5回以上で正答率80%以上。
+                    // 却下後は試行がさらに5回進むまで再提案しない（うるさくしない）
+                    if (isCorrect && !stored.mastered) {
+                        const attempts = stored.drillAttempts || 0;
+                        const rate = attempts > 0 ? (stored.drillCorrect || 0) / attempts : 0;
+                        const dismissedAt = parseInt(stored.masterySuggestDismissedAttempts, 10);
+                        const dismissedRecently = Number.isFinite(dismissedAt) && attempts < dismissedAt + 5;
+                        if (!dismissedRecently && (stored.drillStreak >= 3 || (attempts >= 5 && rate >= 0.8))) {
+                            masterySuggestion = {
+                                entryId: stored.id,
+                                reason: stored.drillStreak >= 3
+                                    ? `${stored.drillStreak}回連続正解`
+                                    : `正答率${Math.round(rate * 100)}%（${stored.drillCorrect}/${attempts}）`
+                            };
+                        }
+                    }
                 }
 
                 document.querySelectorAll('[data-drill-opt]').forEach((btn) => {
@@ -1166,7 +1578,48 @@
                     fb.className = isCorrect
                         ? 'rounded-xl p-3 text-xs bg-[#EFF5F2] border border-[#C5DDD2] text-[#2E6B53]'
                         : 'rounded-xl p-3 text-xs bg-[#F8EFEE] border border-[#E5C7C6] text-[#9B3E3B]';
-                    fb.innerHTML = `<strong>${isCorrect ? '正解！' : '不正解'}</strong> — ${C.escapeHtml(q.entry.word)}: ${C.escapeHtml(q.entry.meaning)}${q.entry.note ? `<div class="mt-1 text-[#57524A]">${C.escapeHtml(q.entry.note)}</div>` : ''}`;
+                    fb.innerHTML = `<strong>${isCorrect ? '正解！' : '不正解'}</strong> — ${C.escapeHtml(q.entry.word)}: ${C.escapeHtml(q.entry.meaning)}${q.entry.note ? `<div class="mt-1 text-[#57524A]">${C.escapeHtml(q.entry.note)}</div>` : ''}`
+                        + (masterySuggestion ? `
+                        <div id="drill-mastery-suggest" class="mt-2.5 pt-2.5 border-t border-[#C5DDD2] flex flex-wrap items-center gap-2">
+                            <span class="text-[#22201C]">${C.escapeHtml(masterySuggestion.reason)}です。「${C.escapeHtml(q.entry.word)}」を習得済みにしますか？</span>
+                            <button type="button" id="drill-mastery-accept-btn"
+                                    class="px-3 py-1.5 rounded-lg bg-[#2E6B53] hover:bg-[#245642] text-[#FCFBF7] text-[11px] font-medium cursor-pointer">習得済みにする</button>
+                            <button type="button" id="drill-mastery-dismiss-btn"
+                                    class="px-3 py-1.5 rounded-lg border border-[#C5DDD2] bg-[#FCFBF7] hover:bg-[#EFF5F2] text-[#57524A] text-[11px] font-medium cursor-pointer">今はしない</button>
+                        </div>` : '');
+                    if (masterySuggestion) {
+                        document.getElementById('drill-mastery-accept-btn')?.addEventListener('click', () => {
+                            const target = entries.find((e) => e.id === masterySuggestion.entryId);
+                            const box = document.getElementById('drill-mastery-suggest');
+                            if (!target || target.mastered) { box?.remove(); return; }
+                            const prevMastered = target.mastered;
+                            const prevUpdatedAt = target.updatedAt;
+                            target.mastered = true;
+                            target.updatedAt = new Date().toISOString();
+                            if (!saveEntries()) {
+                                target.mastered = prevMastered;
+                                target.updatedAt = prevUpdatedAt;
+                                return;
+                            }
+                            if (box) box.innerHTML = '<span class="text-[#2E6B53] font-medium">習得済みにしました。一覧のトグルからいつでも学習中に戻せます。</span>';
+                            refreshStatsAndFilters();
+                            renderList();
+                        });
+                        document.getElementById('drill-mastery-dismiss-btn')?.addEventListener('click', () => {
+                            const target = entries.find((e) => e.id === masterySuggestion.entryId);
+                            if (target) {
+                                const prevDismissed = target.masterySuggestDismissedAttempts;
+                                const prevUpdatedAt = target.updatedAt;
+                                target.masterySuggestDismissedAttempts = target.drillAttempts || 0;
+                                target.updatedAt = new Date().toISOString();
+                                if (!saveEntries()) {
+                                    target.masterySuggestDismissedAttempts = prevDismissed;
+                                    target.updatedAt = prevUpdatedAt;
+                                }
+                            }
+                            document.getElementById('drill-mastery-suggest')?.remove();
+                        });
+                    }
                 }
 
                 document.getElementById('drill-score-label').textContent = `正解 ${drillCorrect}`;
@@ -1174,25 +1627,41 @@
             }
 
             function showDrillResult() {
+                drillState = 'result';
+                // 特訓結果（正答数・並び順）を一覧にも反映しておく
+                renderList();
                 document.getElementById('drill-active')?.classList.add('hidden');
                 const res = document.getElementById('drill-result');
                 if (!res) return;
                 const pct = drillQuestions.length > 0 ? Math.round((drillCorrect / drillQuestions.length) * 100) : 0;
 
                 res.innerHTML = `
-                    <div class="font-mincho text-lg font-bold text-[#22201C]">特訓終了</div>
+                    <h2 class="font-mincho text-lg font-bold text-[#22201C]">特訓終了</h2>
                     <div class="font-mono-num text-3xl font-semibold ${pct >= 80 ? 'text-[#2E6B53]' : 'text-[#9A6B2F]'}">${drillCorrect} / ${drillQuestions.length} <span class="text-base">(${pct}%)</span></div>
                     <div class="flex flex-wrap justify-center gap-2 pt-2">
-                        ${drillMistakes.length > 0 ? `<button type="button" id="drill-retry-mistakes-btn" class="px-4 py-2 rounded-xl bg-[#A63D36] hover:bg-[#8c322c] text-[#FCFBF7] text-xs font-medium cursor-pointer">間違えた ${drillMistakes.length} 語を再挑戦</button>` : ''}
+                        ${drillMistakes.length > 0 ? `<button type="button" id="drill-retry-mistakes-btn" class="px-4 py-2 rounded-xl bg-[#A63D36] hover:bg-[#8c322c] text-[#FCFBF7] text-xs font-medium cursor-pointer">間違えた ${drillMistakes.length}語を再挑戦</button>` : ''}
+                        ${drillMistakes.length > 0 ? `<button type="button" id="drill-mistakes-flashcard-btn" class="px-4 py-2 rounded-xl border border-[#9A6B2F] bg-[#FAF3E3] hover:bg-[#f2e5c6] text-[#9A6B2F] text-xs font-medium cursor-pointer">間違いを暗記カードで復習</button>` : ''}
+                        <button type="button" id="drill-to-list-btn" class="px-4 py-2 rounded-xl border border-[#E1DCCF] bg-[#FCFBF7] hover:bg-[#EFECE3] text-xs font-medium text-[#22201C] cursor-pointer">一覧で確認</button>
                         <button type="button" id="drill-back-setup-btn" class="px-4 py-2 rounded-xl border border-[#E1DCCF] bg-[#FCFBF7] hover:bg-[#EFECE3] text-xs font-medium text-[#22201C] cursor-pointer">設定に戻る</button>
                     </div>
                 `;
                 res.classList.remove('hidden');
 
                 document.getElementById('drill-retry-mistakes-btn')?.addEventListener('click', () => startDrill(drillMistakes));
+                document.getElementById('drill-mistakes-flashcard-btn')?.addEventListener('click', () => {
+                    const sel = document.getElementById('fc-scope');
+                    if (sel) sel.value = 'mistakes';
+                    fcList = [];
+                    fcIndex = 0;
+                    fcFlipped = false;
+                    switchTab('flashcard');
+                });
+                document.getElementById('drill-to-list-btn')?.addEventListener('click', () => switchTab('list'));
                 document.getElementById('drill-back-setup-btn')?.addEventListener('click', () => {
+                    drillState = 'setup';
                     res.classList.add('hidden');
                     document.getElementById('drill-setup')?.classList.remove('hidden');
+                    updateDrillHint();
                 });
             }
 
@@ -1257,65 +1726,111 @@
                 };
                 const truthyMaster = (v) => ['1', 'true', 'yes', '習得', '習得済', '習得済み', '完了'].includes(String(v).trim().toLowerCase());
 
-                return rows.slice(1).map((row, idx) => normalizeEntry({
-                    word: pick(row, ['word', '単語', 'term']),
-                    meaning: pick(row, ['meaning', '意味', 'translation']),
-                    pos: pick(row, ['pos', '品詞']),
-                    example: pick(row, ['example', '例文', 'sentence']),
-                    note: pick(row, ['note', 'メモ', '備考', 'memo']),
-                    unit: pick(row, ['unit', '単元', 'ユニット']),
-                    book: pick(row, ['book', '教材']),
-                    mastered: truthyMaster(pick(row, ['mastered', '習得', '状態'])),
-                    drillCorrect: pick(row, ['drillcorrect', '正解数']),
-                    drillAttempts: pick(row, ['drillattempts', '解答数']),
-                    correctCount: pick(row, ['correctcount']),
-                    wrongCount: pick(row, ['wrongcount']),
-                    createdAt: pick(row, ['createdat', '登録日', '作成日']),
-                    updatedAt: pick(row, ['updatedat', '更新日'])
-                }, idx)).filter(Boolean);
+                return rows.slice(1).map((row, idx) => {
+                    // test.html の CSV エクスポート見出し（単語・熟語／自分の意味・メモ 等）にも対応
+                    const raw = {
+                        word: pick(row, ['word', '単語', '単語・熟語', '熟語', 'term']),
+                        meaning: pick(row, ['meaning', '意味', '自分の意味・メモ', '自分の意味', 'translation']),
+                        pos: pick(row, ['pos', '品詞']),
+                        example: pick(row, ['example', '例文', 'sentence']),
+                        note: pick(row, ['note', 'メモ', '備考', 'memo', '補足・例文', '補足']),
+                        unit: pick(row, ['unit', '単元', 'ユニット']),
+                        book: pick(row, ['book', '教材']),
+                        mastered: truthyMaster(pick(row, ['mastered', '習得', '習得状況', '状態'])),
+                        createdAt: pick(row, ['createdat', '登録日', '作成日']),
+                        updatedAt: pick(row, ['updatedat', '更新日'])
+                    };
+                    // 空文字のまま渡すと正規化側が「新スキーマあり」と誤判定し旧成績を捨てるため、値がある時だけ付ける
+                    const drillCorrect = pick(row, ['drillcorrect']);
+                    const drillAttempts = pick(row, ['drillattempts', '解答数']);
+                    const correctCount = pick(row, ['correctcount', '正解数']);
+                    const wrongCount = pick(row, ['wrongcount', '誤答数', '不正解数']);
+                    if (drillCorrect !== '') raw.drillCorrect = drillCorrect;
+                    if (drillAttempts !== '') raw.drillAttempts = drillAttempts;
+                    if (correctCount !== '') raw.correctCount = correctCount;
+                    if (wrongCount !== '') raw.wrongCount = wrongCount;
+                    // 正解数だけある CSV（test.html 形式）は旧スキーマとして渡し、誤答数と合算させる
+                    if (raw.drillCorrect === undefined && raw.correctCount !== undefined && raw.wrongCount === undefined) {
+                        raw.wrongCount = '0';
+                    }
+                    return normalizeEntry(raw, idx);
+                }).filter(Boolean);
             }
 
-            function applyImport(incomingRaw, mode) {
-                const incoming = incomingRaw.map((item, idx) => normalizeEntry(item, idx)).filter(Boolean);
-                if (incoming.length === 0) {
-                    C.showCustomAlert('インポートエラー', '取り込める単語データが見つかりませんでした。', 'warning');
+            function setImportSummary(text, kind = 'success') {
+                const el = document.getElementById('wb-import-summary');
+                if (!el) return;
+                if (!text) {
+                    el.textContent = '';
+                    el.classList.add('hidden');
                     return;
                 }
+                el.textContent = text;
+                el.className = `text-[11px] ${kind === 'error' ? 'text-[#9B3E3B]' : kind === 'info' ? 'text-[#57524A]' : 'text-[#2E6B53]'}`;
+            }
 
-                const summaryEl = document.getElementById('wb-import-summary');
+            function applyImport(incomingRaw, mode, rawCount = null) {
+                const incoming = incomingRaw.map((item, idx) => normalizeEntry(item, idx)).filter(Boolean);
+                const skipped = Math.max(0, (rawCount ?? incomingRaw.length) - incoming.length);
+                const skippedNote = skipped > 0 ? `（単語が空などの理由で取り込めなかった行: ${skipped} 件）` : '';
+                if (incoming.length === 0) {
+                    setImportSummary('取り込める単語データが見つかりませんでした。ファイルの中身を確認してください。', 'error');
+                    C.showCustomAlert('インポートエラー', '取り込める単語データが見つかりませんでした。単語（word）を含む行があるか確認してください。', 'warning');
+                    return;
+                }
                 if (mode === 'replace') {
                     C.showCustomConfirm(
                         '全置換の確認',
-                        `現在の ${entries.length} 語を、ファイルの ${incoming.length} 語で置き換えますか？`,
+                        `現在の ${entries.length}語を、ファイルの ${incoming.length}語で置き換えますか？`,
                         () => {
+                            const prevEntries = entries;
+                            const prevWords = prevEntries.map((item) => item.word);
                             const seen = new Set();
+                            const seenIds = new Set();
                             entries = incoming.filter((item) => {
                                 const k = C.normalizeWordKey(item.word);
                                 if (seen.has(k)) return false;
                                 seen.add(k);
+                                // ID 重複があると編集・削除・特訓が別エントリに当たるため振り直す
+                                if (seenIds.has(item.id)) item.id = C.makeWordbookId(seenIds.size);
+                                seenIds.add(item.id);
                                 return true;
                             });
-                            saveEntries();
-                            refreshAll();
-                            if (summaryEl) {
-                                summaryEl.textContent = `全置換完了: ${entries.length} 語を読み込みました。`;
-                                summaryEl.classList.remove('hidden');
+                            const dupNote = incoming.length > entries.length
+                                ? `（ファイル内の重複 ${incoming.length - entries.length} 件を除外）` : '';
+                            if (!saveEntries()) {
+                                entries = prevEntries;
+                                refreshAll();
+                                setImportSummary('保存できなかったため、全置換は行われていません。', 'error');
+                                return;
                             }
+                            // 置換で消えた語は削除として伝播し、取り込んだ語の削除記録は取り消す
+                            const keptKeys = new Set(entries.map((item) => wbTombstoneKey(item.word)));
+                            prevWords.forEach((w) => {
+                                if (!keptKeys.has(wbTombstoneKey(w))) recordWbTombstone(w);
+                            });
+                            entries.forEach((item) => clearWbTombstone(item.word));
+                            refreshAll();
+                            setImportSummary(`全置換完了: ${entries.length}語を読み込みました。${dupNote}${skippedNote}`);
                         }
                     );
                     return;
                 }
 
                 // マージモード（既存エントリの習得状態・特訓回数・最古 createdAt を保護）
+                const prevEntries = snapshotEntries();
                 let added = 0;
                 let updated = 0;
                 const indexByKey = new Map(entries.map((e, idx) => [C.normalizeWordKey(e.word), idx]));
+                const usedIds = new Set(entries.map((e) => e.id));
 
                 incoming.forEach((item) => {
                     const key = C.normalizeWordKey(item.word);
                     if (!key) return;
                     if (!indexByKey.has(key)) {
                         indexByKey.set(key, entries.length);
+                        if (usedIds.has(item.id)) item.id = C.makeWordbookId(entries.length);
+                        usedIds.add(item.id);
                         entries.push(item);
                         added++;
                     } else {
@@ -1347,16 +1862,33 @@
                     }
                 });
 
-                saveEntries();
-                refreshAll();
-                if (summaryEl) {
-                    summaryEl.textContent = `マージ完了: 新規 ${added} 語 / 統合更新 ${updated} 語`;
-                    summaryEl.classList.remove('hidden');
+                if (!saveEntries()) {
+                    entries = prevEntries;
+                    refreshAll();
+                    setImportSummary('保存できなかったため、インポートは反映されていません。', 'error');
+                    return;
                 }
+                incoming.forEach((item) => clearWbTombstone(item.word));
+                refreshAll();
+                setImportSummary(`マージ完了: 新規 ${added}語 / 統合更新 ${updated}語（合計 ${entries.length}語）${skippedNote}`);
             }
 
             function bindManageActions() {
+                const setExportSummary = (text, isError = false) => {
+                    const el = document.getElementById('wb-export-summary');
+                    if (!el) return;
+                    el.textContent = text;
+                    el.className = `text-[11px] ${isError ? 'text-[#9B3E3B]' : 'text-[#2E6B53]'}`;
+                };
+                const guardExportable = () => {
+                    if (entries.length > 0) return true;
+                    setExportSummary('登録単語が0件のため、保存するデータがありません。単語を追加してからお試しください。', true);
+                    C.showCustomAlert('対象なし', '登録単語が0件のため、エクスポートするデータがありません。', 'info');
+                    return false;
+                };
+
                 document.getElementById('wb-export-json-btn')?.addEventListener('click', () => {
+                    if (!guardExportable()) return;
                     const blob = new Blob([JSON.stringify(entries, null, 2)], { type: 'application/json;charset=utf-8;' });
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement('a');
@@ -1366,36 +1898,81 @@
                     a.click();
                     document.body.removeChild(a);
                     setTimeout(() => URL.revokeObjectURL(url), 1000);
+                    setExportSummary(`JSON のダウンロードを開始しました（${entries.length}語）。`);
                 });
 
                 document.getElementById('wb-export-csv-btn')?.addEventListener('click', () => {
+                    if (!guardExportable()) return;
                     const headers = ['word', 'meaning', 'pos', 'example', 'note', 'unit', 'book', 'mastered', 'drillCorrect', 'drillAttempts', 'createdAt', 'updatedAt'];
                     const lines = [headers.map(C.escapeCsv).join(',')];
                     entries.forEach((e) => {
                         lines.push(headers.map((k) => C.escapeCsv(e[k] ?? '')).join(','));
                     });
                     C.downloadCsv(`toeic_wordbook_${C.dateStamp()}.csv`, '\uFEFF' + lines.join('\r\n'));
+                    setExportSummary(`CSV のダウンロードを開始しました（${entries.length}語）。`);
+                });
+
+                document.getElementById('wb-import-file')?.addEventListener('change', (e) => {
+                    const file = e.target.files?.[0];
+                    setImportSummary(file ? `「${file.name}」を選択中です。モードを確認して「取り込む」を押してください。` : '', 'info');
                 });
 
                 document.getElementById('wb-import-btn')?.addEventListener('click', async () => {
+                    const btn = document.getElementById('wb-import-btn');
                     const file = document.getElementById('wb-import-file')?.files?.[0];
                     if (!file) {
+                        setImportSummary('ファイルが選択されていません。', 'error');
                         C.showCustomAlert('ファイル未選択', '取り込む JSON または CSV ファイルを選択してください。', 'info');
                         return;
                     }
+                    const lowerName = file.name.toLowerCase();
+                    const isCsv = lowerName.endsWith('.csv');
+                    if (!isCsv && !lowerName.endsWith('.json')) {
+                        setImportSummary('JSON（.json）または CSV（.csv）ファイルを選んでください。', 'error');
+                        C.showCustomAlert('形式が違います', '取り込めるのは JSON（.json）または CSV（.csv）ファイルです。', 'warning');
+                        return;
+                    }
                     const mode = document.getElementById('wb-import-mode')?.value || 'merge';
+                    if (btn) { btn.disabled = true; btn.textContent = '取り込み中…'; }
                     try {
                         const text = await file.text();
-                        let parsed = [];
-                        if (file.name.toLowerCase().endsWith('.csv')) {
-                            parsed = parseCsvToEntries(text);
-                        } else {
-                            const json = JSON.parse(text);
-                            parsed = Array.isArray(json) ? json : (Array.isArray(json?.entries) ? json.entries : []);
+                        if (!text.trim()) {
+                            setImportSummary('ファイルが空です。', 'error');
+                            C.showCustomAlert('読み込み失敗', 'ファイルが空です。中身のあるバックアップファイルを選んでください。', 'warning');
+                            return;
                         }
-                        applyImport(parsed, mode);
+                        if (isCsv) {
+                            const rows = parseCsvRows(text);
+                            const headers = (rows[0] || []).map((h) => h.trim().toLowerCase());
+                            const wordHeaders = ['word', '単語', '単語・熟語', '熟語', 'term'];
+                            if (!headers.some((h) => wordHeaders.includes(h))) {
+                                setImportSummary('CSV の見出しに単語列（word / 単語）が見つかりません。', 'error');
+                                C.showCustomAlert('読み込み失敗', 'CSV の1行目に見出しが必要です。単語列の見出しを「word」または「単語」にしてください（この画面で保存したCSVがそのまま使えます）。', 'warning');
+                                return;
+                            }
+                            applyImport(parseCsvToEntries(text), mode, Math.max(0, rows.length - 1));
+                        } else {
+                            let json;
+                            try {
+                                json = JSON.parse(text);
+                            } catch {
+                                setImportSummary('JSON として読み取れませんでした。', 'error');
+                                C.showCustomAlert('読み込み失敗', 'JSON として読み取れませんでした。ファイルが途中で切れていないか、この画面で保存したJSONかどうか確認してください。', 'warning');
+                                return;
+                            }
+                            const parsed = Array.isArray(json) ? json : (Array.isArray(json?.entries) ? json.entries : null);
+                            if (!parsed) {
+                                setImportSummary('単語データの配列が見つかりませんでした。', 'error');
+                                C.showCustomAlert('読み込み失敗', 'JSON の中に単語データの配列が見つかりませんでした。この画面で保存したJSONか確認してください。', 'warning');
+                                return;
+                            }
+                            applyImport(parsed, mode, parsed.length);
+                        }
                     } catch (err) {
-                        C.showCustomAlert('読み込み失敗', `ファイルの形式を確認してください。\n${err?.message || ''}`, 'warning');
+                        setImportSummary('ファイルを読み込めませんでした。', 'error');
+                        C.showCustomAlert('読み込み失敗', `ファイルを読み込めませんでした。もう一度選び直してください。\n${err?.message || ''}`, 'warning');
+                    } finally {
+                        if (btn) { btn.disabled = false; btn.textContent = '取り込む'; }
                     }
                 });
 
@@ -1405,18 +1982,33 @@
                         C.showCustomAlert('対象なし', '習得済みの単語はありません。', 'info');
                         return;
                     }
-                    C.showCustomConfirm('習得済みを削除', `習得済みの ${count} 語を削除しますか？`, () => {
+                    C.showCustomConfirm('習得済みを削除', `習得済みの ${count}語を削除しますか？`, () => {
+                        const prevEntries = entries;
+                        const removedWords = entries.filter((e) => e.mastered).map((e) => e.word);
                         entries = entries.filter((e) => !e.mastered);
-                        saveEntries();
+                        if (saveEntries()) {
+                            removedWords.forEach((w) => recordWbTombstone(w));
+                        } else {
+                            entries = prevEntries;
+                        }
                         refreshAll();
                     });
                 });
 
                 document.getElementById('wb-clear-all-btn')?.addEventListener('click', () => {
-                    if (entries.length === 0) return;
-                    C.showCustomConfirm('全削除の確認', `登録されている全 ${entries.length} 語を削除しますか？`, () => {
+                    if (entries.length === 0) {
+                        C.showCustomAlert('対象なし', '登録されている単語はありません。', 'info');
+                        return;
+                    }
+                    C.showCustomConfirm('全削除の確認', `登録されている全 ${entries.length}語を削除しますか？`, () => {
+                        const prevEntries = entries;
+                        const removedWords = entries.map((e) => e.word);
                         entries = [];
-                        saveEntries();
+                        if (saveEntries()) {
+                            removedWords.forEach((w) => recordWbTombstone(w));
+                        } else {
+                            entries = prevEntries;
+                        }
                         refreshAll();
                     });
                 });
@@ -1428,25 +2020,184 @@
                 speech.stop();
                 document.querySelectorAll('[data-wb-tab]').forEach((btn) => {
                     btn.classList.toggle('is-active', btn.dataset.wbTab === tabKey);
+                    btn.setAttribute('aria-selected', String(btn.dataset.wbTab === tabKey));
                 });
                 ['list', 'flashcard', 'drill', 'manage'].forEach((k) => {
                     document.getElementById(`wb-panel-${k}`)?.classList.toggle('hidden', k !== tabKey);
                 });
-                if (tabKey === 'flashcard') rebuildFlashcardList(false);
+                if (tabKey === 'flashcard') rebuildFlashcardList(false, true);
                 if (tabKey === 'list') renderList();
+                if (tabKey === 'drill') updateDrillHint();
                 C.refreshIcons();
             }
 
             function refreshAll() {
                 refreshStatsAndFilters();
                 renderList();
-                if (activeTab === 'flashcard') rebuildFlashcardList(false);
+                rebindDrillState();
+                if (activeTab === 'flashcard') rebuildFlashcardList(false, true);
+            }
+
+            // entries が差し替わった（同期・他タブ・インポート等）後も、特訓の参照を最新に寄せる。
+            // 未回答の問題が削除／意味消去されていたら取り除き、回答済みは成績表示のため残す。
+            function rebindDrillState() {
+                if (drillQuestions.length === 0 && drillMistakes.length === 0) return;
+                const byId = new Map(entries.map((e) => [e.id, e]));
+                const seenMistake = new Set();
+                drillMistakes = drillMistakes
+                    .map((m) => byId.get(m.id))
+                    .filter((e) => e && !seenMistake.has(e.id) && seenMistake.add(e.id));
+                if (drillQuestions.length === 0) return;
+
+                const answeredThrough = drillLocked ? drillIndex + 1 : drillIndex;
+                const prevIndex = drillIndex;
+                const kept = [];
+                let keptBeforeCurrent = 0;
+                let currentDropped = false;
+                let currentChanged = false;
+
+                drillQuestions.forEach((q, i) => {
+                    const fresh = byId.get(q.entry.id);
+                    if (i >= answeredThrough && (!fresh || !fresh.meaning)) {
+                        if (i === prevIndex) currentDropped = true;
+                        return;
+                    }
+                    if (i < prevIndex) keptBeforeCurrent++;
+                    if (fresh) {
+                        if (i === prevIndex && (fresh.word !== q.entry.word || fresh.meaning !== q.entry.meaning
+                            || fresh.example !== q.entry.example || fresh.note !== q.entry.note)) {
+                            currentChanged = true;
+                        }
+                        q.entry = fresh;
+                        const seenLabels = new Set();
+                        q.options = q.options
+                            .map((opt) => {
+                                const f = byId.get(opt.id);
+                                return f && f.meaning ? { id: opt.id, label: f.meaning } : opt;
+                            })
+                            .filter((opt) => opt.id === q.entry.id
+                                || (opt.label !== q.entry.meaning && !seenLabels.has(opt.label) && seenLabels.add(opt.label)));
+                    }
+                    kept.push(q);
+                });
+
+                drillQuestions = kept;
+                drillIndex = kept.length === 0 ? 0 : Math.min(keptBeforeCurrent, kept.length - 1);
+
+                if (drillState === 'active') {
+                    if (kept.length === 0) {
+                        // 未回答の問題がすべて消えた場合は設定画面へ戻す
+                        drillState = 'setup';
+                        document.getElementById('drill-active')?.classList.add('hidden');
+                        document.getElementById('drill-setup')?.classList.remove('hidden');
+                        updateDrillHint();
+                    } else if (!drillLocked && (currentDropped || currentChanged)) {
+                        if (currentDropped && keptBeforeCurrent >= kept.length) {
+                            showDrillResult();
+                        } else {
+                            renderDrillQuestion();
+                        }
+                    } else {
+                        const label = document.getElementById('drill-progress-label');
+                        if (label) label.textContent = `${drillIndex + 1} / ${drillQuestions.length}`;
+                    }
+                } else if (drillState === 'result') {
+                    showDrillResult();
+                }
             }
 
             function reloadFromExternal() {
-                loadEntriesFromStorage();
-                refreshAll();
+                let raw = null;
+                try { raw = localStorage.getItem(C.WORDBOOK_STORAGE_KEY); } catch { raw = null; }
+                // クラウド同期は onAuthDataMerged と toeic-data-synced の両方で通知されるため、
+                // 内容が変わっていない通知では再描画しない（カード位置・特訓状態を守る）
+                if (raw === lastSyncedRaw) return;
+
+                const prevFcIds = fcList.map((e) => e.id);
+                const prevFcIndex = fcIndex;
+                const prevFcFlipped = fcFlipped;
+                const prevFcCurrentId = fcList[fcIndex]?.id;
+
+                const ok = loadEntriesFromStorage();
+                refreshStatsAndFilters();
+                renderList();
+                rebindDrillState();
+
+                if (prevFcIds.length > 0) {
+                    // シャッフル順も含め、見ていたカード列と位置・表裏を維持する
+                    // （同期で増えた単語は、出題対象を選び直した時点で取り込まれる）
+                    const byId = new Map(entries.map((e) => [e.id, e]));
+                    fcList = prevFcIds.map((id) => byId.get(id)).filter(Boolean);
+                    const found = prevFcCurrentId ? fcList.findIndex((e) => e.id === prevFcCurrentId) : -1;
+                    if (found >= 0) {
+                        fcIndex = found;
+                        fcFlipped = prevFcFlipped;
+                    } else {
+                        fcIndex = fcList.length > 0 ? Math.min(prevFcIndex, fcList.length - 1) : 0;
+                        fcFlipped = false;
+                    }
+                    renderFlashcard();
+                } else if (activeTab === 'flashcard') {
+                    rebuildFlashcardList(false, true);
+                }
+                if (!ok) warnIfStorageCorrupt();
             }
+
+            // --- 同期状態表示（auth.js の ToeicSync / toeic-sync-state。無ければ非表示） ---
+            function renderSyncState(stateArg) {
+                const el = document.getElementById('wb-sync-state');
+                if (!el) return;
+                let state = stateArg;
+                if (state === undefined) {
+                    const api = window.ToeicSync;
+                    if (!api || typeof api.getSyncState !== 'function') {
+                        el.classList.add('hidden');
+                        el.classList.remove('inline-flex');
+                        return;
+                    }
+                    try { state = api.getSyncState(); } catch { state = null; }
+                }
+                if (state === null || state === undefined || state === '') {
+                    el.classList.add('hidden');
+                    el.classList.remove('inline-flex');
+                    return;
+                }
+                const obj = (typeof state === 'object') ? state : { status: String(state) };
+                const status = String(obj.status ?? obj.state ?? obj.phase ?? '').toLowerCase();
+                const pending = parseInt(obj.pendingCount ?? obj.pending ?? 0, 10) || 0;
+                let label = '';
+                let dotCls = 'bg-[#8B8478]';
+                if (['syncing', 'uploading', 'downloading', 'merging', 'in-progress', 'in_progress'].includes(status)) {
+                    label = '同期中…';
+                    dotCls = 'bg-[#9A6B2F]';
+                } else if (pending > 0 || ['pending', 'queued', 'dirty'].includes(status)) {
+                    label = pending > 0 ? `同期待ち ${pending}件` : '同期待ち';
+                    dotCls = 'bg-[#9A6B2F]';
+                } else if (['synced', 'idle', 'ok', 'done', 'complete', 'completed'].includes(status)) {
+                    label = '同期済み';
+                    dotCls = 'bg-[#2E6B53]';
+                } else if (['offline', 'disconnected'].includes(status)) {
+                    label = 'オフライン';
+                } else if (['error', 'failed', 'failure'].includes(status)) {
+                    label = '同期エラー';
+                    dotCls = 'bg-[#9B3E3B]';
+                } else if (['signed-out', 'signed_out', 'unauthenticated', 'local', 'local-only'].includes(status)) {
+                    label = 'ローカルのみ';
+                } else if (status) {
+                    label = status;
+                } else {
+                    el.classList.add('hidden');
+                    el.classList.remove('inline-flex');
+                    return;
+                }
+                const lastMs = C.toTimestampMs(obj.lastSyncedAt ?? obj.lastSyncAt ?? obj.updatedAt);
+                el.title = lastMs > 0 ? `最終同期 ${new Date(lastMs).toLocaleString('ja-JP')}` : '';
+                el.innerHTML = `<span class="inline-block w-1.5 h-1.5 rounded-full ${dotCls}"></span><span>${C.escapeHtml(label)}</span>`;
+                el.classList.remove('hidden');
+                el.classList.add('inline-flex');
+            }
+            window.addEventListener('toeic-sync-state', (e) => renderSyncState(e.detail));
+            document.addEventListener('toeic-sync-state', (e) => renderSyncState(e.detail));
 
             window.onAuthDataMerged = reloadFromExternal;
             window.addEventListener('toeic-data-synced', reloadFromExternal);
@@ -1466,7 +2217,7 @@
                 speech.unfreezeOnFirstClick();
 
                 populateUnitFormOptions();
-                loadEntriesFromStorage();
+                const initialLoadOk = loadEntriesFromStorage();
                 bindEntryModal();
                 bindManageActions();
 
@@ -1515,27 +2266,50 @@
                     if (fcList.length === 0) return;
                     const item = fcList[fcIndex];
                     const stored = entries.find((e) => e.id === item.id);
-                    if (stored) {
-                        stored.mastered = !stored.mastered;
-                        stored.updatedAt = new Date().toISOString();
-                        saveEntries();
-                        refreshStatsAndFilters();
-                        renderList();
+                    if (!stored) return;
+                    const prevMastered = stored.mastered;
+                    const prevUpdatedAt = stored.updatedAt;
+                    stored.mastered = !stored.mastered;
+                    stored.updatedAt = new Date().toISOString();
+                    const saved = saveEntries();
+                    if (!saved) {
+                        stored.mastered = prevMastered;
+                        stored.updatedAt = prevUpdatedAt;
+                    }
+                    refreshStatsAndFilters();
+                    renderList();
+                    if (saved) {
+                        fcList[fcIndex] = stored;
                         const scope = document.getElementById('fc-scope')?.value || 'filtered';
-                        if (scope === 'learning' && stored.mastered) {
+                        const stillInScope = getScopedEntries(scope).some((e) => e.id === stored.id);
+                        if (!stillInScope) {
+                            // 習得済みにした語が学習中／苦手・未挑戦／一覧フィルタに残り続けないよう次へ進む
                             fcList.splice(fcIndex, 1);
                             if (fcIndex >= fcList.length) fcIndex = 0;
                             fcFlipped = false;
                         }
-                        renderFlashcard();
                     }
+                    renderFlashcard();
+                });
+
+                document.getElementById('fc-to-drill-btn')?.addEventListener('click', () => {
+                    if (fcList.length === 0) return;
+                    const targets = [...fcList];
+                    switchTab('drill');
+                    startDrill(targets);
                 });
 
                 // 4択特訓操作
+                ['drill-scope', 'drill-count-select'].forEach((id) => {
+                    document.getElementById(id)?.addEventListener('change', updateDrillHint);
+                });
                 document.getElementById('drill-start-btn')?.addEventListener('click', () => startDrill(null));
                 document.getElementById('drill-quit-btn')?.addEventListener('click', () => {
+                    drillState = 'setup';
                     document.getElementById('drill-active')?.classList.add('hidden');
                     document.getElementById('drill-setup')?.classList.remove('hidden');
+                    renderList();
+                    updateDrillHint();
                 });
                 document.getElementById('drill-next-btn')?.addEventListener('click', () => {
                     drillIndex++;
@@ -1556,6 +2330,13 @@
                             fcFlipped = !fcFlipped;
                             renderFlashcard();
                         }
+                    } else if (activeTab === 'flashcard' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+                        if (fcList.length > 0) {
+                            e.preventDefault();
+                            fcIndex = (fcIndex + (e.key === 'ArrowRight' ? 1 : -1) + fcList.length) % fcList.length;
+                            fcFlipped = false;
+                            renderFlashcard();
+                        }
                     } else if (activeTab === 'drill' && !document.getElementById('drill-active')?.classList.contains('hidden')) {
                         if (!drillLocked && ['1', '2', '3', '4'].includes(e.key)) {
                             const optBtn = document.querySelector(`[data-drill-idx="${Number(e.key) - 1}"]`);
@@ -1570,6 +2351,10 @@
 
                 refreshAll();
                 C.refreshIcons();
+                renderSyncState();
+                // auth.js 側の初期化完了が後になる場合に備えて数回だけ再確認する
+                [500, 2000].forEach((ms) => setTimeout(renderSyncState, ms));
+                if (!initialLoadOk) warnIfStorageCorrupt();
             });
         })();
     </script>

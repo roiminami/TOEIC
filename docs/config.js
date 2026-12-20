@@ -1,11 +1,16 @@
 // ============================================================================
 // [ROUTER CONFIG] 南式TOEIC鬼特訓 - 中央路由中心 (config.js)
-// ※ unit 値は data/*.js の実ファイル名と一致させて維持しています
+// unit 値は test.html が data/<unit>.js として読み込むキー（保存キーにも使うため変更しない）。
+// 照合結果（2026-12-20）: 本リポジトリ data/ に実在するのは Part5 の
+// p0001-0010.js〜p0091-0100.js の10ファイル（登録 id 1001〜1010 と一致）と
+// gold の g1-10.js（id 1、18問。count に実問題数を明記）の計11ファイル。
+// その他の gold / xueda-cocreate の data/*.js は本リポジトリ未収録（別途配置前提）。
+// book 値は books.js の bookId（gold / Part5 / xueda-cocreate）と一致。id・unit の重複なし（全208単元）。
 // ============================================================================
 
 const toeicModulesConfig = [
     // 🎯 SCORE 600（1 - 400語）
-    { id: 1,   title: "第 1 - 10 語",    unit: "g1-10",    book: "gold", section: "score600", type: "standard" },
+    { id: 1,   title: "第 1 - 10 語",    unit: "g1-10",    book: "gold", section: "score600", type: "standard", count: 18 },
     { id: 2,   title: "第 11 - 20 語",   unit: "g11-20",   book: "gold", section: "score600", type: "standard" },
     { id: 3,   title: "第 21 - 30 語",   unit: "g21-30",   book: "gold", section: "score600", type: "standard" },
     { id: 4,   title: "第 31 - 40 語",   unit: "g31-40",   book: "gold", section: "score600", type: "standard" },
@@ -49,7 +54,7 @@ const toeicModulesConfig = [
     // 🧩 600点・補充① / ②
     { id: 101, title: "600点・補①：1 - 10 語",   unit: "g-600-supp1-1-10",      book: "gold", section: "score600", type: "supplement1" },
     { id: 102, title: "600点・補①：11 - 20 語",  unit: "g-600-supp1-11-20",     book: "gold", section: "score600", type: "supplement1" },
-    { id: 103, title: "600点・補①：21 - 24 語・1 - 6 語", unit: "g-600-supp1-21-24-1-6", book: "gold", section: "score600", type: "supplement1" }, // ※実データ件数要確認
+    { id: 103, title: "600点・補①：21 - 24 語・1 - 6 語", unit: "g-600-supp1-21-24-1-6", book: "gold", section: "score600", type: "supplement1" }, // 21-24語(4)+1-6語(6)=計10語で他単元と同規模。unit-meta.js TITLE_OVERRIDES と一致。data/ 未収録のため実件数は未照合
     { id: 104, title: "600点・補②：1 - 10 語",   unit: "g-600-supp2-1-10",      book: "gold", section: "score600", type: "supplement2" },
     { id: 105, title: "600点・補②：11 - 20 語",  unit: "g-600-supp2-11-20",     book: "gold", section: "score600", type: "supplement2" },
     { id: 106, title: "600点・補②：21 - 30 語",  unit: "g-600-supp2-21-30",     book: "gold", section: "score600", type: "supplement2" },
@@ -99,9 +104,9 @@ const toeicModulesConfig = [
     { id: 70,  title: "第 691 - 700 語", unit: "g691-700", book: "gold", section: "score730", type: "standard" },
 
     // 🧩 730点・補充④ / ⑤（id: 126-129 の supplement6 誤記を supplement5 に修正）
-    { id: 119, title: "730点・補④：似た前置詞と接続詞 1 - 3 語",           unit: "g-730-supp4-1-14",  book: "gold", section: "score730", type: "supplement4" }, // ※unit範囲要確認
-    { id: 120, title: "730点・補④：前置詞と接続詞両方と前置詞 1 - 8 語",   unit: "g-730-supp4-15-27", book: "gold", section: "score730", type: "supplement4" }, // ※unit範囲要確認
-    { id: 121, title: "730点・補④：押さえておきたい主な接続詞 1 - 11 語", unit: "g-730-supp4-28-39", book: "gold", section: "score730", type: "supplement4" }, // ※unit範囲要確認
+    { id: 119, title: "730点・補④：似た前置詞と接続詞 1 - 3 語",           unit: "g-730-supp4-1-14",  book: "gold", section: "score730", type: "supplement4" }, // unit範囲は補④通し番号（1-14→15-27→28-39→40-50…欠番・重複なし）。title の語番号は小分類内番号で unit 範囲とは別軸。data/ 未収録
+    { id: 120, title: "730点・補④：前置詞と接続詞両方と前置詞 1 - 8 語",   unit: "g-730-supp4-15-27", book: "gold", section: "score730", type: "supplement4" }, // 同上（通し番号15-27、小分類内1-8語）。data/ 未収録
+    { id: 121, title: "730点・補④：押さえておきたい主な接続詞 1 - 11 語", unit: "g-730-supp4-28-39", book: "gold", section: "score730", type: "supplement4" }, // 同上（通し番号28-39、小分類内1-11語。次単元が同小分類12-22語で連続）。data/ 未収録
     { id: 122, title: "730点・補④：押さえておきたい主な接続詞 12 - 22 語", unit: "g-730-supp4-40-50", book: "gold", section: "score730", type: "supplement4" },
     { id: 123, title: "730点・補④：押さえておきたい主な接続副詞 1 - 10 語", unit: "g-730-supp4-51-60", book: "gold", section: "score730", type: "supplement4" },
     { id: 124, title: "730点・補④：押さえておきたい主な接続副詞 11 - 19 語", unit: "g-730-supp4-61-69", book: "gold", section: "score730", type: "supplement4" },
@@ -144,7 +149,7 @@ const toeicModulesConfig = [
     { id: 137, title: "860点・補⑥：71 - 80 語",   unit: "g-860-supp6-71-80",   book: "gold", section: "score860", type: "supplement6" },
     { id: 138, title: "860点・補⑥：81 - 90 語",   unit: "g-860-supp6-81-90",   book: "gold", section: "score860", type: "supplement6" },
     { id: 139, title: "860点・補⑥：91 - 100 語",  unit: "g-860-supp6-91-100",  book: "gold", section: "score860", type: "supplement6" },
-    { id: 140, title: "860点・補⑥：101 - 109 語", unit: "g-860-supp6-101-109", book: "gold", section: "score860", type: "supplement6" }, // ※実データ件数要確認
+    { id: 140, title: "860点・補⑥：101 - 109 語", unit: "g-860-supp6-101-109", book: "gold", section: "score860", type: "supplement6" }, // 101-109語=9語。補⑥最終単元の端数で unit-meta.js TITLE_OVERRIDES と一致。data/ 未収録のため実件数は未照合
 
     // 👑 SCORE 990（901 - 1000語）
     { id: 91,  title: "第 901 - 910 語",  unit: "g901-910",  book: "gold", section: "score990", type: "standard" },
@@ -175,7 +180,7 @@ const toeicModulesConfig = [
     { id: 154, title: "990点・補④：131 - 140 語", unit: "g-990-supp4-131-140", book: "gold", section: "score990", type: "supplement4" },
     { id: 155, title: "990点・補④：141 - 150 語", unit: "g-990-supp4-141-150", book: "gold", section: "score990", type: "supplement4" },
 
-    // 🤝 学搭共創（難語強化 1 - 600語）
+    // 🤝 学搭共創（難語強化：登録は 1 - 430語・43単元）
     { id: 501, title: "第 1 - 10 語",    unit: "x1-10",    book: "xueda-cocreate", section: "難語強化", type: "standard" },
     { id: 502, title: "第 11 - 20 語",   unit: "x11-20",   book: "xueda-cocreate", section: "難語強化", type: "standard" },
     { id: 503, title: "第 21 - 30 語",   unit: "x21-30",   book: "xueda-cocreate", section: "難語強化", type: "standard" },
@@ -221,7 +226,7 @@ const toeicModulesConfig = [
     { id: 543, title: "第 421 - 430 語", unit: "x421-430", book: "xueda-cocreate", section: "難語強化", type: "standard" },
 
 
-// 🤝 Part5（ 1 - 2000問）
+// 🤝 Part5（全2000問中100問収録：0001 - 0100問・各単元 練習10問＋本番10問）
 
     { id: 1001, title: "0001 - 0010 問", unit: "p0001-0010", book: "Part5", section: "词性问题 · 例题与牛刀小试", type: "standard" },
     { id: 1002, title: "0011 - 0020 問", unit: "p0011-0020", book: "Part5", section: "词性问题 · 牛刀小试", type: "standard" },

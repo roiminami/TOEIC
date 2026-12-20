@@ -11,7 +11,13 @@
         score860: { key: 'score860', label: '860点', badgeClass: 'bg-[#F3EFF7] text-[#6B4E8A] border-[#D8CCE6]' },
         score990: { key: 'score990', label: '990点', badgeClass: 'bg-[#F8EFEE] text-[#A63D36] border-[#E5C7C6]' },
         '难词巩固': { key: 'hard-words', label: '難語強化', badgeClass: 'bg-[#EDF5F4] text-[#0F766E] border-[#B6DDD9]' },
-        '難語強化': { key: 'hard-words', label: '難語強化', badgeClass: 'bg-[#EDF5F4] text-[#0F766E] border-[#B6DDD9]' }
+        '難語強化': { key: 'hard-words', label: '難語強化', badgeClass: 'bg-[#EDF5F4] text-[#0F766E] border-[#B6DDD9]' },
+        // Part 5（config.js id 1001〜1010、全2000問中100問収録）:
+        // key は登録 section 原文のまま（フィルタ・保存互換のため変更しない）、label のみ日本語表示
+        '词性问题 · 例题与牛刀小试': { key: '词性问题 · 例题与牛刀小试', label: '品詞問題・例題と腕試し', badgeClass: 'bg-[#EEF2F7] text-[#3D5A80] border-[#C3D2E4]' },
+        '词性问题 · 牛刀小试': { key: '词性问题 · 牛刀小试', label: '品詞問題・腕試し', badgeClass: 'bg-[#EEF2F7] text-[#3D5A80] border-[#C3D2E4]' },
+        '词性问题 · 实战演练（基础篇）': { key: '词性问题 · 实战演练（基础篇）', label: '品詞問題・実戦演習（基礎編）', badgeClass: 'bg-[#F3EFF7] text-[#6B4E8A] border-[#D8CCE6]' },
+        '词性问题 · 实战演练（应用篇）': { key: '词性问题 · 实战演练（应用篇）', label: '品詞問題・実戦演習（応用編）', badgeClass: 'bg-[#F8EFEE] text-[#A63D36] border-[#E5C7C6]' }
     };
 
     const TITLE_OVERRIDES = {
@@ -64,12 +70,37 @@
         return String(mod?.type || 'standard').toLowerCase();
     }
 
+    // section 原文（中国語）→ 日本語表示。データ値・key は変更しない表示変換のみ。
+    const SECTION_LABEL_REPLACEMENTS = [
+        ['词性问题', '品詞問題'],
+        ['实战演练', '実戦演習'],
+        ['牛刀小试', '腕試し'],
+        ['难词巩固', '難語強化'],
+        ['学搭共创', '学搭共創'],
+        ['基础篇', '基礎編'],
+        ['应用篇', '応用編'],
+        ['例题', '例題'],
+        ['与', 'と'],
+        ['·', '・']
+    ];
+
+    function formatSectionLabel(section) {
+        let label = String(section ?? '').trim();
+        if (!label) return '標準';
+        const known = SECTION_META_MAP[label];
+        if (known) return known.label;
+        SECTION_LABEL_REPLACEMENTS.forEach(([from, to]) => {
+            label = label.split(from).join(to);
+        });
+        return label.replace(/\s*・\s*/g, '・').trim() || '標準';
+    }
+
     function getSectionMeta(mod) {
         const section = String(mod?.section ?? '').trim();
         if (SECTION_META_MAP[section]) return SECTION_META_MAP[section];
         return {
             key: section || 'other',
-            label: section || '標準',
+            label: formatSectionLabel(section),
             badgeClass: 'bg-[#EFECE3] text-[#57524A] border-[#E1DCCF]'
         };
     }
@@ -108,6 +139,16 @@
             if (a <= b && c <= d) {
                 const sum = (b - a + 1) + (d - c + 1);
                 if (sum > 0 && sum <= 200) return { count: sum, estimated: true };
+            }
+        }
+
+        // Part 5（p0001-0010 等）は練習＋本番の2部構成のため、範囲の2倍が実問題数
+        const part5Range = unit.match(/^p(\d+)-(\d+)$/);
+        if (part5Range) {
+            const start = parseInt(part5Range[1], 10);
+            const end = parseInt(part5Range[2], 10);
+            if (start <= end && (end - start + 1) <= 200) {
+                return { count: (end - start + 1) * 2, estimated: true };
             }
         }
 
@@ -176,6 +217,14 @@
         if (mod?.book === 'gold') {
             aliases.push('金フレーズ', '金フレ', 'gold');
         }
+        if (mod?.book === 'Part5') {
+            // 日本語表記でも検索できるよう補完（登録 section は中国語表記のまま）
+            const section = String(mod?.section ?? '');
+            aliases.push('品詞', '品詞問題', '腕試し', '実戦演習', '文法', 'part5', 'part 5', formatSectionLabel(section));
+            if (section.includes('基础')) aliases.push('基礎', '基礎編');
+            if (section.includes('应用')) aliases.push('応用', '応用編');
+            if (section.includes('例题')) aliases.push('例題');
+        }
 
         return [...new Set(aliases.filter(Boolean))];
     }
@@ -185,6 +234,7 @@
         getDisambiguatedId,
         getNormalizedType,
         getSectionMeta,
+        formatSectionLabel,
         getDisplayTitle,
         getEstimatedQuestionCount,
         getSearchAliases
