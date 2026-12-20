@@ -117,15 +117,15 @@ const questionsDatabase = [
         id: 1,
         target: "successfully",
         category: "練習",
-        stem: "She ________ finished the report on time.",
+        stem: "Although the first attempt failed, the second event was very ________ and attracted many visitors.",
         options: ["successfully", "successful", "succeed", "success"],
-        correct: "successfully",
+        correct: "successful",
         explanations: {
-            guide: "主谓结构 She finished 已完整，空格处需要副词修饰动词 finished，选 successfully（成功地/顺利地）。",
+            guide: "very 后接形容词作表语；-ful 结尾的 successful 是形容词。让步状语只提供语境，不改变空格的词性。",
             family: "successfully (adv.成功地) | successful (adj.成功的) | succeed (v.成功) | success (n.成功)。",
-            details: "名词 success 和形容词 successful 都不能修饰动词；动词 succeed 若填入则句子出现两个谓语动词。",
-            cn: "她顺利地按时完成了报告。",
-            jp: "彼女は報告書を期限通りに無事（successfully）仕上げました。"
+            details: "主句 was very ___ and attracted... 中空格与 attracted 并列描述 event，very 只能修饰形容词或副词，合起来只能填形容词；副词不能作表语，动词和名词也不能跟在 very 后，故选 successful（成功的）。",
+            cn: "尽管第一次尝试失败了，第二次活动却非常成功，吸引了许多访客。",
+            jp: "最初の試みは失敗しましたが、2回目のイベントはとてもうまくいき（successful）、多くの来場者を集めました。"
         }
     },
     // [0022]
@@ -133,15 +133,15 @@ const questionsDatabase = [
         id: 2,
         target: "increasingly",
         category: "練習",
-        stem: "Online sales have ________ grown this year.",
+        stem: "The manager expects sales to ________ steadily after the new store opens next month.",
         options: ["increase", "increases", "increasingly", "increasing"],
-        correct: "increasingly",
+        correct: "increase",
         explanations: {
-            guide: "排除空格后 have grown 句子成立，空格处应填修饰语。在现在完成时的 have 与过去分词 grown 之间修饰动词的是副词 increasingly（越来越多地）。",
+            guide: "expect ... to do 结构中，to 后接动词原形；steadily 是修饰该动词的副词。",
             family: "increase (v.增加; n.增加) | increases (v.第三人称单数; n.复数) | increasingly (adv.越来越多地/日益) | increasing (v-ing/动名词，增加)。",
-            details: "increase 和 increases 是动词或名词形式，increasing 是现在分词/动名词，都不能放在 have 与过去分词之间作修饰语。",
-            cn: "今年线上销售额日益增长。",
-            jp: "今年、オンライン販売はますます（increasingly）伸びています。"
+            details: "expects sales to ___ steadily 中 to 后空缺动词原形，steadily 修饰它；第三人称单数形式不能跟在 to 后，副词和 -ing 形式也不能作不定式的动词，故选 increase（增加）。",
+            cn: "经理预计新店下个月开业后，销售额会稳步增长。",
+            jp: "マネージャーは、来月新店舗がオープンした後、売上が着実に増加する（increase）と見込んでいます。"
         }
     },
     // [0023]
@@ -149,15 +149,15 @@ const questionsDatabase = [
         id: 3,
         target: "reliable",
         category: "練習",
-        stem: "This car is fast and ________.",
+        stem: "When the system breaks down, we can always ________ on the support team to fix it quickly.",
         options: ["reliable", "reliably", "rely", "reliance"],
-        correct: "reliable",
+        correct: "rely",
         explanations: {
-            guide: "并列连词 and 连接相同词性，and 前面是形容词 fast，所以空格处也填形容词 reliable（可靠的），作表语。",
+            guide: "情态动词 can 后接动词原形；rely on 是固定搭配，意为依靠。always 位于 can 与动词之间。",
             family: "reliable (adj.可靠的) | reliably (adv.确实地/可靠地) | rely (v.依赖/依靠) | reliance (n.依靠/信赖)。",
-            details: "动词 rely、副词 reliably 和名词 reliance 都不能与形容词 fast 并列作表语。",
-            cn: "这辆车既快又可靠。",
-            jp: "この車は速くて信頼できます（reliable）。"
+            details: "can always ___ on... 中 can 后空缺谓语动词原形，后面的 on 提示 rely on 搭配；形容词、副词、名词都不能跟在 can 后作谓语，故选 rely（依靠）。",
+            cn: "系统出现故障时，我们总是可以依靠支持团队迅速修复。",
+            jp: "システムが故障したときは、いつもサポートチームに頼って（rely）すぐに直してもらえます。"
         }
     },
     // [0024]
@@ -165,15 +165,15 @@ const questionsDatabase = [
         id: 4,
         target: "construction",
         category: "練習",
-        stem: "The new bridge is a major ________ project.",
+        stem: "The bridge, which was ________ over the river last year, now connects the two towns.",
         options: ["construction", "constructs", "constructed", "construct"],
-        correct: "construction",
+        correct: "constructed",
         explanations: {
-            guide: "空格后是名词 project，填入名词 construction 构成 construction project（建设工程）这一复合名词，句意成立。",
+            guide: "which 引导定语从句，was 后接过去分词构成被动语态；桥是被建造的。",
             family: "construction (n.建设/施工) | constructs (v.第三人称单数) | constructed (v-ed过去式/过去分词) | construct (v.建设/建造)。",
-            details: "若填过去分词 constructed，就成了“被建设的项目”，与 major 搭配句意不通；construct 和 constructs 是动词形式，不能修饰名词 project。",
-            cn: "这座新桥是一个大型建设项目。",
-            jp: "新しい橋は大規模な建設（construction）プロジェクトです。"
+            details: "which was ___ over the river 中 was 后需要过去分词构成被动，且 last year 提示过去；名词不能作表语构成被动，动词原形和第三人称单数也不能跟在 was 后，故选 constructed（建造）。",
+            cn: "这座去年在河上建成的桥，如今连接着两座城镇。",
+            jp: "昨年川の上に建設された（constructed）橋が、今では2つの町を結んでいます。"
         }
     },
     // [0025]
@@ -181,15 +181,15 @@ const questionsDatabase = [
         id: 5,
         target: "benefit",
         category: "練習",
-        stem: "Some of the ________ for staff include free lunch and parking.",
+        stem: "Regular exercise is especially ________ for people who spend most of the day sitting at a desk.",
         options: ["benefit", "beneficially", "beneficial", "benefits"],
-        correct: "benefits",
+        correct: "beneficial",
         explanations: {
-            guide: "“冠词 + 空格 + 介词”的空格处应填名词。谓语动词 include 没有第三人称单数的 s，主语必须是复数形式，所以选 benefits（福利）。",
+            guide: "be 动词后接形容词作表语；especially 修饰形容词。-ial 结尾的 beneficial 是形容词。",
             family: "benefit (n.好处/福利; v.受益) | beneficially (adv.有益地) | beneficial (adj.有益的) | benefits (n.复数，福利/好处)。",
-            details: "benefit 是单数形式，与谓语 include 形式不符；beneficial 是形容词，beneficially 是副词，都不能作主语。",
-            cn: "员工福利包括免费午餐和停车位。",
-            jp: "スタッフ向けの福利厚生（benefits）には、無料の昼食と駐車場が含まれます。"
+            details: "is especially ___ for people... 中 especially 后需要被修饰的形容词作表语，for 引出对象；副词不能作表语，名词形式无冠词且与单数主语不合，故选 beneficial（有益的）。",
+            cn: "经常运动对那些一天大部分时间坐在办公桌前的人尤其有益。",
+            jp: "定期的な運動は、一日の大半を机に座って過ごす人にとって特に有益（beneficial）です。"
         }
     },
     // [0026]
@@ -197,15 +197,15 @@ const questionsDatabase = [
         id: 6,
         target: "facility",
         category: "練習",
-        stem: "They opened a new sports ________ near the station.",
+        stem: "The new software is designed to ________ communication between departments that rarely work together.",
         options: ["facilitate", "facilitates", "facility", "facilitation"],
-        correct: "facility",
+        correct: "facilitate",
         explanations: {
-            guide: "空格前有冠词 a 和形容词 sports，需要填入名词作 opened 的宾语。sports facility（体育设施）是复合名词，选 facility。",
+            guide: "be designed to do 结构中，to 后接动词原形；facilitate 意为促进、使便利，后接宾语。",
             family: "facilitate (v.促进/使便利) | facilitates (v.第三人称单数) | facility (n.设施/场所) | facilitation (n.促进/助长)。",
-            details: "facilitate 和 facilitates 是动词，不能作宾语；facilitation（促进）是不可数名词，不能加 a，句意也不符。",
-            cn: "他们在车站附近开设了一家新的体育设施。",
-            jp: "彼らは駅の近くに新しいスポーツ施設（facility）を開きました。"
+            details: "is designed to ___ communication 中 to 后空缺动词原形，communication 是其宾语；第三人称单数形式不能跟在 to 后，两个名词也不能作谓语，故选 facilitate（促进）。",
+            cn: "这款新软件旨在促进很少一起工作的部门之间的沟通。",
+            jp: "新しいソフトウェアは、めったに一緒に働かない部門同士のコミュニケーションを促進する（facilitate）よう設計されています。"
         }
     },
     // [0027]
@@ -213,15 +213,15 @@ const questionsDatabase = [
         id: 7,
         target: "task",
         category: "練習",
-        stem: "Please finish these urgent ________ today.",
+        stem: "Finishing the report by Friday will be an easy ________ if we divide the work among three people.",
         options: ["task", "tasking", "tasks", "tasked"],
-        correct: "tasks",
+        correct: "task",
         explanations: {
-            guide: "空格处需要作 finish 宾语、且被形容词 urgent 修饰的名词。前面有 these 限定复数，所以选复数形式 tasks（任务）。",
+            guide: "冠词 an + 形容词 + 空格，需要单数可数名词；动名词短语作主语不影响表语的单复数。",
             family: "task (n.任务/工作; v.分配任务) | tasking (v-ing/动名词) | tasks (n.复数，任务) | tasked (v-ed过去式/过去分词)。",
-            details: "task 是单数形式，与 these 不一致；tasked 和 tasking 是动词 task 的过去式/过去分词和现在分词/动名词，不能作宾语。",
-            cn: "请今天完成这些紧急任务。",
-            jp: "今日中にこれらの緊急の仕事（tasks）を終えてください。"
+            details: "will be an easy ___ 中 an 限定单数，easy 后必须有被修饰的名词中心词；-ing 和 -ed 动词形式不能作中心词，复数形式与 an 矛盾，故选 task（任务）。",
+            cn: "如果我们把工作分给三个人，在周五前完成报告将是一项简单的任务。",
+            jp: "仕事を3人で分担すれば、金曜日までに報告書を仕上げるのは簡単な仕事（task）になるでしょう。"
         }
     },
     // [0028]
@@ -229,15 +229,15 @@ const questionsDatabase = [
         id: 8,
         target: "designed",
         category: "練習",
-        stem: "We visited a newly ________ office.",
+        stem: "The designer will ________ a new logo that reflects the company's long history.",
         options: ["designing", "design", "designs", "designed"],
-        correct: "designed",
+        correct: "design",
         explanations: {
-            guide: "“冠词 + 副词 + 空格 + 名词”的空格处应填形容词。名词 office 与 design 之间是被动关系（被设计），所以选过去分词 designed。",
+            guide: "will 后接动词原形；that 从句修饰 logo，与空格无关。",
             family: "designing (v-ing/动名词，设计) | design (n.设计; v.设计) | designs (n.复数; v.第三人称单数) | designed (v-ed过去分词，设计好的)。",
-            details: "若用现在分词 designing，office 就成了设计动作的发出者，意思不通；design 是名词或动词，designs 是名词复数或动词第三人称单数。",
-            cn: "我们参观了一间新设计的办公室。",
-            jp: "私たちは新しく設計された（designed）オフィスを訪れました。"
+            details: "will ___ a new logo 中 will 后空缺谓语动词原形，a new logo 是宾语；-ing、-ed 形式和第三人称单数形式都不能直接跟在 will 后，故选 design（设计）。",
+            cn: "设计师将设计一个能体现公司悠久历史的新标志。",
+            jp: "デザイナーは、会社の長い歴史を反映する新しいロゴを設計します（design）。"
         }
     },
     // [0029]
@@ -245,15 +245,15 @@ const questionsDatabase = [
         id: 9,
         target: "nearly",
         category: "練習",
-        stem: "Sales rose by ________ 20 percent last year.",
+        stem: "Sales rose by ________ 20 percent last year, mainly because of strong demand from overseas customers.",
         options: ["nears", "nearness", "nearing", "nearly"],
         correct: "nearly",
         explanations: {
-            guide: "排除空格后 Sales rose by 20 percent 句子成立，空格处应填修饰语。修饰数词 20 的是副词 nearly（将近），nearly 20 percent 意为“近20%”。",
+            guide: "修饰数词用副词；nearly 20 percent 意为近20%。后面的 because of 短语只说明原因。",
             family: "nears (v.第三人称单数，接近) | nearness (n.接近/靠近) | nearing (v-ing/动名词，接近) | nearly (adv.几乎/将近)。",
-            details: "nears 是动词 near 的第三人称单数现在时，nearing 是其现在分词/动名词，nearness 是名词，都不能修饰数词。",
-            cn: "去年销售额增长了近20%。",
-            jp: "昨年、売上は約（nearly）20パーセント増加しました。"
+            details: "rose by ___ 20 percent 中句子结构已完整，空格只能修饰数词 20 表程度；数词接受副词修饰，动词形式和名词都不能放在数词前，故选 nearly（将近）。",
+            cn: "去年销售额增长了近20%，主要是因为海外客户需求强劲。",
+            jp: "昨年、海外顧客からの強い需要により、売上は約（nearly）20パーセント増加しました。"
         }
     },
     // [0030]
@@ -261,15 +261,15 @@ const questionsDatabase = [
         id: 10,
         target: "rotating",
         category: "練習",
-        stem: "Staff take turns on a ________ weekly basis.",
+        stem: "To avoid tiredness, drivers ________ shifts every four hours during long trips.",
         options: ["rotate", "rotating", "rotation", "rotates"],
-        correct: "rotating",
+        correct: "rotate",
         explanations: {
-            guide: "“冠词 + 空格 + 形容词 + 名词”的空格处应填形容词或副词。选项中没有副词，选作为形容词发挥作用的现在分词 rotating（轮流的）。",
+            guide: "主语 drivers 是复数，谓语动词用原形；rotate shifts 意为轮换班次。",
             family: "rotate (v.轮流/旋转) | rotating (v-ing/现在分词，轮流的) | rotation (n.轮流制/旋转) | rotates (v.第三人称单数)。",
-            details: "rotate 是动词，rotates 是其第三人称单数现在时；名词 rotation 不应放在形容词 weekly 的前面，而是放在后面。",
-            cn: "员工按周轮流值班。",
-            jp: "スタッフは週替わり（rotating）で交替に担当します。"
+            details: "drivers ___ shifts 中空格是谓语，主语为复数须用动词原形；第三人称单数形式主谓不一致，-ing 形式和名词不能单独作谓语，故选 rotate（轮流）。",
+            cn: "为避免疲劳，司机在长途行车中每四小时轮换一次班次。",
+            jp: "疲労を避けるため、運転手は長距離の移動中、4時間ごとに交替します（rotate）。"
         }
     },
 
@@ -285,7 +285,7 @@ const questionsDatabase = [
         explanations: {
             guide: "空格前介词 for 的宾语动名词 completing projects（完成项目）在空格的后面，没有空格，前后内容也能衔接。因此，空格处要填的是修饰语。由于修饰动名词的是副词，所以 successfully（成功地）是正确答案。",
             family: "success (n.成功) | successful (adj.成功的) | successfully (adv.成功地) | succeed (v.成功)。",
-            details: "success “成功”是名词，successful “成功的”是形容词，succeed “成功”是动词。要记住“由于动名词原本是动词，所以修饰它的应该是副词”。注释：contractor 为“承包人”，solid 为“可靠的，确实的”。",
+            details: "for 后是动名词 completing projects，结构已完整，空格只能修饰 completing；动名词本质是动词，修饰它要用副词，名词、形容词和动词原形都不能修饰动名词，故选 successfully。注释：contractor 为承包人，solid 为可靠的。",
             cn: "Dream Painting 有限公司是一家涂装承包商，因其能在紧迫的期限内出色完成工作而享有良好的声誉。",
             jp: "ドリーム・ペインティング社は、厳しい期限内にプロジェクトを見事に（successfully）完了させることで確かな評判を得ている塗装業者です。"
         }
@@ -301,7 +301,7 @@ const questionsDatabase = [
         explanations: {
             guide: "主语 have turned to X，即使排除空格，现在完成时的句子依然成立，所以空格处应填修饰语。修饰前后的动词部分 have turned 的是副词 increasingly（愈加地）。",
             family: "increase (v.增加; n.增加) | increases (v.第三人称单数; n.复数) | increasing (v-ing/动名词，增加) | increasingly (adv.愈加地/越来越多地)。",
-            details: "increase 是动词“增加”或名词“增加”，increases 是动词第三人称单数现在时或名词的复数形式，increasing 是现在分词和动名词。现在完成时的 has/have 和过去分词中间也是副词填入的一个基本位置。注释：domestic 为“国内的”，mature 为“成熟，长成”。",
+            details: "have turned to overseas markets 已完整，空格只能作修饰语；has/have 与过去分词之间是副词的基本位置，其余动词和 -ing 形式填入都会破坏完成时，故选 increasingly。注释：domestic 为国内的，mature 为成熟。",
             cn: "随着过去几年国内市场的成熟，日本的制造业开始越来越多地转向海外市场。",
             jp: "ここ数年、国内市場が成熟するにつれて、日本の製造業者はますます（increasingly）海外市場へ目を向けるようになりました。"
         }
@@ -317,7 +317,7 @@ const questionsDatabase = [
         explanations: {
             guide: "空格前的并列连词 and 基本上通过 X and Y 或 X, Y, and Z 的形式，将相同词性排列连接（该形式称为平行结构）。在这里，and 前面是 efficient（有效的）这个形容词，所以空格处如果填上同为形容词的 reliable（可信赖的），就能作为 make O C 的 C（补语）发挥作用，成为正确的句子。",
             family: "rely (v.依赖/依靠) | reliable (adj.可信赖的/可靠的) | reliably (adv.确实地/可靠地) | reliance (n.依靠/信赖)。",
-            details: "rely “依赖”是动词，reliably “确实地”是副词，reliance “依靠”是名词。",
+            details: "and 连接平行结构，前面 efficient 是形容词且同作 make 的宾语补语，空格须同为形容词；动词、副词、名词都不能与 efficient 并列作补语，故选 reliable。",
             cn: "调查的目的是收集客户的信息，以保证我们的操作更高效、更值得信赖。",
             jp: "調査の目的は、業務をより効率的で信頼できる（reliable）ものにするために、顧客から情報を収集することです。"
         }
@@ -333,7 +333,7 @@ const questionsDatabase = [
         explanations: {
             guide: "如果空格处填入修饰紧跟在空格后面的名词 project 的过去分词 constructed，就成了“被建设的项目”，句子意思不通。如果空格处填入名词 construction（建设），就成了 construction project（建设工程）这一复合名词，句子意思成立。",
             family: "construct (v.建设/建造) | constructed (v-ed过去式/过去分词) | constructs (v.第三人称单数) | construction (n.建设/施工)。",
-            details: "construct “建设”为动词，constructs 是动词的第三人称单数现在时。注释：undertake 为“接受，着手”。",
+            details: "largest 与 project 之间，空格修饰 project；填名词构成 construction project 最自然，过去分词会变成“被建设的项目”语义不通，动词形式不能作定语，故选 construction。注释：undertake 为着手、承接。",
             cn: "该水下隧道最近完成的部分被认为是迄今为止在长崎施工的最大建设项目。",
             jp: "水底トンネルの最近完成した区間は、長崎でこれまでに行われた最大の建設（construction）プロジェクトであると考えられています。"
         }
@@ -349,7 +349,7 @@ const questionsDatabase = [
         explanations: {
             guide: "“冠词 + 空格 + 介词”的空格处应该填名词，正确答案应该在 benefit、benefits 之中。该句的谓语动词 include 没有第三人称单数现在时的 s，也就是说，对应的主语必须是复数形式。所以 benefits（好处）是正确答案。表示“公司的各种补贴和福利”时通常用复数形式。",
             family: "benefit (n.好处/福利; v.受益) | benefits (n.复数，好处/福利) | beneficial (adj.有益的) | beneficially (adv.有益地)。",
-            details: "benefit 是单数形式，主语和谓语形式不符，beneficial “有益的”是形容词，beneficially “有益地”是副词。如果遇到高难度的词性问题，不仅要判断词性，而且要考虑一些要素的添加（这道题中是“主谓一致”），才能做出正确的选择。",
+            details: "the 与 for employees 之间是主语中心词，须为名词；谓语 include 无第三人称单数 s，主语须为复数，单数形式主谓不一致，形容词和副词不能作主语，故选 benefits。诀窍：词性题还要核对主谓一致等附加条件。",
             cn: "Sky 制造公司的员工福利包括一辆公司用车和本公司股票购买权。",
             jp: "スカイ・マニュファクチャリング社の従業員向け福利厚生（benefits）には、社用車と自社株購入権が含まれます。"
         }
@@ -365,7 +365,7 @@ const questionsDatabase = [
         explanations: {
             guide: "空格前的名词 wellness（健康）是不可数名词，虽然不需要冠词，但其前有一个 a。另外，作为谓语动词 opened 的宾语，意思也不通。如果填上名词 facility，就成了 wellness facility（用于保持健康的设施场所）这一复合名词，并且是一个正确的句子。",
             family: "facilitate (v.促进/使便利) | facility (n.设施/场所) | facilitates (v.第三人称单数) | facilitation (n.促进/助长)。",
-            details: "名词 facilitation（促进）与句子意思不符，而且是不可数名词，不加 a。facilitate “促进”是动词，facilitates 是其第三人称单数现在时。",
+            details: "opened 后需要宾语，a 限定单数可数名词，wellness 作定语构成复合名词；动词形式不能作宾语，另一个名词不可数、不能加 a 且语义不合，故选 facility。",
             cn: "弗朗西斯科·罗马诺辞去电视修理员的工作以后，在自家的1层开了一家新的用于保持健康的设施场所。",
             jp: "フランチェスコ・ロマーノ氏はテレビ修理員の仕事を辞めた後、自宅の1階に新しい健康施設（facility）を開きました。"
         }
@@ -381,7 +381,7 @@ const questionsDatabase = [
         explanations: {
             guide: "空格处需要一个作为及物动词 complete（完成）的宾语，且被形容词 urgent（紧急的）修饰的名词。在选项中，名词有单数形式的 task 和复数形式的 tasks。task（任务、工作）是可数名词，不可以单独使用没有冠词（a/an/the）等限定的单数形式和原形，所以正确答案是复数形式的 tasks。",
             family: "task (n.任务/工作; v.分配任务) | tasked (v-ed过去式/过去分词) | tasking (v-ing/动名词) | tasks (n.复数，任务/工作)。",
-            details: "tasked 是动词 task（给某人分配任务）的过去式和过去分词，tasking 是其现在分词和动名词。",
+            details: "complete 后需要宾语，urgent 作定语，空格须为名词；可数名词单数不能无冠词裸用，-ed 和 -ing 动词形式不能作宾语，故选复数 tasks。",
             cn: "按照活动负责人的说法，根据重要程度完成紧急任务是非常重要的。",
             jp: "イベントマネージャーによると、緊急の仕事（tasks）を重要度順に終えることが重要です。"
         }
@@ -397,7 +397,7 @@ const questionsDatabase = [
         explanations: {
             guide: "“冠词 + 副词 + 空格 + 名词”的空格处应填形容词。选项当中，作为形容词发挥作用的是分词 designed 或 designing。空格后面的名词 Web site 和动词 design 之间，有“被设计”的被动关系，所以正确答案是过去分词 designed。",
             family: "design (n.设计; v.设计) | designs (n.复数; v.第三人称单数) | designed (v-ed过去分词，设计好的) | designing (v-ing/动名词，设计)。",
-            details: "如果是现在分词 designing，Web site 就成了设计动作的发出者，意思不通。design 是名词或动词，designs 是名词复数形式或第三人称单数现在时。",
+            details: "a newly 与 Web site 之间需要形容词，newly 是副词提示其后为形容词性成分；网站是被设计的、与 design 为被动关系，现在分词会使网站成为设计者，故选过去分词 designed。",
             cn: "哈罗德冰淇淋公司最近发布了一个新设计的网站来展示它们新颖的冰淇淋甜点。",
             jp: "ハロルド・アイスクリーム社は最近、革新的なアイスクリームデザートを紹介する、新しく設計された（designed）ウェブサイトを公開しました。"
         }
@@ -413,7 +413,7 @@ const questionsDatabase = [
         explanations: {
             guide: "排除空格，主语 has increased by 50 percent 这句话也成立，所以空格处应填修饰语。空格处如果填入副词 nearly（几乎），就是修饰空格后的数词 50，nearly 50 percent 意思是“近50%”。要记住数词是形容词的一种，接受副词的修饰。",
             family: "nears (v.第三人称单数，接近) | nearly (adv.几乎/将近) | nearing (v-ing/动名词，接近) | nearness (n.接近/靠近)。",
-            details: "nears 是动词 near（接近）的第三人称单数现在时，nearing 是其现在分词和动名词，nearness “近”是名词。",
+            details: "has increased by 50 percent 已完整，空格只能修饰数词 50；数词是形容词的一种、接受副词修饰，动词形式和名词都不能表程度，故选 nearly。",
             cn: "在澳大利亚，过去10年电动汽车的需求增长了近50%。",
             jp: "オーストラリアでは、過去10年間で電気自動車の需要が約（nearly）50パーセント増加しました。"
         }
@@ -429,7 +429,7 @@ const questionsDatabase = [
         explanations: {
             guide: "“冠词 + 空格 + 形容词 + 名词”的空格处应该填形容词或副词。选项中没有副词，那就选择作为形容词发挥作用的现在分词 rotating（交替的）。on a rotating basis 是“按照轮流制”的意思。",
             family: "rotate (v.轮流/旋转) | rotates (v.第三人称单数) | rotating (v-ing/现在分词，交替的) | rotation (n.轮流制/旋转)。",
-            details: "rotate “交替”是动词，rotates 是其第三人称单数现在时，rotation “轮流制”是名词，不应放在形容词 two-year（带连字符的单词通常为形容词）的前面，而是放在后面。",
+            details: "a 与 two-year basis 之间需要定语修饰 basis；名词不应放在形容词 two-year 前（带连字符的词通常为形容词），动词形式不能作定语，故选现在分词 rotating，on a rotating basis 为按轮流制。",
             cn: "贝尔公司一半的董事会成员按照两年期限轮流任命。",
             jp: "ベル社の取締役の半数は、2年交替（rotating）で任命されます。"
         }

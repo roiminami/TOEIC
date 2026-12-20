@@ -117,15 +117,15 @@ const questionsDatabase = [
         id: 1,
         target: "relatively",
         category: "練習",
-        stem: "He is ________ unknown in this town.",
+        stem: "The ________ between price and quality is not always clear, so buyers should check both before deciding.",
         options: ["relate", "relative", "relatively", "relation"],
-        correct: "relatively",
+        correct: "relation",
         explanations: {
-            guide: "he is unknown 已构成完整的 SVC 结构，空格处需要修饰形容词 unknown 的副词，选 relatively（相对地）。",
+            guide: "空格后有 between，需要能与 between 搭配作主语中心词的名词，选 relation（关系）。",
             family: "relate (v.使互相关联) | relative (adj.相对的; n.亲戚) | relatively (adv.相对地) | relation (n.关系)。",
-            details: "形容词 relative 和名词 relation 都不能修饰形容词 unknown；动词 relate 也不能置于 be 动词与形容词之间。",
-            cn: "在这个镇上，他相对来说并不出名。",
-            jp: "この町では、彼は比較的（relatively）知られていません。"
+            details: "The 后缺主语中心词，后面 between price and quality 修饰该名词；动词、形容词和副词都不能被冠词 the 限定后作主语，名词 relation 才能构成 The relation between... 这一结构。",
+            cn: "价格与质量之间的关系并不总是明确的，因此买家在做决定前应检查这两方面。",
+            jp: "価格と品質の関係（relation）は常に明確とは限らないため、購入者は決める前に両方を確認すべきです。"
         }
     },
     // [0082]
@@ -133,15 +133,15 @@ const questionsDatabase = [
         id: 2,
         target: "latest",
         category: "練習",
-        stem: "This is her ________ book.",
+        stem: "Because the train was ________, several passengers missed the meeting that was scheduled to start at nine.",
         options: ["late", "lately", "lateness", "latest"],
-        correct: "latest",
+        correct: "late",
         explanations: {
-            guide: "空格后是名词 book，需要填入修饰它的形容词。结合句意表示“最新的书”，选 latest。",
+            guide: "be 动词 was 后需要作表语的形容词，结合错过会议的原因选 late（晚点的）。",
             family: "late (adj.迟的) | lately (adv.近来) | lateness (n.迟到/晚) | latest (adj.最新的)。",
-            details: "late 意为“迟的”，与 book 搭配语义不通；lately 是副词，lateness 是名词，都不能修饰名词 book。",
-            cn: "这是她最新的一本书。",
-            jp: "これは彼女の最新の（latest）本です。"
+            details: "the train was ________ 是主系表结构，空格作表语说明火车的状态；副词不能作表语，名词作表语需与 train 构成对等且通常要冠词，latest 无冠词也不合句意，只有 late 说明晚点导致误会。",
+            cn: "由于火车晚点了，几名乘客错过了定于九点开始的会议。",
+            jp: "電車が遅れた（late）ため、数名の乗客は9時に始まる予定だった会議に間に合いませんでした。"
         }
     },
     // [0083]
@@ -149,15 +149,15 @@ const questionsDatabase = [
         id: 3,
         target: "overwhelmingly",
         category: "練習",
-        stem: "Voters ________ approved the new plan.",
+        stem: "The amount of work may ________ new employees unless managers divide the tasks into smaller steps.",
         options: ["overwhelm", "overwhelmingly", "overwhelmed", "overwhelming"],
-        correct: "overwhelmingly",
+        correct: "overwhelm",
         explanations: {
-            guide: "主谓结构 Voters approved 已完整，在主语与动词之间需要填入副词修饰动词 approved，选 overwhelmingly（压倒性地）。",
+            guide: "情态动词 may 后必须接动词原形作谓语，选 overwhelm（使不堪重负）。",
             family: "overwhelm (v.压倒) | overwhelmingly (adv.压倒性地) | overwhelmed (v-ed过去式/过去分词) | overwhelming (adj.压倒的)。",
-            details: "主语和谓语动词之间不可直接插入另一个动词（overwhelm、overwhelmed）或形容词（overwhelming）。",
-            cn: "选民以压倒性的多数批准了新计划。",
-            jp: "有権者は圧倒的に（overwhelmingly）新しい計画を承認しました。"
+            details: "may 是情态动词，后面缺谓语动词原形，宾语是 new employees；副词、形容词和过去分词都不能在 may 后独立作谓语。",
+            cn: "如果管理者不把任务拆成更小的步骤，工作量可能会让新员工不堪重负。",
+            jp: "管理者が仕事を小さな段階に分けなければ、仕事量が新入社員を圧倒してしまう（overwhelm）かもしれません。"
         }
     },
     // [0084]
@@ -165,15 +165,15 @@ const questionsDatabase = [
         id: 4,
         target: "submission",
         category: "練習",
-        stem: "Each ________ must be sent by Friday.",
+        stem: "________ your application early will give you more time to correct any mistakes before the deadline.",
         options: ["submit", "submission", "submitted", "submitting"],
-        correct: "submission",
+        correct: "submitting",
         explanations: {
-            guide: "空格处缺少句子的主语，需要填入名词，选 submission（提交物）。",
+            guide: "句首缺主语且后面带宾语 your application，需要动名词短语作主语，选 submitting（提交）。",
             family: "submit (v.提交) | submission (n.提交物) | submitted (v-ed过去式/过去分词) | submitting (v-ing/动名词，提交)。",
-            details: "submitted 是过去式/过去分词，submit 是动词原形，都不能作主语；submitting 作动名词时因 submit 是及物动词，后面需要带宾语。",
-            cn: "每份提交作品都必须在周五前寄出。",
-            jp: "各提出物（submission）は金曜日までに送らなければなりません。"
+            details: "________ your application early 整体作主语，后接谓语 will give；submit 是及物动词，动名词作主语时必须带宾语，这里正好有 your application。原形和过去式不能作主语，名词后也不能直接接宾语。",
+            cn: "提前提交申请能让你有更多时间在截止日期前改正错误。",
+            jp: "申請書を早めに提出すること（submitting）で、締め切り前に間違いを直す時間をより多く確保できます。"
         }
     },
     // [0085]
@@ -181,15 +181,15 @@ const questionsDatabase = [
         id: 5,
         target: "majority",
         category: "練習",
-        stem: "A great ________ of students walk to school.",
-        options: ["majoring", "major", "majors", "majority"],
-        correct: "majority",
+        stem: "Traffic is a ________ problem in the city center, especially during the morning rush hour when buses are delayed.",
+        options: ["majoring", "majority", "majors", "major"],
+        correct: "major",
         explanations: {
-            guide: "空格处需要作主语的名词，固定表达 a great majority of X 意为“X 的大部分”，选 majority。",
-            family: "majoring (v-ing/动名词，主修) | major (adj.主要的; n.主修科目; v.主修) | majors (n.复数; v.第三人称单数) | majority (n.大多数)。",
-            details: "major 作名词时意为“主修科目”，与句意不符；majors 和 majoring 也不能构成 a great ___ of 的表达。",
-            cn: "大部分学生步行去学校。",
-            jp: "学生の大多数（majority）は歩いて学校へ行きます。"
+            guide: "a 与名词 problem 之间需要形容词修饰 problem，选 major（重大的）。",
+            family: "majoring (v-ing/动名词，主修) | majority (n.大多数) | majors (n.复数; v.第三人称单数) | major (adj.主要的; n.主修科目; v.主修)。",
+            details: "a ________ problem 中 problem 已是中心名词，空格只能填定语；名词复数和动名词不能放在 a 与单数名词之间，majority 也不能修饰 problem，只有形容词 major 构成 a major problem 这一搭配。",
+            cn: "交通是市中心的一个重大问题，尤其是在公交车延误的早高峰时段。",
+            jp: "交通は市内中心部の主要な（major）問題であり、特にバスが遅れる朝のラッシュ時には深刻です。"
         }
     },
     // [0086]
@@ -197,15 +197,15 @@ const questionsDatabase = [
         id: 6,
         target: "feasibility",
         category: "練習",
-        stem: "We are studying the ________ of the plan.",
+        stem: "Working from home is ________ than commuting every day for employees who live far from the office.",
         options: ["more feasible", "feasibility", "feasibly", "feasible"],
-        correct: "feasibility",
+        correct: "more feasible",
         explanations: {
-            guide: "空格前后是“冠词 the + 空格 + 介词 of”，空格处应填名词，选 feasibility（可行性）。",
+            guide: "空格后有 than，需要比较级形式，选 more feasible（更可行的）。",
             family: "more feasible (adj.比较级，更可行的) | feasibility (n.可行性) | feasibly (adv.可行地) | feasible (adj.可行的)。",
-            details: "形容词 feasible、其比较级 more feasible 和副词 feasibly 都不能置于冠词与介词之间作宾语。",
-            cn: "我们正在研究这个计划的可行性。",
-            jp: "私たちはその計画の実現可能性（feasibility）を検討しています。"
+            details: "is ________ than... 是比较结构，than 前必须用比较级；原级形容词不能直接接 than，名词和副词也不能作 is 的表语完成比较。",
+            cn: "对于住得离办公室很远的员工来说，在家工作比每天通勤更可行。",
+            jp: "オフィスから遠くに住む従業員にとって、在宅勤務は毎日通勤するより実行可能（more feasible）です。"
         }
     },
     // [0087]
@@ -213,15 +213,15 @@ const questionsDatabase = [
         id: 7,
         target: "private",
         category: "練習",
-        stem: "Please do not share my ________ details.",
+        stem: "The manager spoke ________ with each employee about the changes, rather than announcing them in front of everyone.",
         options: ["privatization", "privatize", "privately", "private"],
-        correct: "private",
+        correct: "privately",
         explanations: {
-            guide: "空格后是名词 details，需要填入修饰它的形容词，选 private（私人的）。",
+            guide: "空格修饰动词 spoke，表示说话方式，需要副词，选 privately（私下地）。",
             family: "privatization (n.私有化) | privatize (v.使私有化) | privately (adv.个人地) | private (adj.私人的)。",
-            details: "不要只看空格前的所有格 my 就误选名词 privatization，还要确认空格后的名词；动词和副词也不能修饰名词 details。",
-            cn: "请不要分享我的个人信息。",
-            jp: "私の個人的な（private）情報を共有しないでください。"
+            details: "spoke ________ with each employee 中谓语已完整，空格说明 spoke 的方式；形容词、动词和名词都不能修饰动词，只有副词 privately 与后面的 rather than announcing... 形成对照。",
+            cn: "经理私下与每位员工谈了这些变化，而不是当着所有人的面宣布。",
+            jp: "マネージャーは、全員の前で発表するのではなく、各従業員と個人的に（privately）変更について話しました。"
         }
     },
     // [0088]
@@ -229,15 +229,15 @@ const questionsDatabase = [
         id: 8,
         target: "consultation",
         category: "練習",
-        stem: "A doctor is available for ________ today.",
+        stem: "The company hired a ________ to review its marketing strategy and suggest ways to reach younger customers.",
         options: ["consulted", "to consult", "consultation", "consultant"],
-        correct: "consultation",
+        correct: "consultant",
         explanations: {
-            guide: "空格处于介词 for 之后，需要填入名词；空格前没有冠词，应选不可数名词 consultation（咨询）。",
+            guide: "a 后需要可数名词单数作 hired 的宾语，且能执行 review 的动作，选 consultant（顾问）。",
             family: "consulted (v-ed过去式/过去分词) | to consult (不定式，咨询) | consultation (n.咨询) | consultant (n.顾问)。",
-            details: "consultant 是可数名词，单数无冠词时不能使用；consulted 是动词形式，to consult 是不定式，都不能紧跟在介词后面。",
-            cn: "今天有一位医生可以提供咨询。",
-            jp: "今日は医師による相談（consultation）が受けられます。"
+            details: "hired a ________ to review... 中空格是被雇用的人，后面不定式说明其职责；表示“咨询”的名词不能被人雇用去做事，动词形式也不能跟在 a 后作宾语。",
+            cn: "该公司聘请了一名顾问来审查其营销策略，并提出吸引年轻客户的方法。",
+            jp: "その会社は、マーケティング戦略を見直し、若い顧客に届く方法を提案してもらうため、コンサルタント（consultant）を雇いました。"
         }
     },
     // [0089]
@@ -245,15 +245,15 @@ const questionsDatabase = [
         id: 9,
         target: "loss",
         category: "練習",
-        stem: "The company recorded a big ________ last year.",
-        options: ["loss", "lose", "lost", "losing"],
-        correct: "loss",
+        stem: "If we lower prices too much, we may ________ money even though sales increase.",
+        options: ["lose", "loss", "lost", "losing"],
+        correct: "lose",
         explanations: {
-            guide: "空格部分是 a big ________，缺少动词 recorded 的宾语，需要填入名词，选 loss（损失/亏损）。",
-            family: "loss (n.损失/亏损) | lose (v.失去) | lost (v-ed过去式/过去分词，失去) | losing (v-ing/动名词，失去)。",
-            details: "lost 和 lose 都是动词形式，不能作宾语；动名词 losing 前不加冠词 a，也不被形容词 big 修饰。",
-            cn: "这家公司去年出现了大额亏损。",
-            jp: "その会社は昨年、大きな損失（loss）を記録しました。"
+            guide: "may 后接动词原形，且宾语是 money，选 lose（损失）。",
+            family: "lose (v.失去) | loss (n.损失/亏损) | lost (v-ed过去式/过去分词，失去) | losing (v-ing/动名词，失去)。",
+            details: "we may ________ money 中 may 后缺谓语原形；名词、过去式和动名词都不能跟在情态动词后作谓语。注意 lose money 是固定搭配，表示“亏钱”。",
+            cn: "如果我们把价格降得太低，即使销量增加，也可能会亏钱。",
+            jp: "価格を下げすぎると、売上が増えてもお金を失う（lose）可能性があります。"
         }
     },
     // [0090]
@@ -261,15 +261,15 @@ const questionsDatabase = [
         id: 10,
         target: "cooperative",
         category: "練習",
-        stem: "They started a ________ business together.",
-        options: ["cooperative", "cooperate", "cooperatives", "cooperatively"],
-        correct: "cooperative",
+        stem: "The two departments worked ________ to finish the project on time, sharing information at every stage.",
+        options: ["cooperatively", "cooperate", "cooperatives", "cooperative"],
+        correct: "cooperatively",
         explanations: {
-            guide: "空格处于冠词 a 与名词 business 之间，需要填入修饰名词的形容词，选 cooperative（合作的）。",
-            family: "cooperative (adj.合作的) | cooperate (v.合作) | cooperatives (n.复数，合作社) | cooperatively (adv.合作地)。",
-            details: "动词 cooperate、副词 cooperatively 和名词复数 cooperatives 都不能置于冠词与名词之间修饰 business。",
-            cn: "他们一起创办了一家合作企业。",
-            jp: "彼らは一緒に共同の（cooperative）事業を始めました。"
+            guide: "空格修饰 worked，表示合作方式，需要副词，选 cooperatively（合作地）。",
+            family: "cooperatively (adv.合作地) | cooperate (v.合作) | cooperatives (n.复数，合作社) | cooperative (adj.合作的)。",
+            details: "worked ________ to finish... 中 worked 已是谓语，空格说明工作方式；形容词不能修饰动词，动词原形和名词复数也不能放在谓语后作方式状语。",
+            cn: "两个部门合作完成了项目并按时交付，在每个阶段都共享信息。",
+            jp: "2つの部門は、各段階で情報を共有しながら、協力して（cooperatively）プロジェクトを期限内に終えました。"
         }
     },
 
@@ -283,9 +283,9 @@ const questionsDatabase = [
         options: ["relative", "relatively", "relation", "relate"],
         correct: "relatively",
         explanations: {
-            guide: "空格前后是 he is unknown，SVC 结构的句子已经成立，所以空格处应该填修饰语。修饰紧跟其后形容词 unknown（不知名的）的是副词 relatively（相对地）。relative 是形容词“相对的”或名词“亲戚”。relation “关系”是名词。relate “使互相关联”是动词。",
+            guide: "be 动词与形容词之间常填副词修饰形容词，选 relatively（相对地）。",
             family: "relative (adj.相对的; n.亲戚) | relatively (adv.相对地) | relation (n.关系) | relate (v.使互相关联)。",
-            details: "修饰形容词的是副词。“be 动词 + 副词 + 形容词”是词性题的高频句式，形容词、名词和动词都不能修饰形容词 unknown。",
+            details: "he is unknown 已构成完整的主系表结构，空格只能作修饰语；紧随其后的是形容词 unknown，能修饰形容词的只有副词，名词和动词都进不了 is 与 unknown 之间。",
             cn: "虽然迈克尔·杨已经作为一名吉他手表演了很多年，但相对来说，他在日本音乐界没有那么大的名声。",
             jp: "マイケル・ヤングは長年ギタリストとして演奏してきましたが、日本の音楽業界では比較的（relatively）知られていません。"
         }
@@ -299,9 +299,9 @@ const questionsDatabase = [
         options: ["late", "lately", "latest", "lateness"],
         correct: "latest",
         explanations: {
-            guide: "该句主语是空格后的名词 novel（小说），空格处需要修饰它的形容词。在形容词 late、latest 之中，填在“Patel 女士的 ________ 小说”的空格里，使意思通顺的是 latest（最近的）。late “迟的”，意思不通。lately “近来”是副词。lateness “迟”是名词。",
+            guide: "所有格与名词之间需要形容词修饰名词，结合句意选 latest（最新的）。",
             family: "late (adj.迟的) | lately (adv.近来) | latest (adj.最新的/最近的) | lateness (n.迟)。",
-            details: "latest 意为“最新的”，常修饰 novel、book、news 等名词；lately 是副词“近来”，不能修饰名词。",
+            details: "Ms. Patel's ________ novel 中 novel 是主语中心词，空格作定语；副词和名词不能修饰 novel，两个形容词中只有 latest 能与“小说已被译成13种语言”这一出版语境相合。",
             cn: "帕特尔女士最新的小说《折翼》自第一次出版以来，已被译成 13 种语言。",
             jp: "パテル氏の最新の（latest）小説『Clipped Wings』は、初版以来13の言語に翻訳されています。"
         }
@@ -315,9 +315,9 @@ const questionsDatabase = [
         options: ["overwhelm", "overwhelming", "overwhelmingly", "overwhelmed"],
         correct: "overwhelmingly",
         explanations: {
-            guide: "The residents S ________ approved V ... 这句话 SV 之间应填的是修饰空格后动词 approve 的副词 overwhelmingly（压倒性地）。overwhelm “压倒”是动词。overwhelming “压倒的”是形容词。overwhelmed 是动词的过去式和过去分词。",
+            guide: "主语与谓语动词之间常填副词修饰动词，选 overwhelmingly（压倒性地）。",
             family: "overwhelm (v.压倒) | overwhelming (adj.压倒的) | overwhelmingly (adv.压倒性地) | overwhelmed (v-ed过去式/过去分词)。",
-            details: "SV 之间填副词是词性题的常见题型。overwhelmingly 常与 approve、support 等动词搭配，表示“以压倒性多数”。",
+            details: "The residents ________ approved... 中主语和谓语都已齐全，空格只能修饰 approved；形容词不能修饰动词，再插入一个动词形式会使句子多出谓语。overwhelmingly 与 approve 搭配表示以压倒性多数通过。",
             cn: "詹姆斯敦和托马斯维尔的居民以压倒性的多数同意修建连接两座城市的高速公路。",
             jp: "ジェームズタウンとトーマスビルの住民は、二つの都市を結ぶ高速道路の建設を圧倒的に（overwhelmingly）承認しました。"
         }
@@ -331,9 +331,9 @@ const questionsDatabase = [
         options: ["submission", "submitted", "submit", "submitting"],
         correct: "submission",
         explanations: {
-            guide: "由于缺少句子的主语，所以空格处填名词 submission（提交物）。submitted 是动词 submit（提交）的过去式和过去分词。submitting 是其现在分词和动名词。动名词可以作主语，但由于 submit 是及物动词，需要像 Submitting a photo is ... 这样带有宾语。",
+            guide: "句首缺主语中心词，需要名词，选 submission（参赛作品）。",
             family: "submission (n.提交物) | submitted (v-ed过去式/过去分词) | submit (v.提交) | submitting (v-ing/动名词，提交)。",
-            details: "submit 是动词原形，不能作主语。submission 在比赛语境中指“提交的作品/参赛作品”。",
+            details: "The most imaginative ________ in the competition will receive... 中空格被形容词修饰并作主语；动词原形和过去式不能作主语，动名词 submitting 因 submit 是及物动词必须带宾语，这里没有宾语。比赛语境中 submission 指提交的作品。",
             cn: "摄影比赛中最有想象力的作品会得到由 Candy Computers 提供的新型笔记本电脑。",
             jp: "写真コンテストで最も想像力豊かな応募作品（submission）は、Candy Computers から新しいノートパソコンを受け取ります。"
         }
@@ -347,9 +347,9 @@ const questionsDatabase = [
         options: ["major", "majority", "majors", "majoring"],
         correct: "majority",
         explanations: {
-            guide: "空格处需要作为主语的名词，所以 majority 是正确答案。a great majority of X 是“X 的大部分”的意思。major 是形容词“主要的”、名词“主修科目”或动词“主修”，名词和句子意思不符。majors 是名词的复数形式或动词第三人称单数现在时。majoring 是现在分词和动名词。",
+            guide: "a great majority of X 是固定表达，意为“X 的大部分”，选 majority。",
             family: "major (adj.主要的; n.主修科目; v.主修) | majority (n.大多数/大部分) | majors (n.复数; v.第三人称单数) | majoring (v-ing/动名词，主修)。",
-            details: "a great majority of X 是固定表达。谓语动词 use 为复数形式，与 employees 的数量概念一致。",
+            details: "A great ________ of employees use... 中空格作主语中心词并与 of employees 连用；形容词不能作主语，名词复数和动名词也构不成 a great ___ of 这一数量表达。谓语 use 为复数，与 employees 的数量概念一致。",
             cn: "考虑到城市里的停车费用，大部分员工使用公共交通去上班。",
             jp: "市内の駐車料金のため、従業員の大多数（majority）は公共交通機関を使って通勤しています。"
         }
@@ -363,9 +363,9 @@ const questionsDatabase = [
         options: ["feasible", "more feasible", "feasibility", "feasibly"],
         correct: "feasibility",
         explanations: {
-            guide: "空格前后是“冠词 ________ 介词”，所以空格处应填名词 feasibility（可行性）。study the feasibility of X（研究 X 的可行性）是重要表达。形容词 feasible “可行的”也是重要词汇。more feasible 是其比较级。feasibly “可行地”是副词。",
+            guide: "冠词与介词之间填名词，study the feasibility of X 是重要表达，选 feasibility（可行性）。",
             family: "feasible (adj.可行的) | more feasible (adj.比较级，更可行的) | feasibility (n.可行性) | feasibly (adv.可行地)。",
-            details: "“冠词 ___ 介词”中间填名词的模式非常常见。retool 意为“替换（工厂等的）机械设备”。",
+            details: "studying the ________ of retooling... 中 the 与 of 之间缺宾语中心词，只能填名词；形容词、比较级和副词都不能被 the 限定后作 studying 的宾语。retool 指更新工厂设备。",
             cn: "来自 Golden Egg 电器的宣传部长表示，公司正在研究重新装备俄亥俄州工厂的可行性。",
             jp: "Golden Egg Appliances の広報部長によると、同社はオハイオ州の工場の設備更新の実現可能性（feasibility）を検討しています。"
         }
@@ -379,9 +379,9 @@ const questionsDatabase = [
         options: ["private", "privatize", "privately", "privatization"],
         correct: "private",
         explanations: {
-            guide: "“所有格 ________ 名词”的空格处应填修饰紧跟其后名词 details（详情）的形容词 private（私人的）。privatize “使私有化”是动词。privately “个人地”是副词。privatization “私营化”是名词。不能只看到空格前的所有格就选择名词 privatization，空格后也一定要确认。",
+            guide: "所有格与名词之间要看后面的名词，需要形容词修饰 details，选 private（私人的）。",
             family: "private (adj.私人的) | privatize (v.使私有化) | privately (adv.个人地) | privatization (n.私营化/私有化)。",
-            details: "consent 意为“同意，准许”。private details 指“个人信息/私人详情”。",
+            details: "patients' ________ details 中 details 已是宾语中心词，空格作定语；不能只看前面的所有格就选名词，否则会出现两个名词中心词。动词和副词也不能修饰 details。consent 指书面同意。",
             cn: "没有书面同意，医院职员不允许对外透露病人的个人信息。",
             jp: "書面による同意なしに、病院の職員が患者の個人的な（private）情報を外部に共有することは許可されていません。"
         }
@@ -395,9 +395,9 @@ const questionsDatabase = [
         options: ["consulted", "consultation", "consultant", "to consult"],
         correct: "consultation",
         explanations: {
-            guide: "“介词 ________ 介词”的空格中应填名词 consultation 或 consultant。由于空格前没有冠词，所以选择不可数名词 consultation（咨询）。consultant “顾问”是可数名词，不能按单数或无冠词形式来使用。consulted 是动词 consult（向……咨询）的过去式和过去分词。to consult 是不定式，不能紧跟在介词后面。",
+            guide: "介词后填名词，且无冠词时选不可数名词，选 consultation（咨询）。",
             family: "consulted (v-ed过去式/过去分词) | consultation (n.咨询) | consultant (n.顾问) | to consult (不定式，咨询)。",
-            details: "pharmacy 意为“（医院等的）药房”；consultation 指“（对专业人士的）咨询”。可数与不可数的区别是本题的关键。",
+            details: "for ________ during the week 中 for 与 during 之间缺名词；可数名词 consultant 单数无冠词不能使用，动词形式和不定式也不能直接跟在介词 for 后。pharmacy 指药房。",
             cn: "那家大型药店有一间用药咨询室，里面每天都有值班医生负责接受咨询。",
             jp: "その大型ドラッグストアには薬局があり、平日は相談（consultation）に応じる医師が常駐しています。"
         }
@@ -411,9 +411,9 @@ const questionsDatabase = [
         options: ["lost", "loss", "lose", "losing"],
         correct: "loss",
         explanations: {
-            guide: "空格部分是 a substantial ________（大量的……），缺少动词 record（记录）的宾语。作为宾语的是名词，所以 loss（损失）是正确答案。lost 是动词 lose（失去）的过去式和过去分词。losing 是现在分词和动名词，动名词不加冠词 a 且不被形容词修饰，而是被副词修饰。",
+            guide: "a 加形容词后需要名词作宾语，record a loss 意为“出现亏损”，选 loss。",
             family: "lost (v-ed过去式/过去分词，失去) | loss (n.损失) | lose (v.失去) | losing (v-ing/动名词，失去)。",
-            details: "lose 是动词原形，不能作宾语。substantial 意为“很多，大量的”；record a loss 意为“出现亏损”。",
+            details: "record a substantial ________ 中 substantial 修饰空格，整体作 record 的宾语，中心词必须是名词；动词形式不能作宾语，动名词前不加 a、也不被形容词 substantial 修饰。substantial 意为大量的。",
             cn: "那家时装连锁店宣布预计第二季度会有大规模亏损。",
             jp: "そのファッションチェーンは、第2四半期に大きな損失（loss）を記録する見込みだと発表しました。"
         }
@@ -427,9 +427,9 @@ const questionsDatabase = [
         options: ["cooperate", "cooperatively", "cooperatives", "cooperative"],
         correct: "cooperative",
         explanations: {
-            guide: "“冠词 ________ 名词”的空格处应填形容词。修饰名词 venture（企业）的形容词是 cooperative（合作的）。cooperative venture 是“合作企业”的意思。cooperate “合作”是动词。cooperatively “合作地”是副词。cooperatives 是“合作社”这一名词的复数形式。",
+            guide: "冠词与名词之间填形容词修饰 venture，cooperative venture 意为“合作企业”，选 cooperative。",
             family: "cooperate (v.合作) | cooperatively (adv.合作地) | cooperatives (n.复数，合作社) | cooperative (adj.合作的)。",
-            details: "dawn 意为“开始，开端”；venture 意为“冒险事业，企业”。at the dawn of the Internet 意为“在互联网出现之初”。",
+            details: "a ________ venture 中 venture 是主语中心词，空格作定语；动词、副词和名词复数都不能放在 a 与单数名词之间修饰 venture。dawn of the Internet 指互联网出现之初。",
             cn: "在互联网出现之初，为了开发出最早的搜索引擎之一，一些人创立了一家名为“Next Net”的合作公司。",
             jp: "インターネットの黎明期に、最初の検索エンジンの一つを作るため、Next Net という共同の（cooperative）事業が設立されました。"
         }

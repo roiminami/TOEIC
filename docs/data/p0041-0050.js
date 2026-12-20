@@ -117,15 +117,15 @@ const questionsDatabase = [
         id: 1,
         target: "regularly",
         category: "練習",
-        stem: "We check the machines ________ every week.",
-        options: ["regulate", "regularly", "regular", "regularity"],
-        correct: "regularly",
+        stem: "The train runs on a ________ schedule, leaving every hour.",
+        options: ["regular", "regulate", "regularity", "regularly"],
+        correct: "regular",
         explanations: {
-            guide: "主语 We、谓语 check 和宾语 the machines 已构成完整句子，空格处需要修饰动词 check 的副词，选 regularly（定期地）。",
-            family: "regulate (v.制约/监管) | regularly (adv.定期地) | regular (adj.定期的) | regularity (n.规则性)。",
-            details: "形容词 regular 不能修饰动词 check；动词 regulate 会使句子出现两个谓语；名词 regularity 在此处没有合适的语法位置。",
-            cn: "我们每周定期检查这些机器。",
-            jp: "私たちは毎週定期的に（regularly）機械を点検します。"
+            guide: "名词前需要形容词修饰时，先看空格后是否紧跟名词；表示“定期的”用 regular。",
+            family: "regular (adj.定期的) | regulate (v.制约/监管) | regularity (n.规则性) | regularly (adv.定期地)。",
+            details: "空格后是名词 schedule，前面又有冠词 a，空格须作定语修饰 schedule，所以需要形容词 regular（定期的）。regulate 是动词，regularly 是副词，都不能修饰名词；regularity 是名词，放在 schedule 前构成的名词叠加不自然，也不如固定搭配 regular schedule 准确。",
+            cn: "这趟火车按固定时刻表运行，每小时发一班。",
+            jp: "その列車は定期的な（regular）時刻表で運行し、1時間ごとに発車します。"
         }
     },
     // [0042]
@@ -133,15 +133,15 @@ const questionsDatabase = [
         id: 2,
         target: "essential",
         category: "練習",
-        stem: "Water is ________ for life.",
-        options: ["essence", "essentially", "essentiality", "essential"],
-        correct: "essential",
+        stem: "The two plans are ________ the same, although their prices differ slightly.",
+        options: ["essence", "essential", "essentiality", "essentially"],
+        correct: "essentially",
         explanations: {
-            guide: "空格位于 be 动词 is 之后，需要形容词作补语，说明主语 Water 的性质，选 essential（必不可少的）。",
-            family: "essence (n.本质) | essentially (adv.本质地) | essentiality (n.必要性) | essential (adj.不可欠缺的)。",
-            details: "名词 essence 和 essentiality 与句意不符；副词 essentially 不能单独作 is 的补语。",
-            cn: "水是生命必不可少的。",
-            jp: "水は生命にとって不可欠（essential）です。"
+            guide: "修饰形容词或整个判断、表示“本质上”时用副词；essentially 常放在 be 动词后、形容词前。",
+            family: "essence (n.本质) | essential (adj.不可欠缺的) | essentiality (n.必要性) | essentially (adv.本质地)。",
+            details: "空格在 are 与 the same 之间，修饰“相同”这一判断，所以需要副词 essentially（本质上）。essential 是形容词，填入会与后面的 the same 冲突；essence、essentiality 是名词，不能在此作修饰语。",
+            cn: "这两个方案本质上相同，尽管价格略有不同。",
+            jp: "価格は少し異なりますが、2つのプランは本質的には（essentially）同じです。"
         }
     },
     // [0043]
@@ -149,15 +149,15 @@ const questionsDatabase = [
         id: 3,
         target: "electricity",
         category: "練習",
-        stem: "The price of ________ went up last month.",
+        stem: "Engineers plan to ________ the railway line next year so that trains will no longer need diesel fuel.",
         options: ["electricity", "electrically", "electrify", "electrical"],
-        correct: "electricity",
+        correct: "electrify",
         explanations: {
-            guide: "空格处是介词 of 的宾语，需要名词。词尾为 -ty 的 electricity（电）是正确答案。",
+            guide: "to 后接动词原形；-fy 结尾常为动词，electrify 表示使电气化、使通电。",
             family: "electricity (n.电) | electrically (adv.凭借电力地) | electrify (v.使通电/使兴奋) | electrical (adj.电气的)。",
-            details: "electrify 是词尾为 -fy 的动词；electrical 是词尾为 -cal 的形容词；electrically 是词尾为 -ly 的副词，三者都不能作介词 of 的宾语。",
-            cn: "上个月电价上涨了。",
-            jp: "先月、電気（electricity）の料金が上がりました。"
+            details: "plan to 后缺少谓语动词，后面又有宾语 the railway line，所以需要动词原形 electrify。electricity 是名词、electrical 是形容词、electrically 是副词，都不能接在 to 后作谓语。诀窍：-ty 多为名词、-cal 多为形容词、-ly 多为副词、-fy 多为动词。",
+            cn: "工程师计划明年使这条铁路线电气化，这样火车就不再需要柴油燃料。",
+            jp: "技術者たちは、列車がディーゼル燃料を必要としなくなるよう、来年その鉄道路線を電化する（electrify）計画です。"
         }
     },
     // [0044]
@@ -165,15 +165,15 @@ const questionsDatabase = [
         id: 4,
         target: "carefully",
         category: "練習",
-        stem: "Please drive ________ on rainy days.",
-        options: ["more careful", "carefully", "careful", "carefulness"],
-        correct: "carefully",
+        stem: "He is a very ________ driver who always checks the mirrors before changing lanes.",
+        options: ["careful", "carefully", "more careful", "carefulness"],
+        correct: "careful",
         explanations: {
-            guide: "祈使句 Please drive 已完整，空格处需要修饰动词 drive 的副词，选 carefully（慎重地、小心地）。",
-            family: "more careful (adj.比较级，更慎重的) | carefully (adv.慎重地) | careful (adj.慎重的) | carefulness (n.慎重)。",
-            details: "形容词 careful 及其比较级 more careful 不能修饰动词 drive；名词 carefulness 在此处也没有合适的语法位置。",
-            cn: "雨天请小心驾驶。",
-            jp: "雨の日は慎重に（carefully）運転してください。"
+            guide: "very 后接形容词原级；修饰名词 driver 用 careful。",
+            family: "careful (adj.慎重的) | carefully (adv.慎重地) | more careful (adj.比较级，更慎重的) | carefulness (n.慎重)。",
+            details: "空格在 very 与名词 driver 之间，既受 very 修饰、又修饰 driver，所以需要形容词原级 careful。more careful 是比较级，不能放在 very 后；carefully 是副词，不能修饰名词；carefulness 是名词，此处没有其语法位置。",
+            cn: "他是一名非常谨慎的司机，变道前总是查看后视镜。",
+            jp: "彼は車線変更の前に必ずミラーを確認する、とても慎重な（careful）運転者です。"
         }
     },
     // [0045]
@@ -181,15 +181,15 @@ const questionsDatabase = [
         id: 5,
         target: "free",
         category: "練習",
-        stem: "The museum offers ________ tickets for children.",
-        options: ["freedom", "freeing", "freely", "free"],
-        correct: "free",
+        stem: "The new rules give employees more ________ to choose their working hours according to their family needs.",
+        options: ["free", "freeing", "freely", "freedom"],
+        correct: "freedom",
         explanations: {
-            guide: "空格紧跟在动词 offers 之后、名词 tickets 之前，需要修饰名词 tickets 的形容词，选 free（免费的）。",
-            family: "freedom (n.自由) | freeing (v-ing/动名词，使自由) | freely (adv.自由地) | free (adj.免费的)。",
-            details: "副词 freely 不能直接修饰名词 tickets；freeing 作现在分词填入此处意思不通；名词 freedom 与 tickets 搭配也不符合句意。",
-            cn: "这家博物馆为儿童提供免费门票。",
-            jp: "その博物館は子ども向けに無料（free）のチケットを提供しています。"
+            guide: "more 后可接名词表示程度增加；freedom to do 表示做某事的自由。",
+            family: "free (adj.免费的) | freeing (v-ing/动名词，使自由) | freely (adv.自由地) | freedom (n.自由)。",
+            details: "give employees more 后需要名词作宾语，后面的 to choose 说明这种自由的内容，所以选 freedom。free 是形容词、freely 是副词，不能作 more 后的宾语中心词；freeing 是现在分词/动名词，填入后与 to choose 的搭配不成立。",
+            cn: "新规定让员工有更多自由，可以根据家庭需要选择工作时间。",
+            jp: "新しい規則により、従業員は家庭の事情に合わせて勤務時間を選ぶ自由（freedom）が増えます。"
         }
     },
     // [0046]
@@ -197,15 +197,15 @@ const questionsDatabase = [
         id: 6,
         target: "exclusively",
         category: "練習",
-        stem: "This room is ________ for staff members.",
+        stem: "The hotel offers an ________ tour that is available only to guests staying at the hotel.",
         options: ["exclusiveness", "exclusively", "exclusivity", "exclusive"],
-        correct: "exclusively",
+        correct: "exclusive",
         explanations: {
-            guide: "空格位于 be 动词 is 与介词 for 之间，需要副词 exclusively，表示“只供员工使用”，相当于 only。",
+            guide: "冠词与名词之间填形容词；exclusive 表示独有的、专属的。",
             family: "exclusiveness (n.独占) | exclusively (adv.只/仅仅) | exclusivity (n.独占) | exclusive (adj.独有的；n.独家新闻)。",
-            details: "形容词 exclusive 后面通常直接接名词，不能这样接 for staff members；名词 exclusivity 和 exclusiveness 也不能作此处的修饰语。",
-            cn: "这个房间只供员工使用。",
-            jp: "この部屋はスタッフ専用（exclusively for staff members）です。"
+            details: "空格在 an 与名词 tour 之间，须修饰 tour，所以需要形容词 exclusive；后面的 only to guests 也印证“专属”之意。exclusively 是副词，不能修饰名词；exclusivity、exclusiveness 是名词，放在 tour 前不构成自然搭配。",
+            cn: "这家酒店提供一项仅供住店客人参加的专属游览。",
+            jp: "そのホテルは、宿泊客だけが参加できる専用の（exclusive）ツアーを提供しています。"
         }
     },
     // [0047]
@@ -213,15 +213,15 @@ const questionsDatabase = [
         id: 7,
         target: "discussion",
         category: "練習",
-        stem: "The ________ lasted for two hours.",
+        stem: "Before making a final decision, the committee will ________ the proposal in detail at tomorrow's meeting.",
         options: ["discuss", "discussed", "discussions", "discusses"],
-        correct: "discussions",
+        correct: "discuss",
         explanations: {
-            guide: "空格位于冠词 The 之后、谓语 lasted 之前，需要名词作主语，选 discussions（讨论）。",
+            guide: "will 后接动词原形；discuss 后直接接宾语，不加 about。",
             family: "discuss (v.讨论) | discussed (v-ed过去式/过去分词) | discussions (n.复数，讨论) | discusses (v.第三人称单数)。",
-            details: "discuss 是动词原形，discussed 是过去式/过去分词，discusses 是第三人称单数现在时，都不能在冠词 The 后作主语。",
-            cn: "这些讨论持续了两个小时。",
-            jp: "その話し合い（discussions）は2時間続きました。"
+            details: "主语 the committee 后有 will，后面又有宾语 the proposal，空格须是动词原形 discuss。discussed 是过去式/过去分词、discusses 是第三人称单数形式，都不能跟在 will 后；discussions 是名词，不能作谓语。",
+            cn: "在作出最终决定之前，委员会将在明天的会议上详细讨论该提案。",
+            jp: "最終決定をする前に、委員会は明日の会議でその提案を詳しく議論します（discuss）。"
         }
     },
     // [0048]
@@ -229,15 +229,15 @@ const questionsDatabase = [
         id: 8,
         target: "dependence",
         category: "練習",
-        stem: "We should reduce our ________ on cars.",
+        stem: "Many small shops in this town are ________ on tourists who visit during the summer season.",
         options: ["dependent", "dependable", "dependence", "dependently"],
-        correct: "dependence",
+        correct: "dependent",
         explanations: {
-            guide: "所有格 our 后面需要表示所有物的名词，空格处同时是及物动词 reduce 的宾语，选 dependence（依赖），构成 dependence on cars。",
+            guide: "be dependent on 是固定搭配，表示依赖、依靠。",
             family: "dependent (adj.依靠的；n.被扶养人) | dependable (adj.可信赖的) | dependence (n.依存/依赖) | dependently (adv.依赖地)。",
-            details: "dependent 作名词表示“被扶养人”，与句意不符；dependently 是副词；dependable 是形容词，都不能放在 our 后作 reduce 的宾语。",
-            cn: "我们应该减少对汽车的依赖。",
-            jp: "私たちは車への依存（dependence）を減らすべきです。"
+            details: "空格在 are 与介词 on 之间，作表语并与 on 搭配，所以需要形容词 dependent。dependence 是名词，不能直接作 are 的表语并接 on tourists；dependable 表示可信赖，与 on 的搭配和句意都不合；dependently 是副词，不能作表语。",
+            cn: "这个小镇的许多小商店依赖夏季来访的游客。",
+            jp: "この町の多くの小さな店は、夏に訪れる観光客に依存しています（dependent）。"
         }
     },
     // [0049]
@@ -245,15 +245,15 @@ const questionsDatabase = [
         id: 9,
         target: "suitable",
         category: "練習",
-        stem: "This coat is ________ for cold weather.",
+        stem: "The new office hours ________ employees who need to pick up their children in the afternoon.",
         options: ["suitable", "suitability", "suit", "suitably"],
-        correct: "suitable",
+        correct: "suit",
         explanations: {
-            guide: "空格位于 be 动词 is 之后，需要形容词作补语，构成 be suitable for（适合……），选 suitable（合适的）。",
+            guide: "句中缺少谓语且主语为复数时，需要动词原形；suit 可表示对某人方便、适合某人。",
             family: "suitable (adj.合适的) | suitability (n.合适性) | suit (v.符合；n.西服) | suitably (adv.恰当地)。",
-            details: "suit 作动词或名词都不能作 is 的补语并与 for cold weather 搭配；副词 suitably 不能单独作补语；名词 suitability 与句意不符。",
-            cn: "这件外套适合寒冷的天气。",
-            jp: "このコートは寒い天気に適しています（suitable）。"
+            details: "句子只有主语 The new office hours，后面是宾语 employees，中间缺少谓语；主语为复数，所以用动词原形 suit。suitable 是形容词、suitably 是副词、suitability 是名词，都不能充当谓语。",
+            cn: "新的办公时间适合需要在下午接孩子的员工。",
+            jp: "新しい勤務時間は、午後に子どもを迎えに行く必要がある従業員に合っています（suit）。"
         }
     },
     // [0050]
@@ -261,15 +261,15 @@ const questionsDatabase = [
         id: 10,
         target: "comfort",
         category: "練習",
-        stem: "The seats are made for passengers' ________.",
+        stem: "The new chairs are very ________, so employees can sit through long meetings without back pain.",
         options: ["comforted", "comfort", "comfortable", "comfortably"],
-        correct: "comfort",
+        correct: "comfortable",
         explanations: {
-            guide: "空格前是所有格 passengers'（乘客们的），后面需要名词，空格处同时是介词 for 的宾语，选 comfort（舒适）。",
+            guide: "very 后接形容词；-ble 结尾常为形容词，comfortable 表示舒适的。",
             family: "comforted (v-ed过去式/过去分词，安慰) | comfort (n.舒适) | comfortable (adj.舒服的) | comfortably (adv.舒适地)。",
-            details: "comfortable 是词尾为 -ble 的形容词；comforted 是词尾为 -ed 的过去式/过去分词；comfortably 是词尾为 -ly 的副词，都不能放在所有格后面作名词。",
-            cn: "这些座椅是为乘客的舒适而设计的。",
-            jp: "その座席は乗客の快適さ（comfort）のために作られています。"
+            details: "空格在 are very 之后作表语，说明椅子的性质，所以需要形容词 comfortable。comfort 是名词，不能受 very 修饰作表语；comfortably 是副词；comforted 表示“被安慰”，主语是椅子，语义不成立。诀窍：-ble 多为形容词、-ly 多为副词、-ed 多为过去式/过去分词。",
+            cn: "新椅子非常舒适，因此员工开长会时也不会腰背疼痛。",
+            jp: "新しい椅子はとても快適（comfortable）なので、従業員は腰を痛めることなく長時間の会議に座っていられます。"
         }
     },
 
@@ -283,9 +283,9 @@ const questionsDatabase = [
         options: ["regular", "regulate", "regularly", "regularity"],
         correct: "regularly",
         explanations: {
-            guide: "Public health inspectors 为主语 (S)，monitor 为谓语动词 (V)，pools 为宾语 (O)，空格之前的话完整且成立。添加在这种句子要素完整的形式中修饰动词的是副词，所以 regularly（定期地）是正确答案，在这里修饰动词 monitor（监视）。",
+            guide: "句子成分完整时，空格多填修饰动词的副词；regularly 表示定期地。",
             family: "regular (adj.定期的) | regulate (v.制约) | regularly (adv.定期地) | regularity (n.规则性)。",
-            details: "regular “定期的”是形容词。regulate “制约”是动词。regularity “规则性”是名词。注释：inspector 为“检查员”。",
+            details: "inspectors 是主语、monitor 是谓语、pools 是宾语，句子已完整，空格只能作修饰 monitor 的状语，所以需要副词 regularly。regular 是形容词、regularity 是名词，都不能修饰动词；regulate 是动词，填入会多出一个谓语。注释：inspector 为“检查员”。",
             cn: "公共卫生检查员定期检查泳池以确保其符合特定的标准和当地法律。",
             jp: "公衆衛生の検査官は、プールが特定のガイドラインと地元の法律を満たしていることを確認するために、定期的に（regularly）監視しています。"
         }
@@ -299,9 +299,9 @@ const questionsDatabase = [
         options: ["essence", "essential", "essentially", "essentiality"],
         correct: "essential",
         explanations: {
-            guide: "作为谓语动词 is 的补语的名词 part 在空格之后，所以空格处应填修饰该名词的形容词 essential（不可欠缺的）。the most essential part of X（X 的最重要部分）是最高级形式。",
+            guide: "名词前填形容词；the most essential part 表示最重要的部分。",
             family: "essence (n.本质) | essential (adj.不可欠缺的) | essentially (adv.本质地) | essentiality (n.必要性)。",
-            details: "essence “本质”是名词。essentially “本质地”是副词。essentiality “必要性”是名词。注释：remark 为“意见，感想”。",
+            details: "空格后紧跟名词 part，前面有 the most，空格须修饰 part 并构成最高级结构，所以需要形容词 essential。essence、essentiality 是名词，不能作 part 的定语；essentially 是副词，不能修饰名词。注释：remark 为“意见，感想”。",
             cn: "最后一章是《绝妙的广告》一书的核心部分，作者在书中就许多广告策略提供了评价、意见和分析。",
             jp: "最終章は『Amazing Ads』の最も不可欠な（essential）部分であり、著者はその中で多くの広告戦略についてのレビュー、意見、分析を提供しています。"
         }
@@ -315,9 +315,9 @@ const questionsDatabase = [
         options: ["electrify", "electrical", "electrically", "electricity"],
         correct: "electricity",
         explanations: {
-            guide: "空格处需要作为介词 of 的宾语的名词，所以 electricity（电）是正确答案。基本上，词尾是 -ty 的单词都是名词。",
+            guide: "介词后填名词作宾语；-ty 结尾多为名词。",
             family: "electrify (v.使通电/使兴奋) | electrical (adj.电气的) | electrically (adv.凭借电力地) | electricity (n.电)。",
-            details: "像 electrify “使感动”那样，词尾是 -fy 的单词为动词。像 electrical “电气的”那样，词尾是 -cal 的单词是形容词。像 electrically “凭借电力地”那样，词尾是 -ly 的单词是副词。",
+            details: "空格前是介词 of，后面是 is expected，空格须作 of 的宾语，所以需要名词 electricity。electrify 是动词、electrical 是形容词、electrically 是副词，都不能作介词宾语。诀窍：-fy 多为动词、-cal 多为形容词、-ly 多为副词。",
             cn: "电费预计会在年末之前变化。",
             jp: "電気（electricity）料金の変更が年末までに予想されています。"
         }
@@ -331,9 +331,9 @@ const questionsDatabase = [
         options: ["careful", "more careful", "carefully", "carefulness"],
         correct: "carefully",
         explanations: {
-            guide: "排除空格，句子依然成立，所以空格处应填修饰语。从句子开头到空格前是完整句子，所以添加在完整句子中修饰动词的副词 carefully（慎重地）是正确答案，在这里修饰动词 record（记录）。",
+            guide: "句子完整时填副词修饰动词；carefully 表示认真、慎重地。",
             family: "careful (adj.慎重的) | more careful (adj.比较级，更慎重的) | carefully (adv.慎重地) | carefulness (n.慎重)。",
-            details: "careful “慎重的”是形容词。more careful 是其比较级。carefulness “慎重”是名词。",
+            details: "Employees are reminded to record their vacation days 已构成完整结构，空格后是地点状语 on their time sheets，空格只能修饰 record，所以需要副词 carefully。careful 与 more careful 是形容词，不能修饰动词；carefulness 是名词，此处没有名词位置。",
             cn: "员工们被提醒要在时间表上认真记录他们的休假天数。",
             jp: "従業員は、タイムシートに休暇日を慎重に（carefully）記録するよう注意されています。"
         }
@@ -347,9 +347,9 @@ const questionsDatabase = [
         options: ["free", "freely", "freeing", "freedom"],
         correct: "free",
         explanations: {
-            guide: "排除空格，句子依然成立，所以空格处应该填修饰紧跟其后名词 replacement batteries（备用电池）的形容词 free（免费的）。",
+            guide: "名词前填形容词；free 修饰事物时可表示免费的。",
             family: "free (adj.免费的) | freely (adv.自由地) | freeing (v-ing/动名词，使自由) | freedom (n.自由)。",
-            details: "freely “自由地”是副词。freeing 是动词 free（使自由）的现在分词和动名词。即使作为现在分词填入空格，意思也不通。freedom “自由”为名词。",
+            details: "空格后紧跟名词 replacement batteries，须作定语，所以需要形容词 free。freely 是副词，不能直接修饰名词；freedom 是名词，与 batteries 叠加不合句意；freeing 是现在分词/动名词，填入后意思不通。",
             cn: "太阳钟表公司为其所有的产品提供免费的备用电池。",
             jp: "サン・ウォッチ社は、自社のすべての製品に無料（free）の交換用電池を提供しています。"
         }
@@ -363,9 +363,9 @@ const questionsDatabase = [
         options: ["exclusively", "exclusive", "exclusivity", "exclusiveness"],
         correct: "exclusively",
         explanations: {
-            guide: "排除空格，句子依然成立，所以空格处应该填修饰语，修饰前面动词 spoke 的是副词 exclusively（=only）。",
+            guide: "句子完整时，修饰动词用副词；exclusively 相当于 only。",
             family: "exclusively (adv.只/仅仅) | exclusive (adj.独有的；n.独家新闻) | exclusivity (n.独占) | exclusiveness (n.独占)。",
-            details: "exclusive 是形容词“独有的”或名词“独家新闻”。exclusivity、exclusiveness 是名词“独占”。speak 虽然有作为及物动词的用法，但在句中表示“说（话）”，所以不能以 exclusivity、exclusiveness 为宾语。",
+            details: "Mr. Yashima spoke with the vice president 已完整，空格位于 spoke 与 with 之间，只能修饰 spoke，所以需要副词 exclusively。exclusive 是形容词（也可作名词），不能修饰动词；exclusivity、exclusiveness 是名词，此处 speak 表示“说话”，不能以它们作宾语。",
             cn: "矢岛先生只和副总裁说了他打算卸任首席执行官的决定。",
             jp: "矢島氏は、CEOを退任するという自身の決定について、副社長とだけ（exclusively）話しました。"
         }
@@ -379,9 +379,9 @@ const questionsDatabase = [
         options: ["discuss", "discussed", "discusses", "discussions"],
         correct: "discussions",
         explanations: {
-            guide: "空格前冠词 the 的后面缺少名词，所以要补上 discussions（讨论）。“冠词 + 空格 + 介词”的空格中填名词的题型也频繁地出现在词性问题中。",
+            guide: "冠词后、介词前常填名词；“冠词＋空格＋介词”是高频结构。",
             family: "discuss (v.讨论) | discussed (v-ed过去式/过去分词) | discusses (v.第三人称单数) | discussions (n.复数，讨论)。",
-            details: "discuss “讨论”是动词。discussed 是其过去式和过去分词，discusses 是第三人称单数现在时。",
+            details: "空格前有 the、后有 among，Summaries of 后也需要名词中心词，所以选名词 discussions。discuss、discussed、discusses 都是动词形式，不能放在冠词 the 后作名词成分。",
             cn: "雇用委员会上的讨论概要将于本周末之前分发给董事会成员。",
             jp: "採用委員会での話し合い（discussions）の概要は、今週末までに取締役会のメンバーに配布される予定です。"
         }
@@ -395,9 +395,9 @@ const questionsDatabase = [
         options: ["dependent", "dependently", "dependable", "dependence"],
         correct: "dependence",
         explanations: {
-            guide: "代词所有格 their 后面需要表示所有物的名词，所以 dependence（依存）是正确答案，作为及物动词 reduce（减少）的宾语发挥作用。",
+            guide: "所有格后填名词；dependence on 表示对……的依赖。",
             family: "dependent (adj.依靠的；n.被扶养人) | dependently (adv.依赖地) | dependable (adj.可信赖的) | dependence (n.依存)。",
-            details: "dependent 是形容词“依靠的”或名词“被扶养人”，名词和句子意思不符。dependently “依赖地”是副词。dependable “可信赖的”是形容词。",
+            details: "空格前是所有格 their，后面接 on，空格又是 reduce 的宾语，所以需要名词 dependence。dependent 作名词时表示被扶养人，与能源语境不合；dependable 是形容词、dependently 是副词，都不能放在 their 后作宾语。",
             cn: "帮助人们减少对于不可再生能源依赖性的最佳方法，就是教导消费者太阳能的潜力。",
             jp: "人々が再生不可能なエネルギー源への依存（dependence）を減らすのを助ける最善の方法は、太陽エネルギーの可能性について消費者を教育することです。"
         }
@@ -411,9 +411,9 @@ const questionsDatabase = [
         options: ["suit", "suitable", "suitably", "suitability"],
         correct: "suitable",
         explanations: {
-            guide: "空格处需要作为前面 be 动词原形 be 的补语的形容词或名词。和 that 从句的主语 the materials（材料）是对等关系，且使句子意思通顺的是形容词 suitable（合适的）。",
+            guide: "be 动词后作表语常用形容词；be suitable for 表示适合。",
             family: "suit (v.符合；n.西服) | suitable (adj.合适的) | suitably (adv.恰当地) | suitability (n.合适性)。",
-            details: "名词 suitability “合适性”与句子意思不符。suit 是动词“符合”或名词“西服”。suitably “恰当地”是副词。在 important 和 necessary 之类表示“重要性或必要性”等的形容词后面的 that 从句中要使用动词原形（这里是 be），这点要注意。这是第 2 章“动词问题”的出题要点。",
+            details: "空格在 be 与 for 之间，说明 materials 的性质并与 for 搭配，所以需要形容词 suitable。suitability 是名词，与主语 materials 不构成对等关系；suit 是动词/名词、suitably 是副词，都不能作此处的表语。注释：important 后的 that 从句中用动词原形 be，这是动词题的出题要点。",
             cn: "建筑物中使用的材料需要适应这片区域的气候，这点非常重要。",
             jp: "建物に使用される材料が、その地域の気候に適している（suitable）ことが重要です。"
         }
@@ -427,9 +427,9 @@ const questionsDatabase = [
         options: ["comfortable", "comforted", "comfortably", "comfort"],
         correct: "comfort",
         explanations: {
-            guide: "空格前的所有格 passengers'（乘客们的）后面需要名词，所以 comfort（舒适）是正确答案，作为介词 for 的宾语发挥作用。",
+            guide: "所有格后填名词；comfort 表示舒适。",
             family: "comfortable (adj.舒服的) | comforted (v-ed过去式/过去分词，安慰) | comfortably (adv.舒适地) | comfort (n.舒适)。",
-            details: "comfortable “舒服的”是形容词（-ble）。comforted 是动词 comfort（安慰）的过去式和过去分词（-ed）。comfortably “舒适地”是副词（-ly）。",
+            details: "空格前是所有格 passengers'，空格又是介词 for 的宾语，所以需要名词 comfort。comfortable 是形容词、comfortably 是副词、comforted 是过去式/过去分词，都不能放在所有格后作名词。诀窍：-ble 多为形容词、-ly 多为副词、-ed 多为过去式/过去分词。",
             cn: "乘客们头顶上的隔层里有毯子和枕头以保证他们旅途中的舒适。",
             jp: "飛行中の乗客の快適さ（comfort）のために、頭上の荷物入れに毛布と枕が用意されています。"
         }

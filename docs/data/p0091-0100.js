@@ -117,15 +117,15 @@ const questionsDatabase = [
         id: 1,
         target: "broad",
         category: "練習",
-        stem: "The store sells a ________ variety of snacks.",
-        options: ["broaden", "breadth", "broad", "broadly"],
-        correct: "broad",
+        stem: "Reading newspapers every day will ________ your knowledge of business and help you understand changes in the market.",
+        options: ["broad", "breadth", "broaden", "broadly"],
+        correct: "broaden",
         explanations: {
-            guide: "冠词 a 与名词 variety 之间的空格应填修饰名词的形容词，所以 broad（各种各样的）是正确答案。a broad variety of X 意为“许多种类的 X”。",
-            family: "broaden (v.拓宽) | breadth (n.宽度) | broad (adj.宽阔的/广泛的) | broadly (adv.总体上)。",
-            details: "breadth 是名词，broaden 是动词，broadly 是副词，都不能在冠词与名词之间修饰名词 variety。",
-            cn: "这家店出售各种各样的零食。",
-            jp: "その店では幅広い（broad）種類のスナックを販売しています。"
+            guide: "will 后接动词原形，宾语是 your knowledge，选 broaden（拓宽）。",
+            family: "broad (adj.宽阔的/广泛的) | breadth (n.宽度) | broaden (v.拓宽) | broadly (adv.总体上)。",
+            details: "will ________ your knowledge 中 will 后缺谓语原形；名词、形容词和副词都不能在 will 后带宾语作谓语。broaden one's knowledge 是常见搭配。",
+            cn: "每天读报纸会拓宽你的商业知识，并帮助你理解市场变化。",
+            jp: "毎日新聞を読むことで、ビジネスの知識を広げ（broaden）、市場の変化を理解するのに役立ちます。"
         }
     },
     // [0092]
@@ -133,15 +133,15 @@ const questionsDatabase = [
         id: 2,
         target: "necessity",
         category: "練習",
-        stem: "We bought ________ like rice and soap.",
-        options: ["necessities", "necessarily", "necessitate", "necessary"],
-        correct: "necessities",
+        stem: "It is ________ to book in advance during the holiday season because hotels in the area fill up quickly.",
+        options: ["necessary", "necessarily", "necessitate", "necessities"],
+        correct: "necessary",
         explanations: {
-            guide: "空格处需要作为动词 bought 宾语的名词，所以 necessities（必需品）是正确答案。",
-            family: "necessities (n.复数，必需品) | necessarily (adv.必定) | necessitate (v.使必要) | necessary (adj.必要的)。",
-            details: "necessitate 是动词，necessary 是形容词，necessarily 是副词，都不能作 bought 的宾语。",
-            cn: "我们买了大米和肥皂之类的必需品。",
-            jp: "私たちは米や石鹸のような必需品（necessities）を買いました。"
+            guide: "It is ________ to do... 结构中空格作表语，需要形容词，选 necessary（必要的）。",
+            family: "necessary (adj.必要的) | necessarily (adv.必定) | necessitate (v.使必要) | necessities (n.复数，必需品)。",
+            details: "形式主语 It is 后接表语，再由 to book... 说明具体内容；副词不能作表语，动词和名词复数也不能进入 It is ___ to do 结构。",
+            cn: "假日季有必要提前预订，因为该地区的酒店很快就会订满。",
+            jp: "その地域のホテルはすぐに満室になるため、休暇シーズンには事前に予約することが必要（necessary）です。"
         }
     },
     // [0093]
@@ -149,15 +149,15 @@ const questionsDatabase = [
         id: 3,
         target: "perfect",
         category: "練習",
-        stem: "She gave a ________ answer.",
+        stem: "Although the hotel is small, it is the ________ place for travelers who want to stay near the station without spending too much.",
         options: ["perfection", "perfectly", "perfect", "perfects"],
         correct: "perfect",
         explanations: {
-            guide: "“冠词 + 空格 + 名词”的空格处应填修饰名词 answer 的形容词 perfect（完美的）。",
+            guide: "the 与名词 place 之间需要形容词，选 perfect（理想的）。",
             family: "perfection (n.完美) | perfectly (adv.完美地) | perfect (adj.完美的) | perfects (v.第三人称单数，使完美)。",
-            details: "perfectly 是副词，perfects 是动词的第三人称单数现在时，perfection 是名词，都不能修饰名词 answer。",
-            cn: "她给出了一个完美的回答。",
-            jp: "彼女は完璧な（perfect）答えをしました。"
+            details: "the ________ place for travelers 中 place 是中心名词，空格作定语；副词、名词和动词第三人称单数都不能修饰名词。",
+            cn: "虽然这家酒店很小，但对于想住在车站附近又不想花太多钱的旅客来说，它是理想的住处。",
+            jp: "そのホテルは小さいですが、あまりお金をかけずに駅の近くに泊まりたい旅行者にとって完璧な（perfect）場所です。"
         }
     },
     // [0094]
@@ -165,15 +165,15 @@ const questionsDatabase = [
         id: 4,
         target: "decision",
         category: "練習",
-        stem: "The hiring ________ were made yesterday.",
+        stem: "After discussing the budget for two hours, the committee ________ to delay the project until next spring.",
         options: ["decisions", "to decide", "deciding", "decided"],
-        correct: "decisions",
+        correct: "decided",
         explanations: {
-            guide: "空格处缺少作为主语的名词，且谓语为复数形式 were made，所以选择 decisions（决定）。",
+            guide: "主语 committee 后缺谓语，后面接 to delay，需要过去式动词，选 decided（决定）。",
             family: "decisions (n.复数，决定) | to decide (不定式，决定) | deciding (v-ing/动名词，决定) | decided (v-ed过去式/过去分词)。",
-            details: "动名词 deciding 作主语时视为单数，与复数谓语 were 不一致，且句意不符。decided 是过去式/过去分词，to decide 是不定式，都不能在此作主语。",
-            cn: "雇用决定是昨天做出的。",
-            jp: "採用の決定（decisions）は昨日下されました。"
+            details: "After discussing... 是状语，主句 the committee ________ to delay... 缺谓语；名词复数、不定式和动名词都不能作主句谓语，只有过去式 decided 与 decide to do 搭配成立。",
+            cn: "在讨论了两个小时预算后，委员会决定将项目推迟到明年春天。",
+            jp: "2時間予算について議論した後、委員会はプロジェクトを来春まで延期することを決定しました（decided）。"
         }
     },
     // [0095]
@@ -181,15 +181,15 @@ const questionsDatabase = [
         id: 5,
         target: "directly",
         category: "練習",
-        stem: "You can buy tickets ________ from our office.",
-        options: ["directing", "directly", "direction", "directed"],
-        correct: "directly",
+        stem: "The manager ________ the team to check all figures again before sending the report to the client.",
+        options: ["directed", "directly", "direction", "directing"],
+        correct: "directed",
         explanations: {
-            guide: "排除空格后句子成立，空格处应填修饰动词 buy 的副词 directly（直接地）。",
-            family: "directing (v-ing/动名词，使朝向) | directly (adv.直接地) | direction (n.指示/方向) | directed (v-ed过去式/过去分词)。",
-            details: "direction 是名词，directing 是现在分词和动名词，directed 是过去式和过去分词，都不能在此修饰动词 buy。",
-            cn: "你可以直接从我们的办公室买票。",
-            jp: "チケットは当事務所から直接（directly）購入できます。"
+            guide: "主语 manager 后缺谓语，后接宾语 the team 和不定式，选 directed（指示）。",
+            family: "directed (v-ed过去式/过去分词) | directly (adv.直接地) | direction (n.指示/方向) | directing (v-ing/动名词，使朝向)。",
+            details: "The manager ________ the team to check... 是 direct somebody to do 结构，需要过去式作谓语；副词、名词和现在分词都不能在此作主句谓语。",
+            cn: "经理指示团队在把报告发给客户前再次检查所有数字。",
+            jp: "マネージャーは、報告書を顧客に送る前にすべての数字を再確認するようチームに指示しました（directed）。"
         }
     },
     // [0096]
@@ -197,15 +197,15 @@ const questionsDatabase = [
         id: 6,
         target: "brief",
         category: "練習",
-        stem: "Please write a ________ report.",
+        stem: "Before the meeting begins, the manager will give a ________ explanation of the changes so that everyone understands them.",
         options: ["briefest", "briefed", "brief", "briefly"],
         correct: "brief",
         explanations: {
-            guide: "冠词 a 与名词 report 之间需要修饰名词的形容词，所以 brief（简短的）是正确答案。",
+            guide: "a 与名词 explanation 之间需要形容词，选 brief（简短的）。",
             family: "briefest (adj.最高级，最简短的) | briefed (v-ed过去式/过去分词，向……介绍情况) | brief (adj.简短的) | briefly (adv.简洁地)。",
-            details: "briefed 是动词 brief 的过去式/过去分词，填入后句意不通。最高级 briefest 前的冠词是 the 不是 a。briefly 是副词，不能修饰名词。",
-            cn: "请写一份简短的报告。",
-            jp: "短い（brief）レポートを書いてください。"
+            details: "give a ________ explanation of... 中 explanation 是宾语中心词，空格作定语；副词不能修饰名词，最高级前应用 the 而非 a，过去分词与 explanation 的语义关系也不成立。",
+            cn: "会议开始前，经理将简要说明这些变化，以便所有人都能理解。",
+            jp: "会議が始まる前に、マネージャーは全員が理解できるよう、変更について簡潔な（brief）説明をします。"
         }
     },
     // [0097]
@@ -213,15 +213,15 @@ const questionsDatabase = [
         id: 7,
         target: "preventable",
         category: "練習",
-        stem: "Most mistakes are ________.",
-        options: ["prevent", "prevention", "preventing", "preventable"],
-        correct: "preventable",
+        stem: "Regular checks can ________ most errors before they affect customers who use the service every day.",
+        options: ["preventable", "prevention", "preventing", "prevent"],
+        correct: "prevent",
         explanations: {
-            guide: "空格处需要 be 动词 are 的补语。能使句意通顺的是形容词 preventable（可预防的、可以避免的）。",
-            family: "prevent (v.防止) | prevention (n.防止) | preventing (v-ing/动名词，防止) | preventable (adj.可预防的)。",
-            details: "名词 prevention（防止）和主语 mistakes 不构成对等关系。prevent 是动词。preventing 是现在分词和动名词，填入后就成了防止错误的一方，句意不通。",
-            cn: "大多数错误都是可以避免的。",
-            jp: "ほとんどのミスは防げる（preventable）ものです。"
+            guide: "can 后接动词原形，宾语是 most errors，选 prevent（防止）。",
+            family: "preventable (adj.可预防的) | prevention (n.防止) | preventing (v-ing/动名词，防止) | prevent (v.防止)。",
+            details: "Regular checks can ________ most errors 中 can 后缺谓语原形；名词、动名词和形容词都不能跟在情态动词后带宾语。",
+            cn: "定期检查可以在大多数错误影响每天使用该服务的客户之前防止它们发生。",
+            jp: "定期的なチェックにより、ほとんどのエラーが毎日サービスを利用する顧客に影響する前に防ぐ（prevent）ことができます。"
         }
     },
     // [0098]
@@ -229,15 +229,15 @@ const questionsDatabase = [
         id: 8,
         target: "qualification",
         category: "練習",
-        stem: "She has good ________ for the job.",
+        stem: "Only ________ applicants will be invited to an interview, so please check the requirements carefully before applying.",
         options: ["qualifier", "qualified", "qualify", "qualifications"],
-        correct: "qualifications",
+        correct: "qualified",
         explanations: {
-            guide: "形容词 good 后面需要名词作 has 的宾语，所以 qualifications（资格、资历）是正确答案。",
+            guide: "空格修饰名词 applicants，表示具备资格，需要形容词，选 qualified（合格的）。",
             family: "qualifier (n.预选赛) | qualified (adj.胜任的) | qualify (v.具有资格) | qualifications (n.复数，资格)。",
-            details: "qualify 是动词，qualified 是形容词。qualifier 也是名词，但意为“预选赛”，和句意不符。",
-            cn: "她具备胜任这份工作的良好资历。",
-            jp: "彼女はその仕事に適した十分な資格（qualifications）を持っています。"
+            details: "Only ________ applicants will be invited... 中 applicants 是主语中心词，空格作定语；动词和名词不能修饰 applicants，qualifications 作定语也不合习惯，只有 qualified 表示“符合资格的申请人”。",
+            cn: "只有合格的申请人才会被邀请参加面试，因此申请前请仔细查看要求。",
+            jp: "資格のある（qualified）応募者だけが面接に招かれるため、応募前に要件をよく確認してください。"
         }
     },
     // [0099]
@@ -245,15 +245,15 @@ const questionsDatabase = [
         id: 9,
         target: "considerably",
         category: "練習",
-        stem: "Sales grew ________ last year.",
-        options: ["considerably", "considerate", "consider", "considerable"],
-        correct: "considerably",
+        stem: "The company spent a ________ amount of money on training last year to help employees learn new skills.",
+        options: ["considerable", "considerate", "consider", "considerably"],
+        correct: "considerable",
         explanations: {
-            guide: "排除空格后句子依然成立，空格处应填修饰动词 grew 的副词 considerably（相当地、大幅地）。",
-            family: "considerably (adv.相当地) | considerate (adj.体贴的) | consider (v.考虑) | considerable (adj.相当大的)。",
-            details: "consider 是动词，considerate（体贴的）和 considerable（相当大的）都是形容词，不能修饰动词 grew。",
-            cn: "去年销售额大幅增长。",
-            jp: "昨年、売上は大幅に（considerably）伸びました。"
+            guide: "a 与名词 amount 之间需要形容词，且 a considerable amount of 是固定搭配，选 considerable（相当大的）。",
+            family: "considerable (adj.相当大的) | considerate (adj.体贴的) | consider (v.考虑) | considerably (adv.相当地)。",
+            details: "spent a ________ amount of money 中 amount 是中心名词，空格作定语；副词和动词不能修饰名词，表示“体贴的”形容词与 amount 语义不搭。",
+            cn: "该公司去年在培训上花了相当大一笔钱，以帮助员工学习新技能。",
+            jp: "その会社は、従業員が新しいスキルを学べるよう、昨年研修にかなりの（considerable）金額を費やしました。"
         }
     },
     // [0100]
@@ -261,15 +261,15 @@ const questionsDatabase = [
         id: 10,
         target: "vacant",
         category: "練習",
-        stem: "The room has been ________ since Monday.",
+        stem: "There is a ________ in the sales department, and applications will be accepted until the end of the month.",
         options: ["vacating", "vacant", "vacantly", "vacancy"],
-        correct: "vacant",
+        correct: "vacancy",
         explanations: {
-            guide: "空格处如果填形容词 vacant（空的），就可作为 be 动词 been 的补语发挥作用，句意也通顺。",
+            guide: "a 后需要可数名词单数，且 there is 结构表示存在，选 vacancy（空缺）。",
             family: "vacating (v-ing/动名词，腾出) | vacant (adj.空的) | vacantly (adv.空白地) | vacancy (n.空缺)。",
-            details: "名词 vacancy（空缺）和主语不构成对等关系，而且是可数名词，需要冠词。vacating 若看作及物动词 vacate（腾出）的现在分词，则需要宾语。vacantly 是副词。",
-            cn: "这个房间从星期一起就一直空着。",
-            jp: "その部屋は月曜日から空いて（vacant）います。"
+            details: "There is a ________ in the department 中 a 后缺名词中心词；形容词和副词不能作存在句的主语，动名词也不能跟在 a 后表示一个职位空缺。",
+            cn: "销售部有一个空缺，申请将受理至本月底。",
+            jp: "営業部に空き（vacancy）があり、応募は今月末まで受け付けられます。"
         }
     },
 
@@ -283,9 +283,9 @@ const questionsDatabase = [
         options: ["broad", "breadth", "broaden", "broadly"],
         correct: "broad",
         explanations: {
-            guide: "冠词和名词之间的空格应填修饰名词的形容词，所以 broad（宽阔的）是正确答案。a broad variety of X（许多种类的 X）是 TOEIC L&R 中的高频表达。将 broad 换成 wide，a wide variety of X 也是相同的意思。在 TOEIC L&R 的世界中，不知道为什么总有很多品类丰富的店铺，所以这两者都是高频表达。",
+            guide: "冠词与名词之间填形容词，a broad variety of X 意为“许多种类的 X”，选 broad。",
             family: "broad (adj.宽阔的/广泛的) | breadth (n.宽度) | broaden (v.拓宽) | broadly (adv.总体上)。",
-            details: "breadth “宽度”是名词。broaden “拓宽”是动词。broadly “总体上”是副词。",
+            details: "A ________ variety of amenities... 中 variety 是主语中心词，空格作定语；名词、动词和副词都不能修饰 variety。a wide variety of X 与此同义，都是高频表达。",
             cn: "新开的奥克里奇酒店提供各种各样的生活设施和服务。",
             jp: "新しくオープンしたオークリッジホテルでは、幅広い（broad）種類の設備とサービスが提供されています。"
         }
@@ -299,9 +299,9 @@ const questionsDatabase = [
         options: ["necessitate", "necessary", "necessarily", "necessities"],
         correct: "necessities",
         explanations: {
-            guide: "空格处需要作为空格前现在分词 buying 宾语的名词，所以 necessities（必需品）是正确答案。when 之后是 when (they are) buying 这一“主语 + be 动词”被省略的形式。",
+            guide: "现在分词 buying 后需要名词作宾语，选 necessities（必需品）。",
             family: "necessitate (v.使必要) | necessary (adj.必要的) | necessarily (adv.必定) | necessities (n.复数，必需品)。",
-            details: "necessitate “使必要”是动词。necessary “必要的”是形容词。necessarily “必定”是副词。",
+            details: "when buying ________ like milk... 中 buying 缺宾语，like 后列举的都是物品，空格必须是名词；动词、形容词和副词都不能作 buying 的宾语。when 后省略了 they are。",
             cn: "当购买必需品，如牛奶、药品、尿布时，消费者更倾向于国产品牌。",
             jp: "牛乳、薬、おむつなどの必需品（necessities）を買うとき、消費者は国産ブランドを好む傾向があります。"
         }
@@ -315,9 +315,9 @@ const questionsDatabase = [
         options: ["perfect", "perfectly", "perfects", "perfection"],
         correct: "perfect",
         explanations: {
-            guide: "“冠词 + 空格 + 名词”的空格处应填修饰名词 arrangements 的形容词 perfect（完美的）。",
+            guide: "冠词与名词之间填形容词修饰 arrangements，选 perfect（完美的）。",
             family: "perfect (adj.完美的) | perfectly (adv.完美地) | perfects (v.第三人称单数，使完美) | perfection (n.完美)。",
-            details: "perfectly “完美地”是副词。perfects 是动词 perfect（使完美）的第三人称单数现在时。perfection “完美”是名词。",
+            details: "provides the ________ arrangements for any occasion 中 arrangements 是宾语中心词，空格作定语；副词、名词和动词第三人称单数都不能修饰名词。",
             cn: "晴山花店为各种场合提供完美的布置，包括周年纪念日、毕业典礼、婚庆。",
             jp: "晴山フラワーズは、記念日、卒業式、結婚式など、あらゆる場面に完璧な（perfect）アレンジメントを提供します。"
         }
@@ -331,9 +331,9 @@ const questionsDatabase = [
         options: ["deciding", "decisions", "decided", "to decide"],
         correct: "decisions",
         explanations: {
-            guide: "在“雇用的空格”这一结构中，现在分词 Hiring 后面缺少作为主语的名词，所以选择 decisions（决定）。",
+            guide: "Hiring 后缺主语中心词，需要名词，hiring decisions 意为“雇用决定”，选 decisions。",
             family: "deciding (v-ing/动名词，决定) | decisions (n.复数，决定) | decided (v-ed过去式/过去分词) | to decide (不定式，决定)。",
-            details: "deciding 是动词 decide（决定）的现在分词和动名词，动名词不是发挥形容词作用的分词，且现在分词要用副词修饰，所以不合适，另外和句子意思也不符。decided 是动词的过去式和过去分词。to decide 是不定式。",
+            details: "Hiring ________ will be announced... 中 Hiring 作定语修饰空格，空格作主语；动名词 deciding 不能被另一个动名词直接修饰且语义不合，过去式和不定式也不能作主语中心词。",
             cn: "新董事会成员的雇用决定将在今天下午的会议上宣布。",
             jp: "新しい取締役の採用決定（decisions）は、今日午後の会議で発表されます。"
         }
@@ -347,9 +347,9 @@ const questionsDatabase = [
         options: ["direction", "directing", "directed", "directly"],
         correct: "directly",
         explanations: {
-            guide: "主语 may be purchased 这一被动语态的句子成立，所以加在完整句子中修饰动词部分的副词 directly（直接地）是正确答案。副词紧跟在被动语态后面的题型也是经常出现的。",
+            guide: "句子结构完整时，空格常填副词修饰动词部分，选 directly（直接地）。",
             family: "direction (n.指示/方向) | directing (v-ing/动名词，使朝向) | directed (v-ed过去式/过去分词) | directly (adv.直接地)。",
-            details: "direction “指示”是名词。directing 是动词 direct（使朝向）的现在分词和动名词，directed 是过去式和过去分词。",
+            details: "may be purchased ________ from the photographers 中被动谓语已完整，空格说明购买方式，只能用副词；名词和分词形式都不能修饰 purchased。副词紧跟被动语态是高频位置。",
             cn: "通过下方提供的链接，就可以直接从摄影家那里购买我们网站上展出的摄影作品。",
             jp: "当ウェブサイトに掲載されている写真は、以下のリンクを使って写真家から直接（directly）購入できます。"
         }
@@ -363,9 +363,9 @@ const questionsDatabase = [
         options: ["brief", "briefed", "briefest", "briefly"],
         correct: "brief",
         explanations: {
-            guide: "冠词和名词之间需要修饰名词 survey（调查）的形容词，所以 brief（简短的）是正确答案。",
+            guide: "冠词与名词之间填形容词修饰 survey，选 brief（简短的）。",
             family: "brief (adj.简短的) | briefed (v-ed过去式/过去分词，向……介绍情况) | briefest (adj.最高级，最简短的) | briefly (adv.简洁地)。",
-            details: "briefed 是动词 brief（向……介绍情况）的过去式和过去分词。如果填过去分词，就成了“传达信息的调查”，意思不通。briefest 最高级前的冠词是 the 不是 a。briefly “简洁地”是副词。",
+            details: "complete a ________ survey 中 survey 是宾语中心词，空格作定语；副词不能修饰名词，最高级前应用 the 而非 a，过去分词 briefed 与 survey 构成“被介绍情况的调查”语义不通。",
             cn: "出席者需要在培训计划开始和结束时完成一项简短的问卷调查。",
             jp: "参加者は、研修プログラムの開始時と終了時に短い（brief）アンケートに回答するよう求められます。"
         }
@@ -379,9 +379,9 @@ const questionsDatabase = [
         options: ["preventable", "prevent", "preventing", "prevention"],
         correct: "preventable",
         explanations: {
-            guide: "空格处需要 be 动词 are 的补语。在可作补语的形容词 preventable 和名词 prevention 中，能使句子意思通顺的是 preventable（可预防的）。",
+            guide: "be 动词后作表语时，在形容词与名词之间结合主语判断，选 preventable（可预防的）。",
             family: "preventable (adj.可预防的) | prevent (v.防止) | preventing (v-ing/动名词，防止) | prevention (n.防止)。",
-            details: "prevention “防止”和主语的“错误”不构成对等关系。prevent “防止”是动词。preventing 是现在分词和动名词。如果将现在分词填入空格，就成了防止错误的一方，句意不通。",
+            details: "most clerical errors are ________ 中空格作表语；名词 prevention 与 errors 不构成对等关系，动词原形不能作表语，现在分词 preventing 会使 errors 变成“防止错误的一方”，语义反转。",
             cn: "汉密尔顿先生指出大多数笔误都是可以避免的，而且推荐了一个解决这些问题的检查系统。",
             jp: "ハミルトン氏は、ほとんどの事務的なミスは防げる（preventable）と指摘し、問題を解決するためのチェック体制を提案しました。"
         }
@@ -395,9 +395,9 @@ const questionsDatabase = [
         options: ["qualify", "qualified", "qualifications", "qualifier"],
         correct: "qualifications",
         explanations: {
-            guide: "“所有格 + 空格”的空格处需要作为所有物的名词，所以 qualifications（资格）是正确答案。",
+            guide: "所有格后填名词作所有物，qualifications 表示“资格、资历”，选 qualifications。",
             family: "qualify (v.具有资格) | qualified (adj.胜任的) | qualifications (n.复数，资格) | qualifier (n.预选赛)。",
-            details: "qualify “具有资格”为动词，qualify for X（有 X 的资格）是重要表达。qualified “胜任的”是高频形容词。qualifier “预选赛”也是名词，但和句意不符。",
+            details: "add to your ________ 中 your 后缺宾语中心词，必须是名词；动词和形容词不能跟在所有格后作宾语，另一个名词 qualifier 指预选赛，与课程提升资历的语境不符。qualify for X 是重要表达。",
             cn: "Urbandale 城市学院提供几门可以帮你拓宽职业可能性和资历的管理课程。",
             jp: "アーバンデール・シティ・カレッジでは、就職の見通しを改善し、資格（qualifications）を高める経営学の講座をいくつか提供しています。"
         }
@@ -411,9 +411,9 @@ const questionsDatabase = [
         options: ["consider", "considerate", "considerable", "considerably"],
         correct: "considerably",
         explanations: {
-            guide: "排除空格，主语 has expanded in the last few years 这句话依然成立，所以空格处应填修饰现在完成时动词部分 has expanded（扩大了）的副词 considerably（相当大地）。",
+            guide: "句子完整时空格填副词修饰动词部分，has expanded considerably 表示“大幅扩大”，选 considerably。",
             family: "consider (v.考虑) | considerate (adj.体贴的) | considerable (adj.相当大的) | considerably (adv.相当地)。",
-            details: "consider “考虑”是动词。considerate “体贴的”和 considerable “相当大的”是形容词。",
+            details: "has expanded ________ in the last few years 中谓语已完整，空格说明扩大的程度；动词和形容词都不能修饰 has expanded。注意 considerate（体贴的）与 considerable（相当大的）不要混淆。",
             cn: "多亏了制造商的认真努力，在过去几年里可回收材料的使用大量增加。",
             jp: "メーカーの真摯な努力のおかげで、過去数年間でリサイクル可能な材料の使用は大幅に（considerably）拡大しました。"
         }
@@ -427,9 +427,9 @@ const questionsDatabase = [
         options: ["vacant", "vacating", "vacancy", "vacantly"],
         correct: "vacant",
         explanations: {
-            guide: "空格处如果填形容词 vacant（空的），就可作为 be 动词 been 的补语发挥作用，句意也通顺。",
+            guide: "be 动词后作表语表示状态，选形容词 vacant（空的）。",
             family: "vacant (adj.空的) | vacating (v-ing/动名词，腾出) | vacancy (n.空缺) | vacantly (adv.空白地)。",
-            details: "vacancy “（工作或房间的）空缺”和主语不构成对等关系，而且是可数名词，需要冠词。vacating 如果看作及物动词 vacate（腾出）的现在分词的话，则需要宾语。vacantly “空白地”是副词。",
+            details: "old location has been ________ since... 中空格作表语说明地点状态；名词 vacancy 与 location 不构成对等关系且可数名词需冠词，vacating 作及物动词的现在分词需要宾语，副词不能作表语。",
             cn: "自从去年 2 月搬到了谢尔曼大街 1630 号之后，托雷斯家具店的老地址就空了。",
             jp: "トーレス家具店の旧店舗は、昨年2月にシャーマン通り1630番地へ移転して以来、空いて（vacant）います。"
         }

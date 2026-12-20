@@ -117,15 +117,15 @@ const questionsDatabase = [
         id: 1,
         target: "description",
         category: "練習",
-        stem: "Please read the ________ of the product carefully.",
+        stem: "In the report, the manager will ________ how the new system reduced waiting times at the front desk.",
         options: ["describes", "description", "describe", "described"],
-        correct: "description",
+        correct: "describe",
         explanations: {
-            guide: "空格前有冠词 the，后面有介词 of，需要填入名词作 read 的宾语。带名词后缀 -tion 的 description（说明）正确。",
+            guide: "will 后接动词原形；describe how ... 表示说明如何……。",
             family: "describes (v.第三人称单数) | description (n.说明/描述) | describe (v.说明/描述) | described (v-ed过去式/过去分词)。",
-            details: "其余三项均为动词 describe 的不同形式，不能作 read 的宾语。",
-            cn: "请仔细阅读该产品的说明。",
-            jp: "製品の説明（description）をよく読んでください。"
+            details: "主语 the manager 后有 will，后面 how 引导的从句作宾语，空格须是动词原形 describe。describes 是第三人称单数形式、described 是过去式/过去分词，都不能跟在 will 后；description 是名词，不能作谓语。",
+            cn: "在报告中，经理将说明新系统如何减少了前台的等待时间。",
+            jp: "報告書の中で、マネージャーは新しいシステムが受付での待ち時間をどのように減らしたかを説明します（describe）。"
         }
     },
     // [0052]
@@ -133,15 +133,15 @@ const questionsDatabase = [
         id: 2,
         target: "attractive",
         category: "練習",
-        stem: "The hotel offers an ________ price for students.",
-        options: ["attractively", "attraction", "attract", "attractive"],
-        correct: "attractive",
+        stem: "The old castle is the main ________ for tourists who visit the town for the first time.",
+        options: ["attraction", "attractively", "attractive", "attract"],
+        correct: "attraction",
         explanations: {
-            guide: "空格处于冠词 an 与名词 price 之间，需要填入修饰名词的形容词，选 attractive（有吸引力的）。",
-            family: "attractively (adv.有魅力地) | attraction (n.吸引/吸引力) | attract (v.吸引) | attractive (adj.有吸引力的)。",
-            details: "副词 attractively 不能直接修饰名词 price；名词 attraction 与 price 搭配语义不通；动词 attract 不能置于冠词与名词之间。",
-            cn: "这家酒店为学生提供有吸引力的价格。",
-            jp: "そのホテルは学生向けに魅力的な（attractive）価格を提供しています。"
+            guide: "冠词加形容词后需要名词中心词；main attraction 表示主要景点、吸引物。",
+            family: "attraction (n.吸引/吸引力) | attractively (adv.有魅力地) | attractive (adj.有吸引力的) | attract (v.吸引)。",
+            details: "空格前是 the main，后面接 for tourists，空格是 is 后表语的中心词，所以需要名词 attraction。attractive 是形容词，后面缺少被修饰的名词；attract 是动词、attractively 是副词，都不能作表语中心词。",
+            cn: "这座古城堡是首次来到该镇的游客的主要景点。",
+            jp: "その古い城は、初めて町を訪れる観光客にとって主な見どころ（attraction）です。"
         }
     },
     // [0053]
@@ -149,15 +149,15 @@ const questionsDatabase = [
         id: 3,
         target: "national",
         category: "練習",
-        stem: "She won a ________ award last year.",
+        stem: "The new product is now sold ________, in stores from Hokkaido to Okinawa.",
         options: ["nationality", "nation", "national", "nationally"],
-        correct: "national",
+        correct: "nationally",
         explanations: {
-            guide: "空格处于冠词 a 与名词 award 之间，需要填入修饰名词的形容词，选 national（全国性的/国家级的）。",
+            guide: "修饰动词 sold 用副词；nationally 表示在全国范围内。",
             family: "nationality (n.国籍) | nation (n.国家) | national (adj.全国性的/国家级的) | nationally (adv.全国性地)。",
-            details: "名词 nation 与 nationality 不能修饰 award 构成“国家级奖励”的意思；副词 nationally 不能直接修饰名词。",
-            cn: "她去年获得了一项国家级奖励。",
-            jp: "彼女は昨年、国家レベルの（national）賞を受賞しました。"
+            details: "is sold 已构成完整的被动结构，空格后的逗号部分补充销售范围，空格只能修饰 sold，所以需要副词 nationally。national 是形容词，不能修饰动词；nation、nationality 是名词，此处没有名词位置。",
+            cn: "这款新产品现在在全国销售，从北海道到冲绳的商店都有售。",
+            jp: "その新製品は現在、北海道から沖縄までの店舗で全国的に（nationally）販売されています。"
         }
     },
     // [0054]
@@ -165,15 +165,15 @@ const questionsDatabase = [
         id: 4,
         target: "enthusiastically",
         category: "練習",
-        stem: "The staff ________ welcomed the new manager.",
+        stem: "The students were ________ about the new science program and asked many questions after class.",
         options: ["enthusiasm", "enthusiastically", "enthuse", "enthusiastic"],
-        correct: "enthusiastically",
+        correct: "enthusiastic",
         explanations: {
-            guide: "主谓结构 The staff welcomed 已完整，在主语与动词之间需要填入副词修饰动词 welcomed，选 enthusiastically（热情地）。",
+            guide: "be enthusiastic about 表示对……热心、热衷于……。",
             family: "enthusiasm (n.热情) | enthusiastically (adv.热情地) | enthuse (v.兴奋地说) | enthusiastic (adj.热心的)。",
-            details: "主语和谓语动词之间不可直接插入形容词（enthusiastic）、名词（enthusiasm）或另一个动词（enthuse）。",
-            cn: "员工们热情地欢迎了新经理。",
-            jp: "スタッフは新しいマネージャーを熱心に（enthusiastically）歓迎しました。"
+            details: "空格在 were 与 about 之间作表语，说明 students 的态度，所以需要形容词 enthusiastic。enthusiasm 是名词，与 about 不构成表语搭配；enthuse 是动词、enthusiastically 是副词，都不能作表语。",
+            cn: "学生们对新的科学课程很热心，课后问了许多问题。",
+            jp: "生徒たちは新しい理科プログラムに熱心で（enthusiastic）、授業後に多くの質問をしました。"
         }
     },
     // [0055]
@@ -181,15 +181,15 @@ const questionsDatabase = [
         id: 5,
         target: "excess",
         category: "練習",
-        stem: "The cost was in ________ of 100 dollars.",
+        stem: "The repair bill came to an amount in ________ of what the company had originally budgeted for the project.",
         options: ["excessively", "excessive", "excess", "exceed"],
         correct: "excess",
         explanations: {
-            guide: "空格处于介词 in 与介词 of 之间，需要填入名词。固定表达 in excess of X 意为“超过 X”，选 excess。",
+            guide: "in excess of 是固定表达，表示超过；两个介词之间填名词。",
             family: "excessively (adv.过量地) | excessive (adj.过量的) | excess (n.过量/超过) | exceed (v.超过)。",
-            details: "形容词 excessive 和副词 excessively 不能作介词 in 的宾语；动词 exceed 也不能置于 in 与 of 之间。",
-            cn: "费用超过了 100 美元。",
-            jp: "費用は100ドルを超えていました（in excess of）。"
+            details: "空格在 in 与 of 之间，须作介词 in 的宾语，所以需要名词 excess，构成 in excess of what ...。excessive 是形容词、excessively 是副词、exceed 是动词，都不能作介词宾语。",
+            cn: "维修账单的金额超过了公司最初为该项目预算的金额。",
+            jp: "修理費の請求額は、会社が当初そのプロジェクトに予算していた額を超えていました（in excess of）。"
         }
     },
     // [0056]
@@ -197,15 +197,15 @@ const questionsDatabase = [
         id: 6,
         target: "repeatedly",
         category: "練習",
-        stem: "He has ________ asked for help.",
-        options: ["repeated", "repeats", "repeat", "repeatedly"],
-        correct: "repeatedly",
+        stem: "Please ________ your name and phone number slowly so that I can write them down correctly.",
+        options: ["repeatedly", "repeats", "repeated", "repeat"],
+        correct: "repeat",
         explanations: {
-            guide: "句子为现在完成时 has asked，结构已完整，在 has 与过去分词 asked 之间需要填入副词修饰动词，选 repeatedly（反复地）。",
-            family: "repeated (v-ed过去式/过去分词) | repeats (v.第三人称单数) | repeat (v.重复) | repeatedly (adv.反复地)。",
-            details: "repeat 与 repeats 为动词形式，repeated 为过去式/过去分词，均不能插入 has 与 asked 之间作修饰语。",
-            cn: "他反复请求帮助。",
-            jp: "彼は繰り返し（repeatedly）助けを求めました。"
+            guide: "Please 后面的祈使句用动词原形。",
+            family: "repeatedly (adv.反复地) | repeats (v.第三人称单数) | repeated (v-ed过去式/过去分词) | repeat (v.重复)。",
+            details: "Please 后缺少谓语，后面又有宾语 your name and phone number，所以需要动词原形 repeat。repeats 是第三人称单数形式、repeated 是过去式/过去分词，都不用于祈使句；repeatedly 是副词，不能作谓语。",
+            cn: "请慢慢重复您的姓名和电话号码，以便我能正确记录下来。",
+            jp: "正しく書き留められるよう、名前と電話番号をゆっくり繰り返してください（repeat）。"
         }
     },
     // [0057]
@@ -213,15 +213,15 @@ const questionsDatabase = [
         id: 7,
         target: "subscription",
         category: "練習",
-        stem: "I bought a ________ to a sports magazine.",
+        stem: "If you ________ to our newsletter today, you will receive a discount coupon by email tomorrow.",
         options: ["subscribing", "subscribe", "subscribed", "subscription"],
-        correct: "subscription",
+        correct: "subscribe",
         explanations: {
-            guide: "空格前有冠词 a，需要填入名词作 bought 的宾语。带名词后缀 -tion 的 subscription（订阅）正确。",
+            guide: "主语 you 后需要动词原形；subscribe to 表示订阅。",
             family: "subscribing (v-ing/动名词，订阅) | subscribe (v.订阅) | subscribed (v-ed过去式/过去分词) | subscription (n.订阅)。",
-            details: "subscribe 为动词原形，subscribed 为过去式/过去分词，均不能作宾语。动名词 subscribing 前通常不加冠词 a。",
-            cn: "我订阅了一本体育杂志。",
-            jp: "私はスポーツ雑誌の定期購読（subscription）を購入しました。"
+            details: "If you 后缺少谓语，后面接 to our newsletter，所以需要动词 subscribe 构成 subscribe to。subscription 是名词，不能作谓语；subscribed、subscribing 是过去式/过去分词与现在分词，没有 be 动词配合时不能在 you 后作谓语。",
+            cn: "如果您今天订阅我们的通讯，明天将通过电子邮件收到一张折扣券。",
+            jp: "今日ニュースレターを購読（subscribe）すると、明日メールで割引クーポンが届きます。"
         }
     },
     // [0058]
@@ -229,15 +229,15 @@ const questionsDatabase = [
         id: 8,
         target: "direction",
         category: "練習",
-        stem: "The team worked under the ________ of Ms. Lee.",
+        stem: "Under the ________ of the new manager, the team finished the project two weeks ahead of schedule.",
         options: ["direct", "directed", "directly", "direction"],
         correct: "direction",
         explanations: {
-            guide: "空格处于冠词 the 与介词 of 之间，需要填入名词。固定表达 under the direction of X 意为“在 X 的领导下”，选 direction。",
+            guide: "under the direction of 是固定表达，表示在……的领导下；冠词与介词之间填名词。",
             family: "direct (adj.直接的; v.指示/瞄准) | directed (v-ed过去式/过去分词) | directly (adv.直接地) | direction (n.指示/领导; 方向)。",
-            details: "direct 可作形容词或动词，directed 为过去式/过去分词，directly 为副词，均不能置于 the 与 of 之间作名词。",
-            cn: "该团队在李女士的领导下工作。",
-            jp: "そのチームはリー氏の指導（direction）のもとで働きました。"
+            details: "空格在 the 与 of 之间，是介词 under 的宾语中心词，所以需要名词 direction。direct 是形容词/动词、directed 是过去式/过去分词、directly 是副词，都不能放在 the 与 of 之间作中心词。",
+            cn: "在新经理的领导下，该团队提前两周完成了项目。",
+            jp: "新しいマネージャーの指導（direction）のもとで、チームは予定より2週間早くプロジェクトを終えました。"
         }
     },
     // [0059]
@@ -245,15 +245,15 @@ const questionsDatabase = [
         id: 9,
         target: "reservation",
         category: "練習",
-        stem: "Please make ________ for dinner tonight.",
+        stem: "The seats near the window are ________ for customers who made a booking in advance.",
         options: ["reserved", "reservations", "reserve", "reserves"],
-        correct: "reservations",
+        correct: "reserved",
         explanations: {
-            guide: "空格处需要作及物动词 make 的宾语的名词。表示“预约”的 reservations 正确，make reservations 为常见搭配。",
+            guide: "be reserved for 表示为……预留、保留。",
             family: "reserved (v-ed过去式/过去分词) | reservations (n.复数，预约) | reserve (v.预约/保留; n.储备) | reserves (v.第三人称单数; n.复数，储备)。",
-            details: "reserve 作名词意为“储备”，与晚餐搭配语义不符；reserves 与 reserved 为动词形式，不能作 make 的宾语。",
-            cn: "请为今晚的晚餐预约。",
-            jp: "今夜の夕食の予約（reservations）をお願いします。"
+            details: "空格在 are 与 for 之间作表语，说明 seats 的状态，所以需要过去分词 reserved。reservations 是名词，作表语与句意不合；reserve、reserves 是动词形式，不能跟在 are 后作表语。",
+            cn: "靠窗的座位是为提前预订的顾客预留的。",
+            jp: "窓際の席は、事前に予約した客のために確保されています（reserved）。"
         }
     },
     // [0060]
@@ -261,15 +261,15 @@ const questionsDatabase = [
         id: 10,
         target: "emphasis",
         category: "練習",
-        stem: "Our school puts an ________ on reading.",
-        options: ["emphasized", "emphasis", "emphasize", "emphasizes"],
-        correct: "emphasis",
+        stem: "In his speech, the president will ________ the importance of training new employees carefully.",
+        options: ["emphasis", "emphasizes", "emphasized", "emphasize"],
+        correct: "emphasize",
         explanations: {
-            guide: "空格处于冠词 an 与介词 on 之间，需要填入名词。固定表达 put an emphasis on X 意为“重视 X”，选 emphasis。",
-            family: "emphasized (v-ed过去式/过去分词) | emphasis (n.强调/重点) | emphasize (v.强调) | emphasizes (v.第三人称单数)。",
-            details: "其余三项均为动词 emphasize 的不同形式，不能置于 an 与 on 之间作名词。",
-            cn: "我们学校重视阅读。",
-            jp: "私たちの学校は読書に重点（emphasis）を置いています。"
+            guide: "will 后接动词原形；emphasize the importance of ... 表示强调……的重要性。",
+            family: "emphasis (n.强调/重点) | emphasizes (v.第三人称单数) | emphasized (v-ed过去式/过去分词) | emphasize (v.强调)。",
+            details: "will 后缺少谓语，后面又有宾语 the importance，所以需要动词原形 emphasize。emphasizes 是第三人称单数形式、emphasized 是过去式/过去分词，都不能跟在 will 后；emphasis 是名词，不能作谓语。",
+            cn: "总统在演讲中将强调认真培训新员工的重要性。",
+            jp: "大統領は演説で、新入社員を丁寧に研修することの重要性を強調します（emphasize）。"
         }
     },
 
@@ -283,9 +283,9 @@ const questionsDatabase = [
         options: ["describe", "describes", "described", "description"],
         correct: "description",
         explanations: {
-            guide: "空格前的谓语动词 view（看）的后面是 the written（被写的），仅凭这一点可判断缺少宾语。作为宾语的是名词，所以选择词尾有 -tion 的 description（说明）。",
+            guide: "冠词加形容词后填名词作宾语；-tion 结尾是典型的名词标识。",
             family: "describe (v.说明/描述) | describes (v.第三人称单数) | described (v-ed过去式/过去分词) | description (n.说明/描述)。",
-            details: "describe “说明”是动词。describes 是其第三人称单数现在时。described 是过去式和过去分词。",
+            details: "view 后面是 the written，后面又接 of the product，缺少宾语中心词，所以需要名词 description。describe、describes、described 都是动词形式，不能放在 the written 后作宾语中心词。",
             cn: "在咨询企业代表问题之前，请先阅读网上写的产品说明。",
             jp: "担当者に質問する前に、オンラインに掲載されている製品の説明（description）をご覧ください。"
         }
@@ -299,9 +299,9 @@ const questionsDatabase = [
         options: ["attract", "attractive", "attractively", "attraction"],
         correct: "attractive",
         explanations: {
-            guide: "“冠词 ________ 名词”的空格中应填修饰名词的形容词，所以 attractive（有魅力的）是正确答案。紧跟其后的名词 package 指“津贴和医疗保险等，由公司提供给员工的整套东西”。",
+            guide: "冠词与名词之间填形容词，修饰后面的名词。",
             family: "attract (v.吸引) | attractive (adj.有吸引力的/有魅力的) | attractively (adv.有魅力地) | attraction (n.吸引)。",
-            details: "attract “吸引”是动词。attractively “有魅力地”是副词。attraction “吸引”是名词。",
+            details: "空格在 the 与名词 package 之间，须修饰 package，所以需要形容词 attractive。attract 是动词、attractively 是副词，都不能修饰名词；attraction 是名词，与 package 叠加不合句意。注释：package 在此指公司提供给员工的整套福利待遇。",
             cn: "Lucky 公司因其提供给员工的吸引人的福利待遇，经常受到最有前途的求职者的青睐。",
             jp: "ラッキー社は従業員に提供する魅力的な（attractive）待遇のため、最も有望な応募者からしばしば関心を集めています。"
         }
@@ -315,9 +315,9 @@ const questionsDatabase = [
         options: ["nation", "national", "nationality", "nationally"],
         correct: "national",
         explanations: {
-            guide: "冠词和名词中间的空格应该填修饰紧跟其后的名词 award（奖励）的形容词 national（全国性的）。a national award（国家性奖励）作为动词 received（接受）的宾语发挥作用。",
+            guide: "冠词与名词之间填形容词；a national award 表示国家级奖励。",
             family: "nation (n.国家) | national (adj.全国性的/国家级的) | nationality (n.国籍) | nationally (adv.全国性地)。",
-            details: "nation “国家”是名词。nationality “国籍”是名词。nationally “全国性地”是副词。",
+            details: "空格在 a 与名词 award 之间，整体作 received 的宾语，空格须修饰 award，所以需要形容词 national。nation、nationality 是名词，不能作定语构成“国家级奖励”；nationally 是副词，不能修饰名词。",
             cn: "韦斯特切斯特爱乐乐团因其 3 年前的教育项目而获得了一项国家级奖励。",
             jp: "ウェストチェスター・フィルハーモニックは、3年前の教育プログラムにより国家レベルの（national）賞を受賞しました。"
         }
@@ -331,9 +331,9 @@ const questionsDatabase = [
         options: ["enthusiastically", "enthusiastic", "enthusiasm", "enthuse"],
         correct: "enthusiastically",
         explanations: {
-            guide: "在 City employees endorsed 中间修饰紧跟其后谓语动词的是副词 enthusiastically（热心地）。这种 SV 之间空格处填副词的题型经常出现在词性问题中。",
+            guide: "主语与谓语之间常填副词，修饰后面的谓语动词。",
             family: "enthusiastically (adv.热情地/热心地) | enthusiastic (adj.热心的) | enthusiasm (n.热情) | enthuse (v.兴奋地说)。",
-            details: "enthusiastic “热心的”是形容词。enthusiasm “热情”是名词。enthuse “兴奋地说”是动词。",
+            details: "City employees 是主语、endorsed 是谓语、the new benefits plan 是宾语，句子已完整，空格在主谓之间只能修饰 endorsed，所以需要副词 enthusiastically。enthusiastic 是形容词、enthusiasm 是名词、enthuse 是动词，插入主谓之间都会破坏句子结构。",
             cn: "市政府雇员们热情地支持市健康部门发起的新福利计划。",
             jp: "市の職員は、市の保健局が提案した新しい福利厚生プランを熱心に（enthusiastically）支持しました。"
         }
@@ -347,9 +347,9 @@ const questionsDatabase = [
         options: ["excessive", "excess", "excessively", "exceed"],
         correct: "excess",
         explanations: {
-            guide: "“介词 ________ 介词”的空格中应填名词 excess（过量）。in excess of X 是“超过 X”的意思。",
+            guide: "两个介词之间填名词；in excess of 表示超过。",
             family: "excessive (adj.过量的) | excess (n.过量/超过) | excessively (adv.过量地) | exceed (v.超过)。",
-            details: "excessive “过量的”是形容词。excessively “过量地”是副词。exceed “超过”是动词，应该像 exceed expectations（超出预期）这样使用。",
+            details: "空格在 in 与 of 之间，须作介词 in 的宾语，所以需要名词 excess。excessive 是形容词、excessively 是副词，都不能作介词宾语；exceed 是动词，须像 exceed expectations 那样直接接宾语，不能放在 in 与 of 之间。",
             cn: "据估计，Coyote 石油去年的纯利润超过了 10 亿美元。",
             jp: "コヨーテ・オイルの昨年の純利益は10億ドルを超えていた（in excess of）と推定されています。"
         }
@@ -363,9 +363,9 @@ const questionsDatabase = [
         options: ["repeat", "repeated", "repeatedly", "repeats"],
         correct: "repeatedly",
         explanations: {
-            guide: "排除空格，has requested information 这一现在完成时的句子依然成立，因此空格处应填修饰语。修饰前后谓语动词的是副词 repeatedly（重复地）。",
+            guide: "现在完成时 has 与过去分词之间常填副词，修饰谓语。",
             family: "repeat (v.重复) | repeated (v-ed过去式/过去分词) | repeatedly (adv.反复地/重复地) | repeats (v.第三人称单数)。",
-            details: "repeat “重复”是动词。repeated 是其过去式和过去分词。repeats 是第三人称单数现在时。",
+            details: "has requested information 已构成完整的现在完成时结构，空格在 has 与 requested 之间，只能修饰 requested，所以需要副词 repeatedly。repeat、repeated、repeats 都是动词形式，填入会破坏完成时结构。",
             cn: "交通部门反复询问后得到了贝克尔先生更新过的地址信息。",
             jp: "運輸局はベッカー氏の更新された住所に関する情報を繰り返し（repeatedly）求めました。"
         }
@@ -379,9 +379,9 @@ const questionsDatabase = [
         options: ["subscription", "subscribe", "subscribed", "subscribing"],
         correct: "subscription",
         explanations: {
-            guide: "空格部分是“冠词 + 形容词 ________”结构，缺少动词 get 的宾语。作为宾语的是名词，所以 subscription（订阅）是正确答案。",
+            guide: "冠词加形容词后填名词作宾语；-tion 结尾多为名词。",
             family: "subscription (n.订阅) | subscribe (v.订阅) | subscribed (v-ed过去式/过去分词) | subscribing (v-ing/动名词，订阅)。",
-            details: "subscribe “订阅”是动词。subscribed 是过去式和过去分词。subscribing 是现在分词和动名词。动名词虽然也可以作为宾语，但是不加 a，而是像 regularly subscribing to X 这样由副词修饰，所以用在空格处不合适。",
+            details: "get a free 后缺少宾语中心词，后面又接 to Surfing Life magazine，所以需要名词 subscription。subscribe、subscribed 是动词形式；subscribing 虽是动名词、也可作宾语，但通常不加 a，而是像 regularly subscribing to X 那样受副词修饰，此处不合。",
             cn: "购买一块我们的冲浪板，可免费订阅《冲浪生活》杂志。",
             jp: "当社のサーフボードを1枚購入すると、『サーフィン・ライフ』誌の無料定期購読（subscription）が得られます。"
         }
@@ -395,9 +395,9 @@ const questionsDatabase = [
         options: ["direct", "direction", "directed", "directly"],
         correct: "direction",
         explanations: {
-            guide: "“冠词 ________ 介词”空格处应填名词，所以 direction（指示）是正确答案。under the direction of X（在 X 的指示下）是重要表达。",
+            guide: "冠词与介词之间填名词；under the direction of 表示在……的指示下。",
             family: "direct (adj.直接的; v.瞄准/指示; adv.直接地) | direction (n.指示/领导; 方向) | directed (v-ed过去式/过去分词) | directly (adv.直接地)。",
-            details: "direct 是形容词“直接的”或动词“瞄准”或副词“直接地”。directed 是动词的过去式和过去分词。directly “直接地”是副词。",
+            details: "空格在 the 与 of 之间，是介词 under 的宾语中心词，所以需要名词 direction。direct 是形容词/动词/副词、directed 是过去式/过去分词、directly 是副词，都不能作此处的中心词。",
             cn: "那家超市连锁店在新首席执行官阿迪蒂亚·库马尔的领导下，度过了非常成功的一年。",
             jp: "そのスーパーマーケット・チェーンは、新しいCEOであるアディティア・クマール氏の指導（direction）のもとで、非常に成功した1年を送りました。"
         }
@@ -411,9 +411,9 @@ const questionsDatabase = [
         options: ["reserve", "reserves", "reserved", "reservations"],
         correct: "reservations",
         explanations: {
-            guide: "空格处需要空格前及物动词 make 的宾语。作为宾语的是名词，所以 reservations（预约）是正确答案。",
+            guide: "及物动词后填名词作宾语；make reservations 表示预约。",
             family: "reserve (v.预约; n.储备) | reserves (v.第三人称单数; n.复数，储备) | reserved (v-ed过去式/过去分词) | reservations (n.复数，预约)。",
-            details: "reserve 是动词“预约”或名词“储备”，名词可作宾语，但是与句子意思不符。reserves 是动词第三人称单数现在时或名词的复数形式。reserved 是动词的过去式和过去分词。",
+            details: "make 后缺少宾语，且空格与 payments 并列，所以需要名词 reservations。reserve、reserves 作名词时表示储备，与音乐会座位的语境不合；reserved 是过去式/过去分词，不能作宾语。",
             cn: "那场音乐会不保证有座位，除非你提前预约和支付。",
             jp: "事前に予約（reservations）と支払いをしない限り、コンサートの座席は保証されません。"
         }
@@ -427,9 +427,9 @@ const questionsDatabase = [
         options: ["emphasize", "emphasized", "emphasis", "emphasizes"],
         correct: "emphasis",
         explanations: {
-            guide: "“冠词 ________ 介词”的空格中应填名词，所以 emphasis（强调）是正确答案。put [place] an emphasis on X（重视 X，将重点置于 X 上）是重要表达。",
+            guide: "冠词与介词之间填名词；put an emphasis on 表示重视、将重点放在……上。",
             family: "emphasize (v.强调) | emphasized (v-ed过去式/过去分词) | emphasis (n.强调/重点) | emphasizes (v.第三人称单数)。",
-            details: "emphasize “强调”是动词。emphasized 是其过去式和过去分词。emphasizes 是动词的第三人称单数现在时。",
+            details: "空格在 an 与 on 之间，是 putting 的宾语中心词，所以需要名词 emphasis。emphasize、emphasized、emphasizes 都是动词形式，不能放在冠词 an 后作名词成分。",
             cn: "新销售经理一直将重点放在吸引新顾客上，而不仅仅是售卖更多的数量。",
             jp: "新しい営業マネージャーは、単に販売量を増やすことよりも、新規顧客の獲得に重点（emphasis）を置いてきました。"
         }

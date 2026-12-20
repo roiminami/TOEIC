@@ -328,7 +328,7 @@
                     </h3>
                     <div class="text-xs text-[#57524A] leading-[1.85] space-y-0.5">
                         <p>・カードを押すと対訳・派生語と発音。＋で単語帳へ登録。</p>
-                        <p>・演習は段階制。解き終えると次へ（OFFでランダム）。</p>
+                        <p>・演習は段階制（段階内はランダム）。解き終えると次へ（OFFで全問ランダム）。</p>
                     </div>
                 </div>
 
@@ -368,7 +368,7 @@
                 <button type="button" id="order-mode-toggle-btn" onclick="toggleOrderMode()"
                         class="word-click-toggle-btn is-on shrink-0 inline-flex items-center gap-1 px-3 h-10 sm:h-9 rounded-full border border-[#E1DCCF] bg-[#F6F3EC] text-[11px] font-medium text-[#57524A] transition-colors cursor-pointer whitespace-nowrap"
                         aria-pressed="true"
-                        title="ON: 段階ごとに進み、すべて解き終えると次へ／OFF: ランダム出題">
+                        title="ON: 段階ごとに進み（段階内はランダム）、すべて解き終えると次へ／OFF: 全問ランダム出題">
                     <i data-lucide="trending-up" class="w-3 h-3"></i>
                     <span id="order-mode-toggle-label">段階的にレベルアップ ON</span>
                 </button>
@@ -438,7 +438,7 @@
                         </div>
                         <h4 class="font-mincho text-sm font-bold text-[#57524A] tracking-[0.06em]">回答後に表示</h4>
                         <p class="text-[11px] text-[#8B8478] max-w-[240px] leading-[1.85]">
-                            正答・語族・中日対訳
+                            正答・選択肢・中日対訳
                         </p>
                     </div>
 
@@ -458,11 +458,12 @@
                         </div>
 
                         <div class="space-y-1.5">
-                            <h4 class="font-mincho text-xs font-bold text-[#9A6B2F] tracking-[0.1em]">語族</h4>
+                            <h4 class="font-mincho text-xs font-bold text-[#9A6B2F] tracking-[0.1em]">選択肢</h4>
                             <p id="ana-family" class="text-[13px] text-[#57524A] leading-[1.95] break-words">--</p>
                         </div>
 
                         <div class="space-y-1.5">
+                            <h4 class="font-mincho text-xs font-bold text-[#9A6B2F] tracking-[0.1em]">判定</h4>
                             <div id="ana-details" class="text-[13px] text-[#45413A] leading-[1.95] bg-[#F6F3EC] p-4 rounded-xl border border-[#E1DCCF] break-words">--</div>
                         </div>
 
@@ -1055,6 +1056,13 @@
          * 後段に回答済みデータがあればその段階まで解放済みとして扱う。
          * 段階を解き終えても、段階完了表示の「次カテゴリへ進む」ボタンを
          * 押すまで次段階の問題は表示しない。
+         * 段階内の出題順はランダム。ただし再読み込み・途中再開で
+         * 進捗やページャーが壊れないよう、単元＋カテゴリごとの
+         * シードを toeic_stage_order_<unit> に保存し、その周回が
+         * 終わるまで同じ順序を保つ。リセット時と、完了後の
+         * 新しい周回開始時にシードを作り直して新しい順序にする。
+         * toeic_ 接頭辞のためクラウド同期の対象になる（マージは
+         * toeic_stage_unlocked_<unit> と同じ未知キー扱いでローカル優先）。
          * ========================================================= */
         let stageUnlocked = 0;
         try {
@@ -1064,23 +1072,117 @@
         // 段階完了表示中はその段階index、通常時は null（次段階の問題は未表示）
         let stageCompletionView = null;
 
+        /* 段階内のランダム順序: { v:1, fresh:bool, seeds:{カテゴリ:シード} }
+         * fresh は「この周回でまだ1問も回答していない」印。完了後に
+         * 回答データが消えた状態で再訪したとき、新しい周回として
+         * シードを作り直す判定に使う（回答開始後は fresh=false）。 */
+        let stageOrderCache = null;
+        function stageOrderStorageKey() {
+            return 'toeic_stage_order_' + getUnitKey();
+        }
+        function loadStageOrderRecord() {
+            if (stageOrderCache) return stageOrderCache;
+            let record = null;
+            try {
+                const parsed = JSON.parse(safeStorageGet(stageOrderStorageKey()) || 'null');
+                if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+                    && parsed.seeds && typeof parsed.seeds === 'object'
+                    && !Array.isArray(parsed.seeds)) {
+                    record = {
+                        v: 1,
+                        fresh: parsed.fresh !== false,
+                        seeds: { ...parsed.seeds }
+                    };
+                }
+            } catch (e) { record = null; }
+            stageOrderCache = record || { v: 1, fresh: true, seeds: {} };
+            return stageOrderCache;
+        }
+        function saveStageOrderRecord() {
+            if (stageOrderCache) {
+                safeStorageSet(stageOrderStorageKey(), JSON.stringify(stageOrderCache));
+            }
+        }
+        function stageOrderSeed(category) {
+            const record = loadStageOrderRecord();
+            if (!record.seeds[category]) {
+                record.seeds[category] = Date.now().toString(36) + '-'
+                    + Math.floor(Math.random() * 0xFFFFFFFF).toString(36);
+                saveStageOrderRecord();
+            }
+            return record.seeds[category];
+        }
+        function resetStageOrder() {
+            stageOrderCache = { v: 1, fresh: true, seeds: {} };
+            saveStageOrderRecord();
+        }
+        function markStageOrderStarted() {
+            const record = loadStageOrderRecord();
+            if (record.fresh) {
+                record.fresh = false;
+                saveStageOrderRecord();
+            }
+        }
+        // 回答データ復元直後に呼ぶ。完了記録があり回答が空で、
+        // 前周回で回答済み（fresh=false）なら新しい周回として順序を作り直す。
+        // 回答が残っていれば同じ周回の継続として順序を保つ。
+        function prepareStageOrderForCycle() {
+            const record = loadStageOrderRecord();
+            if (Object.keys(answeredList).length > 0) {
+                markStageOrderStarted();
+            } else if (!record.fresh && hasCompletedUnitBefore()) {
+                resetStageOrder();
+            }
+        }
+        // 段階内の問題を保存シードでランダム順にする（同じ周回では常に同じ順序）。
+        // 問題ごとの決定的ランクで並べるため、絞り込みで部分集合が
+        // 渡されても全体の順序の部分列になり、順序が食い違わない。
+        function orderStageQuestions(category, questions) {
+            if (questions.length <= 1) return [...questions];
+            const seed = stageOrderSeed(category);
+            // FNVハッシュのままでは似たID同士のランクが相関して
+            // ほぼ逆順のような偏りが出るため、最終混合（avalanche）をかける
+            const rankOf = q => {
+                let h = seededHash(
+                    getUnitKey() + '|stage-order|' + category + '|' + seed + '|' + q.id);
+                h ^= h >>> 16;
+                h = Math.imul(h, 0x7feb352d);
+                h ^= h >>> 15;
+                h = Math.imul(h, 0x846ca68b);
+                h ^= h >>> 16;
+                return h >>> 0;
+            };
+            return [...questions].sort((a, b) => {
+                const diff = rankOf(a) - rankOf(b);
+                return diff !== 0 ? diff : compareQuestionId(a, b);
+            });
+        }
+
         function compareQuestionId(a, b) {
             const na = Number(a && a.id), nb = Number(b && b.id);
             if (Number.isFinite(na) && Number.isFinite(nb) && na !== nb) return na - nb;
             return String(a && a.id).localeCompare(String(b && b.id));
         }
-        function buildStages(source) {
+        // shuffleWithin=true で段階内を保存シードのランダム順にする。
+        // 誤答再挑戦だけは従来どおりカテゴリ順・ID順のまま。
+        function buildStages(source, shuffleWithin) {
             const list = Array.isArray(source) ? source : [];
             const order = getCategoryList();
             const present = [...new Set(list.map(getNormalizedCategory))];
             const cats = order.filter(c => present.includes(c));
             present.forEach(c => { if (!cats.includes(c)) cats.push(c); });
             return cats
-                .map(cat => list.filter(q => getNormalizedCategory(q) === cat).sort(compareQuestionId))
+                .map(cat => {
+                    const qs = list.filter(q => getNormalizedCategory(q) === cat);
+                    return shuffleWithin === false
+                        ? qs.sort(compareQuestionId)
+                        : orderStageQuestions(cat, qs);
+                })
                 .filter(qs => qs.length > 0);
         }
         function progressiveOrder(source) {
-            return buildStages(source).reduce((acc, stage) => acc.concat(stage), []);
+            return buildStages(source, !isMistakeOnlySession)
+                .reduce((acc, stage) => acc.concat(stage), []);
         }
         function stageGateActive() {
             return orderMode === 'progressive' && !isMistakeOnlySession
@@ -1606,6 +1708,8 @@
             initVocabTabs();
             initTTSVoices();
             initDifficultyFilter();
+            // 完了後の新しい周回なら段階内順序を作り直し、途中再開なら保つ
+            prepareStageOrderForCycle();
             shuffleCurrentQuestions();
             // 途中離脱からの再開時は、回答済みを掘り返さず最初の未回答へ位置づける
             const resumeIdx = findFirstActionableIndex(currentQuestions);
@@ -1631,6 +1735,19 @@
             updateWordbookBadge();
             renderWordbookList();
             renderMistakesList();
+            // 同期で段階内順序のシードが届いたら取り込む。選択中・誤答再挑戦中・
+            // 段階完了表示中は現在の画面を壊さず、次回の出題構築から反映する。
+            // それ以外は現在の問題を保ったまま順序だけ組み直す。
+            stageOrderCache = null;
+            if (orderMode === 'progressive' && !isMistakeOnlySession
+                && !selectedOption && stageCompletionView === null
+                && currentQuestions.length > 0) {
+                const currentId = currentQuestions[currentIndex]
+                    ? currentQuestions[currentIndex].id : null;
+                shuffleCurrentQuestions();
+                const restored = currentQuestions.findIndex(q => q.id === currentId);
+                if (restored >= 0) currentIndex = restored;
+            }
             try {
                 const parsedRaw = JSON.parse(safeStorageGet('toeic_answered_list_' + getUnitKey()) || '{}');
                 if (parsedRaw && typeof parsedRaw === 'object' && !Array.isArray(parsedRaw)) {
@@ -1666,7 +1783,7 @@
                     q.shuffledOptions = shuffleList(q.options || []);
                 });
             } else {
-                // 既定: 段階制（カテゴリ順の決定的な並びで再開時も安定）
+                // 既定: 段階制（カテゴリ順・段階内は保存シードのランダム順で再開時も安定）
                 currentQuestions = progressiveOrder(source);
                 const unitKey = window.unitParam || 'g1-10';
                 currentQuestions.forEach(q => {
@@ -2230,6 +2347,8 @@
             const unit = getUnitKey();
             const isCorrect = (selectedOption === q.correct);
             answeredList[q.id] = { chosen: selectedOption, isCorrect: isCorrect, ts: Date.now() };
+            // この周回が始まった印（完了後の再訪で順序を作り直す判定用）
+            markStageOrderStarted();
             clearTombstone('ans', `${unit}:${q.id}`);
             mistakeRetryPendingIds.delete(q.id);
 
@@ -2347,7 +2466,7 @@
             document.getElementById('analysis-placeholder').classList.add('hidden');
             document.getElementById('analysis-content').classList.remove('hidden');
             document.getElementById('ana-correct-opt').textContent = String(q.correct || '').toUpperCase();
-            document.getElementById('ana-type').textContent = `語彙：${q.target || '-'}`;
+            document.getElementById('ana-type').textContent = `対象語彙：${q.target || '-'}`;
             document.getElementById('ana-guide').innerHTML = exp.guide || '-';
             document.getElementById('ana-family').innerHTML = exp.family || '-';
             document.getElementById('ana-details').innerHTML = exp.details || '-';
@@ -2892,6 +3011,8 @@
                     stageUnlocked = 0;
                     stageCompletionView = null;
                     persistStageUnlocked();
+                    // リセット時は段階内順序も新しいランダム順にする
+                    resetStageOrder();
                     safeStorageRemove(favoritesKey);
                     safeStorageRemove('toeic_answered_list_' + unit);
 
