@@ -118,11 +118,11 @@ const questionsDatabase = [
         target: "memorable",
         category: "練習",
         stem: "The movie was exciting and ________.",
-        options: ["memory", "memorable", "memorize", "memorably"],
+        options: ["memorable", "memorably", "memorize", "memory"],
         correct: "memorable",
         explanations: {
             guide: "连词 and 连接平行结构，前面的 exciting 是形容词，空格处也应填形容词，选 memorable（难忘的）。",
-            family: "memory (n.记忆) | memorable (adj.难忘的) | memorize (v.记住) | memorably (adv.令人难忘地)。",
+            family: "memorable (adj.难忘的) | memorably (adv.令人难忘地) | memorize (v.记住) | memory (n.记忆)。",
             details: "memory 是名词，memorize 是动词，memorably 是副词，都不能与形容词 exciting 并列作表语。",
             cn: "这部电影既振奋人心又令人难忘。",
             jp: "その映画はわくわくして、記憶に残る（memorable）ものでした。"
@@ -134,11 +134,11 @@ const questionsDatabase = [
         target: "ease",
         category: "練習",
         stem: "This bag is popular for its size, color, and ________ of use.",
-        options: ["easy", "easily", "ease", "easier"],
+        options: ["easily", "ease", "easier", "easy"],
         correct: "ease",
         explanations: {
             guide: "and 连接 X, Y, and Z 平行结构，size 和 color 都是名词，空格处也应填名词，选 ease（简单、便捷），ease of use 意为“使用便捷度”。",
-            family: "easy (adj.简单的) | easily (adv.简单地) | ease (n.简单/容易) | easier (adj.比较级，更简单的)。",
+            family: "easily (adv.简单地) | ease (n.简单/容易) | easier (adj.比较级，更简单的) | easy (adj.简单的)。",
             details: "easy 是形容词，easily 是副词，easier 是形容词比较级，都不能与名词 size、color 并列。",
             cn: "这个包因其尺寸、颜色和使用便捷度而受欢迎。",
             jp: "このバッグは、サイズ、色、使いやすさ（ease of use）で人気があります。"
@@ -150,11 +150,11 @@ const questionsDatabase = [
         target: "predict",
         category: "練習",
         stem: "Experts ________ that prices will rise next year.",
-        options: ["predict", "predicting", "predictable", "prediction"],
+        options: ["predictable", "predict", "prediction", "predicting"],
         correct: "predict",
         explanations: {
             guide: "主语 Experts 后面缺少谓语动词，空格处需要将 that 从句作为宾语的及物动词，选 predict（预测）。",
-            family: "predict (v.预测) | predicting (v-ing/动名词，预测) | predictable (adj.可预测的) | prediction (n.预测)。",
+            family: "predictable (adj.可预测的) | predict (v.预测) | prediction (n.预测) | predicting (v-ing/动名词，预测)。",
             details: "predicting 是现在分词/动名词，不能单独作谓语；predictable 是形容词；prediction 是名词，都不能充当句子的谓语动词。",
             cn: "专家预测，明年物价将上涨。",
             jp: "専門家は、来年価格が上昇すると予測しています（predict）。"
@@ -166,11 +166,11 @@ const questionsDatabase = [
         target: "approve",
         category: "練習",
         stem: "If the manager ________ the plan, we will start tomorrow.",
-        options: ["approves", "approvable", "approval", "approvingly"],
+        options: ["approvingly", "approves", "approvable", "approval"],
         correct: "approves",
         explanations: {
             guide: "If 从句的主语 the manager 后面缺少谓语动词，且主语为第三人称单数，选动词 approves（批准、认可）。",
-            family: "approves (v.第三人称单数，批准) | approvable (adj.可批准的) | approval (n.批准/认可) | approvingly (adv.赞成地)。",
+            family: "approvingly (adv.赞成地) | approves (v.第三人称单数，批准) | approvable (adj.可批准的) | approval (n.批准/认可)。",
             details: "approvable 是形容词，approval 是名词，approvingly 是副词，都不能作 If 从句的谓语动词。注意 approval 虽以 -al 结尾，却是名词。",
             cn: "如果经理批准这个计划，我们明天就开始。",
             jp: "マネージャーがその計画を承認すれば（approves）、明日開始します。"
@@ -182,11 +182,11 @@ const questionsDatabase = [
         target: "surprisingly",
         category: "練習",
         stem: "She received a ________ large number of emails today.",
-        options: ["surprise", "surprised", "surprisingly", "surprises"],
+        options: ["surprised", "surprisingly", "surprises", "surprise"],
         correct: "surprisingly",
         explanations: {
             guide: "空格处需要修饰紧跟其后形容词 large 的副词，选 surprisingly（令人惊讶地），a surprisingly large number 意为“数量惊人”。",
-            family: "surprise (n.惊奇; v.使惊讶) | surprised (adj.感到惊讶的) | surprisingly (adv.令人惊讶地) | surprises (n.复数; v.第三人称单数)。",
+            family: "surprised (adj.感到惊讶的) | surprisingly (adv.令人惊讶地) | surprises (n.复数; v.第三人称单数) | surprise (n.惊奇; v.使惊讶)。",
             details: "surprised 表示人的感受，修饰 number 会变成“惊讶的数字”，意思不通；surprise 和 surprises 也不能修饰形容词 large。",
             cn: "她今天收到了数量惊人的邮件。",
             jp: "彼女は今日、驚くほど（surprisingly）多くのメールを受け取りました。"
@@ -198,11 +198,11 @@ const questionsDatabase = [
         target: "readily",
         category: "練習",
         stem: "The information is ________ available on our Web site.",
-        options: ["ready", "readying", "readily", "readiness"],
+        options: ["readiness", "readying", "ready", "readily"],
         correct: "readily",
         explanations: {
             guide: "空格后面是作 be 动词 is 补语的形容词 available，空格处应填修饰该形容词的副词，选 readily（容易地）。",
-            family: "ready (adj.准备好的; v.准备) | readying (v-ing/动名词，准备) | readily (adv.容易地/迅速地) | readiness (n.准备就绪状态)。",
+            family: "readiness (n.准备就绪状态) | readying (v-ing/动名词，准备) | ready (adj.准备好的; v.准备) | readily (adv.容易地/迅速地)。",
             details: "ready 是形容词或动词，readying 是现在分词/动名词，readiness 是名词，都不能修饰形容词 available。",
             cn: "这些信息可以在我们的网站上很容易地获取。",
             jp: "その情報は、当社のウェブサイトで簡単に（readily）入手できます。"
@@ -214,11 +214,11 @@ const questionsDatabase = [
         target: "replacement",
         category: "練習",
         stem: "We need to find a ________ for our manager.",
-        options: ["replace", "replaced", "replacing", "replacement"],
+        options: ["replacing", "replacement", "replace", "replaced"],
         correct: "replacement",
         explanations: {
             guide: "空格处需要及物动词 find 的宾语，且前面有不定冠词 a，应填名词，选 replacement（替代者）。",
-            family: "replace (v.代替/调换) | replaced (v-ed过去式/过去分词) | replacing (v-ing/动名词，代替) | replacement (n.替代者/更换)。",
+            family: "replacing (v-ing/动名词，代替) | replacement (n.替代者/更换) | replace (v.代替/调换) | replaced (v-ed过去式/过去分词)。",
             details: "replace 是动词，replaced 是过去式/过去分词；动名词 replacing 作宾语时需带自己的宾语，如 replacing our manager，此处后面是介词 for，不合适。",
             cn: "我们需要为经理寻找一位替代者。",
             jp: "マネージャーの後任（replacement）を見つける必要があります。"
@@ -230,11 +230,11 @@ const questionsDatabase = [
         target: "creativity",
         category: "練習",
         stem: "Her work shows a high level of ________.",
-        options: ["create", "creative", "creatively", "creativity"],
+        options: ["create", "creatively", "creativity", "creative"],
         correct: "creativity",
         explanations: {
             guide: "空格处需要介词 of 的宾语，应填名词。带名词后缀 -ty 的 creativity（创造性）是正确答案。",
-            family: "create (v.创造) | creative (adj.创造性的; n.创作者) | creatively (adv.创造性地) | creativity (n.创造力/创造性)。",
+            family: "create (v.创造) | creatively (adv.创造性地) | creativity (n.创造力/创造性) | creative (adj.创造性的; n.创作者)。",
             details: "create 是动词，creatively 是副词；creative 作名词意为“创作者”，与 a high level of 搭配意思不符。",
             cn: "她的工作展现了高水平的创造力。",
             jp: "彼女の仕事は、高いレベルの創造性（creativity）を示しています。"
@@ -246,11 +246,11 @@ const questionsDatabase = [
         target: "improvement",
         category: "練習",
         stem: "We will make ________ to the office next month.",
-        options: ["improve", "improvements", "improves", "improving"],
+        options: ["improving", "improve", "improvements", "improves"],
         correct: "improvements",
         explanations: {
             guide: "空格处需要及物动词 make 的宾语，应填名词，选 improvements（改善），make improvements to ~ 意为“对……加以改进”。",
-            family: "improve (v.改善) | improvements (n.复数，改善/改进) | improves (v.第三人称单数) | improving (v-ing/动名词，改善)。",
+            family: "improving (v-ing/动名词，改善) | improve (v.改善) | improvements (n.复数，改善/改进) | improves (v.第三人称单数)。",
             details: "improve 是动词原形，improves 是第三人称单数现在时；动名词 improving 作宾语时需带自己的宾语，如 improving the office，此处不合适。",
             cn: "我们下个月将对办公室加以改进。",
             jp: "来月、オフィスに改善（improvements）を加える予定です。"
@@ -262,11 +262,11 @@ const questionsDatabase = [
         target: "additional",
         category: "練習",
         stem: "We need an ________ day to finish the work.",
-        options: ["add", "additional", "additionally", "additive"],
+        options: ["additionally", "add", "additional", "additive"],
         correct: "additional",
         explanations: {
             guide: "“冠词 + 空格 + 名词 day”的结构中，空格处应填修饰名词的形容词，选 additional（额外的、追加的）。",
-            family: "add (v.添加) | additional (adj.额外的/追加的) | additionally (adv.除此之外) | additive (n.添加物)。",
+            family: "additionally (adv.除此之外) | add (v.添加) | additional (adj.额外的/追加的) | additive (n.添加物)。",
             details: "add 是动词，additionally 是副词；additive 虽以 -tive 结尾，却是名词“添加物”，不能修饰 day。",
             cn: "我们需要额外一天来完成这项工作。",
             jp: "その仕事を終えるには、追加の（additional）1日が必要です。"

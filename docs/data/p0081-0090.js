@@ -118,11 +118,11 @@ const questionsDatabase = [
         target: "relatively",
         category: "練習",
         stem: "He is ________ unknown in this town.",
-        options: ["relative", "relatively", "relation", "relate"],
+        options: ["relate", "relative", "relatively", "relation"],
         correct: "relatively",
         explanations: {
             guide: "he is unknown 已构成完整的 SVC 结构，空格处需要修饰形容词 unknown 的副词，选 relatively（相对地）。",
-            family: "relative (adj.相对的; n.亲戚) | relatively (adv.相对地) | relation (n.关系) | relate (v.使互相关联)。",
+            family: "relate (v.使互相关联) | relative (adj.相对的; n.亲戚) | relatively (adv.相对地) | relation (n.关系)。",
             details: "形容词 relative 和名词 relation 都不能修饰形容词 unknown；动词 relate 也不能置于 be 动词与形容词之间。",
             cn: "在这个镇上，他相对来说并不出名。",
             jp: "この町では、彼は比較的（relatively）知られていません。"
@@ -134,11 +134,11 @@ const questionsDatabase = [
         target: "latest",
         category: "練習",
         stem: "This is her ________ book.",
-        options: ["late", "lately", "latest", "lateness"],
+        options: ["late", "lately", "lateness", "latest"],
         correct: "latest",
         explanations: {
             guide: "空格后是名词 book，需要填入修饰它的形容词。结合句意表示“最新的书”，选 latest。",
-            family: "late (adj.迟的) | lately (adv.近来) | latest (adj.最新的) | lateness (n.迟到/晚)。",
+            family: "late (adj.迟的) | lately (adv.近来) | lateness (n.迟到/晚) | latest (adj.最新的)。",
             details: "late 意为“迟的”，与 book 搭配语义不通；lately 是副词，lateness 是名词，都不能修饰名词 book。",
             cn: "这是她最新的一本书。",
             jp: "これは彼女の最新の（latest）本です。"
@@ -150,11 +150,11 @@ const questionsDatabase = [
         target: "overwhelmingly",
         category: "練習",
         stem: "Voters ________ approved the new plan.",
-        options: ["overwhelm", "overwhelming", "overwhelmingly", "overwhelmed"],
+        options: ["overwhelm", "overwhelmingly", "overwhelmed", "overwhelming"],
         correct: "overwhelmingly",
         explanations: {
             guide: "主谓结构 Voters approved 已完整，在主语与动词之间需要填入副词修饰动词 approved，选 overwhelmingly（压倒性地）。",
-            family: "overwhelm (v.压倒) | overwhelming (adj.压倒的) | overwhelmingly (adv.压倒性地) | overwhelmed (v-ed过去式/过去分词)。",
+            family: "overwhelm (v.压倒) | overwhelmingly (adv.压倒性地) | overwhelmed (v-ed过去式/过去分词) | overwhelming (adj.压倒的)。",
             details: "主语和谓语动词之间不可直接插入另一个动词（overwhelm、overwhelmed）或形容词（overwhelming）。",
             cn: "选民以压倒性的多数批准了新计划。",
             jp: "有権者は圧倒的に（overwhelmingly）新しい計画を承認しました。"
@@ -166,11 +166,11 @@ const questionsDatabase = [
         target: "submission",
         category: "練習",
         stem: "Each ________ must be sent by Friday.",
-        options: ["submission", "submitted", "submit", "submitting"],
+        options: ["submit", "submission", "submitted", "submitting"],
         correct: "submission",
         explanations: {
             guide: "空格处缺少句子的主语，需要填入名词，选 submission（提交物）。",
-            family: "submission (n.提交物) | submitted (v-ed过去式/过去分词) | submit (v.提交) | submitting (v-ing/动名词，提交)。",
+            family: "submit (v.提交) | submission (n.提交物) | submitted (v-ed过去式/过去分词) | submitting (v-ing/动名词，提交)。",
             details: "submitted 是过去式/过去分词，submit 是动词原形，都不能作主语；submitting 作动名词时因 submit 是及物动词，后面需要带宾语。",
             cn: "每份提交作品都必须在周五前寄出。",
             jp: "各提出物（submission）は金曜日までに送らなければなりません。"
@@ -182,11 +182,11 @@ const questionsDatabase = [
         target: "majority",
         category: "練習",
         stem: "A great ________ of students walk to school.",
-        options: ["major", "majority", "majors", "majoring"],
+        options: ["majoring", "major", "majors", "majority"],
         correct: "majority",
         explanations: {
             guide: "空格处需要作主语的名词，固定表达 a great majority of X 意为“X 的大部分”，选 majority。",
-            family: "major (adj.主要的; n.主修科目; v.主修) | majority (n.大多数) | majors (n.复数; v.第三人称单数) | majoring (v-ing/动名词，主修)。",
+            family: "majoring (v-ing/动名词，主修) | major (adj.主要的; n.主修科目; v.主修) | majors (n.复数; v.第三人称单数) | majority (n.大多数)。",
             details: "major 作名词时意为“主修科目”，与句意不符；majors 和 majoring 也不能构成 a great ___ of 的表达。",
             cn: "大部分学生步行去学校。",
             jp: "学生の大多数（majority）は歩いて学校へ行きます。"
@@ -198,11 +198,11 @@ const questionsDatabase = [
         target: "feasibility",
         category: "練習",
         stem: "We are studying the ________ of the plan.",
-        options: ["feasible", "more feasible", "feasibility", "feasibly"],
+        options: ["more feasible", "feasibility", "feasibly", "feasible"],
         correct: "feasibility",
         explanations: {
             guide: "空格前后是“冠词 the + 空格 + 介词 of”，空格处应填名词，选 feasibility（可行性）。",
-            family: "feasible (adj.可行的) | more feasible (adj.比较级，更可行的) | feasibility (n.可行性) | feasibly (adv.可行地)。",
+            family: "more feasible (adj.比较级，更可行的) | feasibility (n.可行性) | feasibly (adv.可行地) | feasible (adj.可行的)。",
             details: "形容词 feasible、其比较级 more feasible 和副词 feasibly 都不能置于冠词与介词之间作宾语。",
             cn: "我们正在研究这个计划的可行性。",
             jp: "私たちはその計画の実現可能性（feasibility）を検討しています。"
@@ -214,11 +214,11 @@ const questionsDatabase = [
         target: "private",
         category: "練習",
         stem: "Please do not share my ________ details.",
-        options: ["private", "privatize", "privately", "privatization"],
+        options: ["privatization", "privatize", "privately", "private"],
         correct: "private",
         explanations: {
             guide: "空格后是名词 details，需要填入修饰它的形容词，选 private（私人的）。",
-            family: "private (adj.私人的) | privatize (v.使私有化) | privately (adv.个人地) | privatization (n.私有化)。",
+            family: "privatization (n.私有化) | privatize (v.使私有化) | privately (adv.个人地) | private (adj.私人的)。",
             details: "不要只看空格前的所有格 my 就误选名词 privatization，还要确认空格后的名词；动词和副词也不能修饰名词 details。",
             cn: "请不要分享我的个人信息。",
             jp: "私の個人的な（private）情報を共有しないでください。"
@@ -230,11 +230,11 @@ const questionsDatabase = [
         target: "consultation",
         category: "練習",
         stem: "A doctor is available for ________ today.",
-        options: ["consulted", "consultation", "consultant", "to consult"],
+        options: ["consulted", "to consult", "consultation", "consultant"],
         correct: "consultation",
         explanations: {
             guide: "空格处于介词 for 之后，需要填入名词；空格前没有冠词，应选不可数名词 consultation（咨询）。",
-            family: "consulted (v-ed过去式/过去分词) | consultation (n.咨询) | consultant (n.顾问) | to consult (不定式，咨询)。",
+            family: "consulted (v-ed过去式/过去分词) | to consult (不定式，咨询) | consultation (n.咨询) | consultant (n.顾问)。",
             details: "consultant 是可数名词，单数无冠词时不能使用；consulted 是动词形式，to consult 是不定式，都不能紧跟在介词后面。",
             cn: "今天有一位医生可以提供咨询。",
             jp: "今日は医師による相談（consultation）が受けられます。"
@@ -246,11 +246,11 @@ const questionsDatabase = [
         target: "loss",
         category: "練習",
         stem: "The company recorded a big ________ last year.",
-        options: ["lost", "loss", "lose", "losing"],
+        options: ["loss", "lose", "lost", "losing"],
         correct: "loss",
         explanations: {
             guide: "空格部分是 a big ________，缺少动词 recorded 的宾语，需要填入名词，选 loss（损失/亏损）。",
-            family: "lost (v-ed过去式/过去分词，失去) | loss (n.损失/亏损) | lose (v.失去) | losing (v-ing/动名词，失去)。",
+            family: "loss (n.损失/亏损) | lose (v.失去) | lost (v-ed过去式/过去分词，失去) | losing (v-ing/动名词，失去)。",
             details: "lost 和 lose 都是动词形式，不能作宾语；动名词 losing 前不加冠词 a，也不被形容词 big 修饰。",
             cn: "这家公司去年出现了大额亏损。",
             jp: "その会社は昨年、大きな損失（loss）を記録しました。"
@@ -262,11 +262,11 @@ const questionsDatabase = [
         target: "cooperative",
         category: "練習",
         stem: "They started a ________ business together.",
-        options: ["cooperate", "cooperatively", "cooperatives", "cooperative"],
+        options: ["cooperative", "cooperate", "cooperatives", "cooperatively"],
         correct: "cooperative",
         explanations: {
             guide: "空格处于冠词 a 与名词 business 之间，需要填入修饰名词的形容词，选 cooperative（合作的）。",
-            family: "cooperate (v.合作) | cooperatively (adv.合作地) | cooperatives (n.复数，合作社) | cooperative (adj.合作的)。",
+            family: "cooperative (adj.合作的) | cooperate (v.合作) | cooperatives (n.复数，合作社) | cooperatively (adv.合作地)。",
             details: "动词 cooperate、副词 cooperatively 和名词复数 cooperatives 都不能置于冠词与名词之间修饰 business。",
             cn: "他们一起创办了一家合作企业。",
             jp: "彼らは一緒に共同の（cooperative）事業を始めました。"

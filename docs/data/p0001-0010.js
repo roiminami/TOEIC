@@ -118,11 +118,11 @@ const questionsDatabase = [
         target: "donation",
         category: "練習",
         stem: "________ to the local library are always welcome.",
-        options: ["Donate", "Donating", "Donated", "Donations"],
+        options: ["Donations", "Donate", "Donating", "Donated"],
         correct: "Donations",
         explanations: {
             guide: "空格位于句首，后面是谓语动词 are，空格处需要作主语的复数名词，选 Donations（捐赠）。",
-            family: "Donate (v.捐赠) | Donating (v-ing/动名词，捐赠) | Donated (v-ed过去式/过去分词) | Donations (n.复数，捐赠/捐款)。",
+            family: "Donations (n.复数，捐赠/捐款) | Donate (v.捐赠) | Donating (v-ing/动名词，捐赠) | Donated (v-ed过去式/过去分词)。",
             details: "Donate 为动词原形，Donated 为过去式/过去分词，均不能作主语。动名词 Donating 作主语时视为单数，与复数谓语 are 不一致。",
             cn: "对当地图书馆的捐赠总是受欢迎的。",
             jp: "地元の図書館への寄付（Donations）はいつでも歓迎されます。"
@@ -134,11 +134,11 @@ const questionsDatabase = [
         target: "extensive",
         category: "練習",
         stem: "The team did an ________ study of the market.",
-        options: ["extend", "extensive", "extensively", "extension"],
+        options: ["extend", "extensively", "extensive", "extension"],
         correct: "extensive",
         explanations: {
             guide: "空格处于冠词 an 与名词 study 之间，需要填入修饰名词的形容词，选 extensive（详细的/全面的）。",
-            family: "extend (v.延伸/扩大) | extensive (adj.广泛的/详细的) | extensively (adv.广泛地) | extension (n.延伸/延期)。",
+            family: "extend (v.延伸/扩大) | extensively (adv.广泛地) | extensive (adj.广泛的/详细的) | extension (n.延伸/延期)。",
             details: "副词 extensively 不能直接修饰名词 study；名词 extension 与 study 搭配语义不通；动词 extend 不能置于冠词与名词之间。",
             cn: "该团队对市场做了一项全面的研究。",
             jp: "そのチームは市場について詳細な（extensive）調査を行いました。"
@@ -150,11 +150,11 @@ const questionsDatabase = [
         target: "agreeable",
         category: "練習",
         stem: "Our stay at the seaside hotel was very ________.",
-        options: ["agreeable", "agree", "agreement", "agreeably"],
+        options: ["agreement", "agreeable", "agreeably", "agree"],
         correct: "agreeable",
         explanations: {
             guide: "“be 动词 + very + 空格”结构需要形容词作表语/补语。带形容词后缀 -able 的 agreeable（舒适的、愉快的）为正确答案。",
-            family: "agreeable (adj.舒适的/惬意的) | agree (v.同意) | agreement (n.协议/同意) | agreeably (adv.惬意地/愉快地)。",
+            family: "agreement (n.协议/同意) | agreeable (adj.舒适的/惬意的) | agreeably (adv.惬意地/愉快地) | agree (v.同意)。",
             details: "副词 very 修饰形容词，不能修饰名词 agreement，也不能接动词 agree；副词 agreeably 不能直接作系动词 was 的表语。",
             cn: "我们在海边酒店的住宿非常愉快。",
             jp: "海辺のホテルでの滞在はとても快適（agreeable）でした。"
@@ -166,11 +166,11 @@ const questionsDatabase = [
         target: "entry",
         category: "練習",
         stem: "________ for the art contest are displayed in the main hall.",
-        options: ["Enter", "Entered", "Entering", "Entries"],
+        options: ["Entries", "Entering", "Entered", "Enter"],
         correct: "Entries",
         explanations: {
             guide: "句中谓语为复数形式 are displayed，空格处需要复数名词作主语，选表示“参赛作品”的 Entries。",
-            family: "Enter (v.进入/报名) | Entered (v-ed过去式/过去分词) | Entering (v-ing/动名词，进入) | Entries (n.复数，参赛作品/条目)。",
+            family: "Entries (n.复数，参赛作品/条目) | Entering (v-ing/动名词，进入) | Entered (v-ed过去式/过去分词) | Enter (v.进入/报名)。",
             details: "Enter 为动词原形，Entered 为过去式/过去分词，均不能作主语。动名词 Entering 作主语时谓语需用单数，且“进入被展示”语义不通。",
             cn: "艺术比赛的参赛作品在大厅展出。",
             jp: "アートコンテストの応募作品（Entries）はメインホールに展示されています。"
@@ -182,11 +182,11 @@ const questionsDatabase = [
         target: "legislation",
         category: "練習",
         stem: "The city council passed new ________ to improve public safety.",
-        options: ["legislation", "legislate", "legislated", "legislates"],
+        options: ["legislate", "legislates", "legislated", "legislation"],
         correct: "legislation",
         explanations: {
             guide: "空格前有及物动词 passed 和形容词 new，需要填入名词作宾语。带名词后缀 -tion 的 legislation（法规）正确。",
-            family: "legislation (n.法规/法律) | legislate (v.立法/制定法律) | legislated (v-ed过去式/过去分词) | legislates (v.第三人称单数)。",
+            family: "legislate (v.立法/制定法律) | legislates (v.第三人称单数) | legislated (v-ed过去式/过去分词) | legislation (n.法规/法律)。",
             details: "形容词 new 后面必须接名词。其余三项均为动词的不同形式，不能作 passed 的宾语。",
             cn: "市议会通过了改善公共安全的新法规。",
             jp: "市議会は公共の安全を改善するための新しい法律（legislation）を可決しました。"
@@ -198,11 +198,11 @@ const questionsDatabase = [
         target: "open",
         category: "練習",
         stem: "The new coffee shop ________ yesterday morning at 8:00.",
-        options: ["opening", "to open", "opener", "opened"],
+        options: ["opened", "opener", "to open", "opening"],
         correct: "opened",
         explanations: {
             guide: "主语为 The new coffee shop，句子缺少谓语动词；句尾有过去时间状语 yesterday morning，故选动词过去式 opened。",
-            family: "opening (n.开幕/职位空缺; adj.开场的) | to open (不定式，打开/开始) | opener (n.开罐器/开场者) | opened (v-ed过去式，开始/打开)。",
+            family: "opened (v-ed过去式，开始/打开) | opener (n.开罐器/开场者) | to open (不定式，打开/开始) | opening (n.开幕/职位空缺; adj.开场的)。",
             details: "opening 与 to open 均不能单独作句子的谓语动词；opener 为名词（开罐器等），同样导致句子缺少谓语。",
             cn: "这家新咖啡店于昨天早上八点开业了。",
             jp: "新しいコーヒーショップは昨日午前8時にオープン（opened）しました。"
@@ -214,11 +214,11 @@ const questionsDatabase = [
         target: "particularly",
         category: "練習",
         stem: "The customer service at the store was ________ helpful.",
-        options: ["particular", "particularity", "particulars", "particularly"],
+        options: ["particularity", "particular", "particularly", "particulars"],
         correct: "particularly",
         explanations: {
             guide: "主系表结构（was helpful）已完整，空格处需要副词修饰形容词 helpful，选 particularly（特别地）。",
-            family: "particular (adj.特别的; n.详情) | particularity (n.特殊性) | particulars (n.复数，细节/详情) | particularly (adv.特别地/尤其)。",
+            family: "particularity (n.特殊性) | particular (adj.特别的; n.详情) | particularly (adv.特别地/尤其) | particulars (n.复数，细节/详情)。",
             details: "形容词和名词都不能用来修饰另一个形容词 helpful，只有副词 particularly 符合“be 动词 + 副词 + 形容词”的句式。",
             cn: "这家店的客服特别有帮助。",
             jp: "その店のカスタマーサービスは特に（particularly）親切で役に立ちました。"
@@ -230,11 +230,11 @@ const questionsDatabase = [
         target: "addition",
         category: "練習",
         stem: "Everyone in the office welcomed the ________ of a new team member.",
-        options: ["additive", "addition", "added", "add"],
+        options: ["addition", "add", "additive", "added"],
         correct: "addition",
         explanations: {
             guide: "空格处于定冠词 the 与介词 of 之间，需要填入名词。结合句意表示“新成员的加入”，选 addition。",
-            family: "additive (n.添加剂/添加物; adj.添加的) | addition (n.新增/追加) | added (v-ed过去式/过去分词) | add (v.添加/增加)。",
+            family: "addition (n.新增/追加) | add (v.添加/增加) | additive (n.添加剂/添加物; adj.添加的) | added (v-ed过去式/过去分词)。",
             details: "additive 虽为名词，但多指“添加剂”，与团队成员搭配语义不符；add 为动词原形，added 为过去式/过去分词，均不能直接置于 the ___ of 结构中。",
             cn: "办公室里的每个人都欢迎新团队成员的加入。",
             jp: "オフィスの全員が、新しいチームメンバーの加入（addition）を歓迎しました。"
@@ -246,11 +246,11 @@ const questionsDatabase = [
         target: "promptly",
         category: "練習",
         stem: "The morning train always leaves ________ at 7:30.",
-        options: ["prompt", "prompted", "promptly", "promptness"],
+        options: ["prompt", "prompted", "promptness", "promptly"],
         correct: "promptly",
         explanations: {
             guide: "去掉空格后句子完整（leaves at 7:30），需要副词修饰动词 leaves 及时间点 at 7:30，选 promptly（准时地）。",
-            family: "prompt (adj.迅速的/准时的; v.促使) | prompted (v-ed过去式/过去分词) | promptly (adv.准时地/迅速地) | promptness (n.准时/敏捷)。",
+            family: "prompt (adj.迅速的/准时的; v.促使) | prompted (v-ed过去式/过去分词) | promptness (n.准时/敏捷) | promptly (adv.准时地/迅速地)。",
             details: "prompt 为形容词或动词，不能修饰实义动词 leaves；prompted 为动词形式；名词 promptness 不能充当此处的状态修饰语。",
             cn: "早班火车总是在七点半准时发车。",
             jp: "朝の電車はいつも7時30分きっかり（promptly）に出発します。"
@@ -262,11 +262,11 @@ const questionsDatabase = [
         target: "emphatically",
         category: "練習",
         stem: "The manager ________ refused to change the delivery date.",
-        options: ["emphasized", "emphatic", "emphatically", "emphasis"],
+        options: ["emphatic", "emphatically", "emphasized", "emphasis"],
         correct: "emphatically",
         explanations: {
             guide: "主谓结构 The manager refused 已完整，在主语与动词之间需要填入副词修饰动词 refused，选 emphatically（断然地/坚决地）。",
-            family: "emphasized (v-ed过去式/过去分词，强调) | emphatic (adj.坚决的/有力的) | emphatically (adv.断然地/有力地) | emphasis (n.强调/重点)。",
+            family: "emphatic (adj.坚决的/有力的) | emphatically (adv.断然地/有力地) | emphasized (v-ed过去式/过去分词，强调) | emphasis (n.强调/重点)。",
             details: "主语和谓语动词之间不可直接插入另一个动词（emphasized）、形容词（emphatic）或名词（emphasis）。",
             cn: "经理断然拒绝更改交货日期。",
             jp: "マネージャーは納期を変更することをきっぱりと（emphatically）拒否しました。"

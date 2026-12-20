@@ -118,11 +118,11 @@ const questionsDatabase = [
         target: "regrettably",
         category: "練習",
         stem: "________, the shop is closed today.",
-        options: ["regret", "regretful", "regrettable", "regrettably"],
+        options: ["regrettably", "regretful", "regret", "regrettable"],
         correct: "regrettably",
         explanations: {
             guide: "空格位于句首，后面是完整句子 the shop is closed today，需要副词修饰全句，表示“遗憾的是”，选 regrettably。",
-            family: "regret (v./n.后悔) | regretful (adj.悲伤的/后悔的) | regrettable (adj.遗憾的) | regrettably (adv.遗憾地)。",
+            family: "regrettably (adv.遗憾地) | regretful (adj.悲伤的/后悔的) | regret (v./n.后悔) | regrettable (adj.遗憾的)。",
             details: "regretful 和 regrettable 都是形容词，不能单独置于句首修饰整个句子；regret 是动词或名词，同样不合适。",
             cn: "遗憾的是，这家店今天关门了。",
             jp: "残念ながら（regrettably）、その店は今日閉まっています。"
@@ -134,11 +134,11 @@ const questionsDatabase = [
         target: "occasion",
         category: "練習",
         stem: "We met on many ________ last year.",
-        options: ["occasionally", "occasions", "occasional", "occasion"],
+        options: ["occasional", "occasionally", "occasions", "occasion"],
         correct: "occasions",
         explanations: {
             guide: "空格前面的 many 修饰复数形式的名词，所以空格处应填复数名词 occasions。on many occasions 意为“多次、屡次”。",
-            family: "occasionally (adv.偶尔/有时) | occasions (n.复数，时刻/场合) | occasional (adj.偶尔的/有时的) | occasion (n.单数，时刻/机会)。",
+            family: "occasional (adj.偶尔的/有时的) | occasionally (adv.偶尔/有时) | occasions (n.复数，时刻/场合) | occasion (n.单数，时刻/机会)。",
             details: "occasionally 是副词，occasional 是形容词；occasion 虽然是名词，但为单数形式，与 many 数量不相符。",
             cn: "我们去年见过很多次面。",
             jp: "私たちは昨年、何度も（on many occasions）会いました。"
@@ -150,11 +150,11 @@ const questionsDatabase = [
         target: "advertising",
         category: "練習",
         stem: "Online ________ is very effective.",
-        options: ["advertise", "advertised", "advertising", "advertisements"],
+        options: ["advertising", "advertisements", "advertised", "advertise"],
         correct: "advertising",
         explanations: {
             guide: "空格处是句子主语，谓语动词是 is，需要视为单数的不可数名词，选 advertising（宣传、广告）。",
-            family: "advertise (v.宣传/做广告) | advertised (v-ed过去式/过去分词) | advertising (n.宣传/广告业) | advertisements (n.复数，广告)。",
+            family: "advertising (n.宣传/广告业) | advertisements (n.复数，广告) | advertised (v-ed过去式/过去分词) | advertise (v.宣传/做广告)。",
             details: "advertisements 是复数名词，与谓语 is 数量不相符；advertise 是动词原形，advertised 是过去式和过去分词，都不能作主语。",
             cn: "网络宣传非常有效。",
             jp: "オンライン広告（advertising）はとても効果的です。"
@@ -166,11 +166,11 @@ const questionsDatabase = [
         target: "comfortable",
         category: "練習",
         stem: "This chair is very ________.",
-        options: ["comfortable", "comfortably", "comfort", "comforting"],
+        options: ["comfort", "comfortable", "comforting", "comfortably"],
         correct: "comfortable",
         explanations: {
             guide: "“be 动词 + very + 空格”结构需要形容词作补语，选 comfortable（舒适的）。",
-            family: "comfortable (adj.舒适的) | comfortably (adv.舒适地) | comfort (n.舒适) | comforting (adj.令人欣慰的)。",
+            family: "comfort (n.舒适) | comfortable (adj.舒适的) | comforting (adj.令人欣慰的) | comfortably (adv.舒适地)。",
             details: "comfortably 是副词，comfort 是名词，都不能作 very 后面的补语；comforting 意为“令人欣慰的”，与椅子的语境不符。",
             cn: "这把椅子非常舒服。",
             jp: "この椅子はとても快適（comfortable）です。"
@@ -182,11 +182,11 @@ const questionsDatabase = [
         target: "defective",
         category: "練習",
         stem: "Please return the ________ product to the store.",
-        options: ["defect", "defective", "defectively", "defection"],
+        options: ["defectively", "defection", "defect", "defective"],
         correct: "defective",
         explanations: {
             guide: "定冠词 the 和名词 product 中间应填修饰紧跟其后名词的形容词，选 defective（有缺陷的）。",
-            family: "defect (n.欠缺/缺陷) | defective (adj.有欠缺的) | defectively (adv.不完全地) | defection (n.背叛/叛逃)。",
+            family: "defectively (adv.不完全地) | defection (n.背叛/叛逃) | defect (n.欠缺/缺陷) | defective (adj.有欠缺的)。",
             details: "defect 和 defection 是名词，defectively 是副词，都不能直接修饰名词 product。",
             cn: "请把这件有缺陷的产品退回商店。",
             jp: "欠陥のある（defective）製品を店に返品してください。"
@@ -198,11 +198,11 @@ const questionsDatabase = [
         target: "valuable",
         category: "練習",
         stem: "She is a ________ member of our team.",
-        options: ["value", "valuable", "valuing", "valuation"],
+        options: ["value", "valuation", "valuing", "valuable"],
         correct: "valuable",
         explanations: {
             guide: "“冠词 ___ 名词”的空格中应填修饰紧跟其后名词 member 的形容词，选 valuable（有价值的）。",
-            family: "value (n.价值; v.珍视) | valuable (adj.有价值的) | valuing (v-ing现在分词/动名词) | valuation (n.估价)。",
+            family: "value (n.价值; v.珍视) | valuation (n.估价) | valuing (v-ing现在分词/动名词) | valuable (adj.有价值的)。",
             details: "value 和 valuation 是名词，valuing 是动词的现在分词和动名词，填入空格意思都不通。",
             cn: "她是我们团队中一名有价值的成员。",
             jp: "彼女は私たちのチームの貴重な（valuable）メンバーです。"
@@ -214,11 +214,11 @@ const questionsDatabase = [
         target: "response",
         category: "練習",
         stem: "We need a ________ by tomorrow.",
-        options: ["response", "respond", "responded", "responding"],
+        options: ["responded", "response", "respond", "responding"],
         correct: "response",
         explanations: {
             guide: "空格处需要的是作为动词 need 的宾语、且前面有冠词 a 的名词，所以 response（回复）是正确答案。",
-            family: "response (n.回复) | respond (v.回答) | responded (v-ed过去式/过去分词) | responding (v-ing现在分词/动名词)。",
+            family: "responded (v-ed过去式/过去分词) | response (n.回复) | respond (v.回答) | responding (v-ing现在分词/动名词)。",
             details: "respond 是动词，responded 是其过去式和过去分词；responding 是现在分词和动名词，表示行为的动名词不可数，通常不加冠词 a。",
             cn: "我们需要在明天之前收到回复。",
             jp: "明日までに返答（response）が必要です。"
@@ -230,11 +230,11 @@ const questionsDatabase = [
         target: "service",
         category: "練習",
         stem: "After ten years of ________, he retired.",
-        options: ["serve", "served", "serves", "service"],
+        options: ["serves", "service", "served", "serve"],
         correct: "service",
         explanations: {
             guide: "空格处需要作为前面介词 of 的宾语的名词，所以 service（服务、任职）是正确答案。",
-            family: "serve (v.服务/端上食物) | served (v-ed过去式/过去分词) | serves (v.第三人称单数现在时) | service (n.服务)。",
+            family: "serves (v.第三人称单数现在时) | service (n.服务) | served (v-ed过去式/过去分词) | serve (v.服务/端上食物)。",
             details: "serve 是动词，served 是其过去式和过去分词，serves 是第三人称单数现在时，都不能作介词 of 的宾语。",
             cn: "在工作了十年之后，他退休了。",
             jp: "10年間の勤務（service）の後、彼は引退しました。"
@@ -246,11 +246,11 @@ const questionsDatabase = [
         target: "exceptional",
         category: "練習",
         stem: "She received a prize for her ________ work.",
-        options: ["except", "exceptional", "exceptionally", "exceptions"],
+        options: ["exceptions", "except", "exceptionally", "exceptional"],
         correct: "exceptional",
         explanations: {
             guide: "“所有格 ___ 名词”的空格处应填修饰紧跟其后名词 work 的形容词，选 exceptional（杰出的）。",
-            family: "except (prep.除……外; v.除外) | exceptional (adj.杰出的) | exceptionally (adv.非常) | exceptions (n.复数，例外)。",
+            family: "exceptions (n.复数，例外) | except (prep.除……外; v.除外) | exceptionally (adv.非常) | exceptional (adj.杰出的)。",
             details: "except 是介词或动词，exceptionally 是副词，exceptions 是名词的复数形式。不能只看空格前的所有格就选择名词。",
             cn: "她因杰出的工作而获奖。",
             jp: "彼女は卓越した（exceptional）仕事で賞を受けました。"
@@ -262,11 +262,11 @@ const questionsDatabase = [
         target: "reminder",
         category: "練習",
         stem: "This email is a ________ about tomorrow's meeting.",
-        options: ["reminder", "remind", "reminded", "reminding"],
+        options: ["reminding", "remind", "reminded", "reminder"],
         correct: "reminder",
         explanations: {
             guide: "空格处需要的是作为谓语动词 is 的补语的名词，空格前有冠词 a，所以 reminder（提示）是正确答案。",
-            family: "reminder (n.提示/提醒) | remind (v.使回想起) | reminded (v-ed过去式/过去分词) | reminding (v-ing现在分词/动名词)。",
+            family: "reminding (v-ing现在分词/动名词) | remind (v.使回想起) | reminded (v-ed过去式/过去分词) | reminder (n.提示/提醒)。",
             details: "remind 是动词，reminded 是其过去式和过去分词，reminding 是现在分词和动名词。分词可以紧跟在 be 动词后面，但这里有冠词 a，所以不合适。",
             cn: "这封邮件是关于明天会议的提醒。",
             jp: "このメールは明日の会議についてのリマインダー（reminder）です。"

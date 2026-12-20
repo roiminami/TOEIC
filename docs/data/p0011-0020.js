@@ -118,11 +118,11 @@ const questionsDatabase = [
         target: "regularly",
         category: "練習",
         stem: "We hold a ________ scheduled meeting every Monday morning.",
-        options: ["regulating", "regularly", "regulate", "regulation"],
+        options: ["regulation", "regulate", "regularly", "regulating"],
         correct: "regularly",
         explanations: {
             guide: "空格后是过去分词形容词 scheduled（安排好的），需要填入副词进行修饰，选 regularly（定期地）。",
-            family: "regulating (v-ing/动名词，管理/规范) | regularly (adv.定期地/经常地) | regulate (v.监管/规范) | regulation (n.规章/法规)。",
+            family: "regulation (n.规章/法规) | regulate (v.监管/规范) | regularly (adv.定期地/经常地) | regulating (v-ing/动名词，管理/规范)。",
             details: "句尾的 every Monday morning 提示了周期性，regularly scheduled meeting 意为“定期安排的会议”。其余三项在词性与语义上均不合适。",
             cn: "我们每周一早上举行一次定期例会。",
             jp: "私たちは毎週月曜日の朝に、定期的に（regularly）予定された会議を開いています。"
@@ -134,11 +134,11 @@ const questionsDatabase = [
         target: "opening",
         category: "練習",
         stem: "New job ________ are listed on our Web site.",
-        options: ["open", "opens", "opened", "openings"],
+        options: ["opened", "opens", "openings", "open"],
         correct: "openings",
         explanations: {
             guide: "空格处需要句子的主语，且谓语为复数 are，选名词复数 openings（职位空缺）。",
-            family: "open (v.打开; adj.开着的) | opens (v.第三人称单数) | opened (v-ed过去式/过去分词) | openings (n.复数，职位空缺)。",
+            family: "opened (v-ed过去式/过去分词) | opens (v.第三人称单数) | openings (n.复数，职位空缺) | open (v.打开; adj.开着的)。",
             details: "job openings 是表示“职位空缺”的固定表达。open、opens、opened 均为动词形式，不能作主语。",
             cn: "新的职位空缺已登载在我们的网站上。",
             jp: "新しい求人（openings）が当社のウェブサイトに掲載されています。"
@@ -150,11 +150,11 @@ const questionsDatabase = [
         target: "appreciation",
         category: "練習",
         stem: "She gave him a gift in ________ of his help.",
-        options: ["appreciate", "appreciated", "appreciating", "appreciation"],
+        options: ["appreciated", "appreciate", "appreciation", "appreciating"],
         correct: "appreciation",
         explanations: {
             guide: "空格前是介词 in，后面是 of，需要填入作介词宾语的名词，选 appreciation（感激）。",
-            family: "appreciate (v.感谢/欣赏) | appreciated (v-ed过去式/过去分词) | appreciating (v-ing/动名词) | appreciation (n.感激/欣赏)。",
+            family: "appreciated (v-ed过去式/过去分词) | appreciate (v.感谢/欣赏) | appreciation (n.感激/欣赏) | appreciating (v-ing/动名词)。",
             details: "in appreciation of X 是表示“感谢 X”的重要表达。其余三项均为动词形式，不能作介词 in 的宾语。",
             cn: "她送给他一份礼物，以感谢他的帮助。",
             jp: "彼女は彼の助けへの感謝（appreciation）として、贈り物を渡しました。"
@@ -166,11 +166,11 @@ const questionsDatabase = [
         target: "automatically",
         category: "練習",
         stem: "The door opens ________ when you walk near it.",
-        options: ["automatic", "automatically", "automation", "automated"],
+        options: ["automatic", "automation", "automatically", "automated"],
         correct: "automatically",
         explanations: {
             guide: "去掉空格后句子完整，需要副词修饰动词 opens，选 automatically（自动地）。",
-            family: "automatic (adj.自动的; n.自动汽车) | automatically (adv.自动地) | automation (n.自动化) | automated (adj.被自动化的)。",
+            family: "automatic (adj.自动的; n.自动汽车) | automation (n.自动化) | automatically (adv.自动地) | automated (adj.被自动化的)。",
             details: "形容词 automatic、automated 和名词 automation 都不能直接修饰动词 opens。",
             cn: "当你走近时，这扇门会自动打开。",
             jp: "近づくと、そのドアは自動的に（automatically）開きます。"
@@ -182,11 +182,11 @@ const questionsDatabase = [
         target: "booking",
         category: "練習",
         stem: "Please check your ________ before you travel.",
-        options: ["book", "booked", "bookings", "bookable"],
+        options: ["book", "bookable", "booked", "bookings"],
         correct: "bookings",
         explanations: {
             guide: "空格前是所有格 your，需要填入作为其所有物的名词，结合旅行语境选 bookings（预订）。",
-            family: "book (n.书; v.预订) | booked (v-ed过去式/过去分词) | bookings (n.复数，预订) | bookable (adj.可以预订的)。",
+            family: "book (n.书; v.预订) | bookable (adj.可以预订的) | booked (v-ed过去式/过去分词) | bookings (n.复数，预订)。",
             details: "名词 book 表示“书”，与句意不符；booked 为动词形式，bookable 为形容词，均不能作 your 的所有物。",
             cn: "旅行前请确认你的预订。",
             jp: "旅行前に予約（bookings）を確認してください。"
@@ -198,11 +198,11 @@ const questionsDatabase = [
         target: "easily",
         category: "練習",
         stem: "He finished the test ________.",
-        options: ["easily", "easy", "eased", "ease"],
+        options: ["ease", "easy", "easily", "eased"],
         correct: "easily",
         explanations: {
             guide: "空格前的句子要素完整，句末需要副词修饰谓语动词 finished，选 easily（轻松地）。",
-            family: "easily (adv.容易地/轻松地) | easy (adj.简单的) | eased (v-ed过去式/过去分词，使缓和) | ease (v.使缓和; n.简单/轻松)。",
+            family: "ease (v.使缓和; n.简单/轻松) | easy (adj.简单的) | easily (adv.容易地/轻松地) | eased (v-ed过去式/过去分词，使缓和)。",
             details: "形容词 easy 不能修饰动词 finished；eased 和 ease 为动词或名词形式，放在句末语义不通。",
             cn: "他轻松地完成了测试。",
             jp: "彼はテストを簡単に（easily）終えました。"
@@ -214,11 +214,11 @@ const questionsDatabase = [
         target: "recommendation",
         category: "練習",
         stem: "Ms. Park's ________ was accepted by the team.",
-        options: ["recommend", "recommending", "recommendation", "recommendable"],
+        options: ["recommendation", "recommendable", "recommending", "recommend"],
         correct: "recommendation",
         explanations: {
             guide: "Ms. Park's 的 ’s 表示所有格，空格处需要作为所有物并充当主语的名词，选 recommendation（建议）。",
-            family: "recommend (v.推荐/建议) | recommending (v-ing/动名词) | recommendation (n.推荐/建议) | recommendable (adj.可推荐的)。",
+            family: "recommendation (n.推荐/建议) | recommendable (adj.可推荐的) | recommending (v-ing/动名词) | recommend (v.推荐/建议)。",
             details: "recommend 为动词，recommendable 为形容词；recommending 作动名词时通常需要接宾语，此处不符合结构。",
             cn: "朴女士的建议被团队接受了。",
             jp: "パクさんの提案（recommendation）はチームに受け入れられました。"
@@ -230,11 +230,11 @@ const questionsDatabase = [
         target: "clear",
         category: "練習",
         stem: "We need a ________ plan for tomorrow.",
-        options: ["clear", "clearly", "clarity", "clears"],
+        options: ["clears", "clear", "clearly", "clarity"],
         correct: "clear",
         explanations: {
             guide: "空格处于冠词 a 与名词 plan 之间，需要填入修饰名词的形容词，选 clear（明确的）。",
-            family: "clear (adj.明确的/清楚的) | clearly (adv.明确地) | clarity (n.明晰) | clears (v.第三人称单数，整理/清除)。",
+            family: "clears (v.第三人称单数，整理/清除) | clear (adj.明确的/清楚的) | clearly (adv.明确地) | clarity (n.明晰)。",
             details: "副词 clearly 不能直接修饰名词 plan；名词 clarity 和动词 clears 放在冠词与名词之间结构不通。",
             cn: "我们需要一个明确的明日计划。",
             jp: "私たちには明日の明確な（clear）計画が必要です。"
@@ -246,11 +246,11 @@ const questionsDatabase = [
         target: "conventionally",
         category: "練習",
         stem: "This house was ________ built with wood.",
-        options: ["conventionally", "convention", "conventions", "conventional"],
+        options: ["convention", "conventions", "conventionally", "conventional"],
         correct: "conventionally",
         explanations: {
             guide: "空格后是过去分词 built，需要副词修饰过去分词，选 conventionally（按常规地）。",
-            family: "conventionally (adv.按常规地/照惯例) | convention (n.会议/惯例) | conventions (n.复数，会议/惯例) | conventional (adj.常规的/传统的)。",
+            family: "convention (n.会议/惯例) | conventions (n.复数，会议/惯例) | conventionally (adv.按常规地/照惯例) | conventional (adj.常规的/传统的)。",
             details: "conventionally built 意为“按常规建造的”。名词 convention、conventions 和形容词 conventional 放在此处均语义不通。",
             cn: "这栋房子是按常规用木材建造的。",
             jp: "この家は従来の方法で（conventionally）木材を使って建てられました。"
@@ -262,11 +262,11 @@ const questionsDatabase = [
         target: "familiar",
         category: "練習",
         stem: "Are you ________ with this computer?",
-        options: ["familiar", "familiarize", "familiarizing", "familiarization"],
+        options: ["familiarizing", "familiarization", "familiarize", "familiar"],
         correct: "familiar",
         explanations: {
             guide: "be 动词 Are 之后需要形容词作补语，be familiar with X 意为“熟悉 X”，选 familiar。",
-            family: "familiar (adj.熟悉的) | familiarize (v.使通晓/使熟悉) | familiarizing (v-ing/动名词) | familiarization (n.使知晓/熟悉过程)。",
+            family: "familiarizing (v-ing/动名词) | familiarization (n.使知晓/熟悉过程) | familiarize (v.使通晓/使熟悉) | familiar (adj.熟悉的)。",
             details: "familiarize 为动词，familiarizing 为其现在分词/动名词；名词 familiarization 与主语 you 不构成对等关系，语义不通。",
             cn: "你熟悉这台电脑吗？",
             jp: "あなたはこのコンピューターに慣れていますか（familiar）。"

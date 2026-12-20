@@ -118,11 +118,11 @@ const questionsDatabase = [
         target: "pleasure",
         category: "練習",
         stem: "We went to the beach for ________, not for work.",
-        options: ["pleased", "pleasant", "pleasure", "please"],
+        options: ["pleasure", "pleased", "pleasant", "please"],
         correct: "pleasure",
         explanations: {
             guide: "空格前面是介词 for，介词后面需要名词作宾语，选 pleasure（娱乐、乐趣）。",
-            family: "pleased (adj.高兴的; v-ed过去式/过去分词) | pleasant (adj.愉快的) | pleasure (n.喜悦/娱乐) | please (v.使高兴)。",
+            family: "pleasure (n.喜悦/娱乐) | pleased (adj.高兴的; v-ed过去式/过去分词) | pleasant (adj.愉快的) | please (v.使高兴)。",
             details: "pleased 和 pleasant 都是形容词，please 是动词原形，都不能作介词 for 的宾语。",
             cn: "我们去海滩是为了娱乐，不是为了工作。",
             jp: "私たちは仕事ではなく、楽しみ（pleasure）のためにビーチへ行きました。"
@@ -134,11 +134,11 @@ const questionsDatabase = [
         target: "protective",
         category: "練習",
         stem: "Please wear ________ gloves when you clean.",
-        options: ["protect", "protects", "protective", "protectively"],
+        options: ["protects", "protectively", "protect", "protective"],
         correct: "protective",
         explanations: {
             guide: "空格后面是名词 gloves，空格处需要修饰名词的形容词，选 protective（防护的）。",
-            family: "protect (v.保护) | protects (v.第三人称单数) | protective (adj.保护的/防护的) | protectively (adv.保护地)。",
+            family: "protects (v.第三人称单数) | protectively (adv.保护地) | protect (v.保护) | protective (adj.保护的/防护的)。",
             details: "protect 和 protects 是动词形式，protectively 是副词，都不能直接修饰名词 gloves。",
             cn: "打扫时请戴防护手套。",
             jp: "掃除をするときは、保護用の（protective）手袋を着けてください。"
@@ -150,11 +150,11 @@ const questionsDatabase = [
         target: "alphabetically",
         category: "練習",
         stem: "The names are listed ________.",
-        options: ["alphabet", "alphabets", "alphabetical", "alphabetically"],
+        options: ["alphabetical", "alphabetically", "alphabet", "alphabets"],
         correct: "alphabetically",
         explanations: {
             guide: "句子 The names are listed 已完整，空格处需要副词修饰动词 listed，选 alphabetically（按字母顺序地）。",
-            family: "alphabet (n.字母) | alphabets (n.复数，字母) | alphabetical (adj.按字母顺序的) | alphabetically (adv.按字母顺序地)。",
+            family: "alphabetical (adj.按字母顺序的) | alphabetically (adv.按字母顺序地) | alphabet (n.字母) | alphabets (n.复数，字母)。",
             details: "alphabet 和 alphabets 是名词，alphabetical 是形容词，都不能修饰动词 listed。",
             cn: "这些名字按字母顺序列出。",
             jp: "名前はアルファベット順に（alphabetically）並んでいます。"
@@ -166,11 +166,11 @@ const questionsDatabase = [
         target: "creatively",
         category: "練習",
         stem: "Children like to think ________.",
-        options: ["create", "creative", "creatively", "creation"],
+        options: ["creatively", "creation", "create", "creative"],
         correct: "creatively",
         explanations: {
             guide: "think 在这里作不及物动词，后面不需要宾语，空格处需要副词修饰 think，选 creatively（有创造性地）。",
-            family: "create (v.创造) | creative (adj.创造的; n.创作者) | creatively (adv.有创造性地) | creation (n.创造)。",
+            family: "creatively (adv.有创造性地) | creation (n.创造) | create (v.创造) | creative (adj.创造的; n.创作者)。",
             details: "create 是动词，creative 是形容词或名词，creation 是名词，都不能修饰动词 think。",
             cn: "孩子们喜欢创造性地思考。",
             jp: "子どもたちは創造的に（creatively）考えるのが好きです。"
@@ -182,11 +182,11 @@ const questionsDatabase = [
         target: "strict",
         category: "練習",
         stem: "Our school has a ________ rule about phones.",
-        options: ["strict", "strictly", "strictness", "strictest"],
+        options: ["strictest", "strict", "strictness", "strictly"],
         correct: "strict",
         explanations: {
             guide: "空格处于冠词 a 与名词 rule 之间，需要修饰名词的形容词，选 strict（严格的）。",
-            family: "strict (adj.严格的) | strictly (adv.严格地) | strictness (n.严格) | strictest (adj.最高级，最严格的)。",
+            family: "strictest (adj.最高级，最严格的) | strict (adj.严格的) | strictness (n.严格) | strictly (adv.严格地)。",
             details: "strictly 是副词，strictness 是名词；最高级 strictest 前通常要用 the，不用 a。",
             cn: "我们学校有一条关于手机的严格规定。",
             jp: "私たちの学校には、携帯電話に関する厳しい（strict）ルールがあります。"
@@ -198,11 +198,11 @@ const questionsDatabase = [
         target: "assuredly",
         category: "練習",
         stem: "The new plan will ________ help the team.",
-        options: ["assured", "assuredness", "more assured", "assuredly"],
+        options: ["more assured", "assuredly", "assuredness", "assured"],
         correct: "assuredly",
         explanations: {
             guide: "空格在助动词 will 和动词原形 help 之间，需要副词修饰动词，选 assuredly（无疑地）。",
-            family: "assured (adj.自信的) | assuredness (n.自信) | more assured (adj.比较级，更自信的) | assuredly (adv.无疑地)。",
+            family: "more assured (adj.比较级，更自信的) | assuredly (adv.无疑地) | assuredness (n.自信) | assured (adj.自信的)。",
             details: "assured 和 more assured 是形容词形式，assuredness 是名词，都不能放在 will 和动词原形之间作修饰语。",
             cn: "新计划无疑会帮助团队。",
             jp: "新しい計画は間違いなく（assuredly）チームの助けになるでしょう。"
@@ -214,11 +214,11 @@ const questionsDatabase = [
         target: "responsible",
         category: "練習",
         stem: "She is ________ for the keys.",
-        options: ["responsibilities", "responsibility", "responsible", "responsibly"],
+        options: ["responsibly", "responsible", "responsibility", "responsibilities"],
         correct: "responsible",
         explanations: {
             guide: "be responsible for X 是“对 X 负责”的固定表达，空格处选形容词 responsible。",
-            family: "responsibilities (n.复数，责任) | responsibility (n.责任) | responsible (adj.有责任的/负责的) | responsibly (adv.可靠地)。",
+            family: "responsibly (adv.可靠地) | responsible (adj.有责任的/负责的) | responsibility (n.责任) | responsibilities (n.复数，责任)。",
             details: "responsibilities 和 responsibility 是名词，放入句中意思不通；responsibly 是副词，不能作 is 的补语。",
             cn: "她负责保管钥匙。",
             jp: "彼女は鍵の管理を担当しています（responsible）。"
@@ -230,11 +230,11 @@ const questionsDatabase = [
         target: "sharply",
         category: "練習",
         stem: "Prices rose ________ last month.",
-        options: ["sharp", "sharpen", "sharply", "sharpness"],
+        options: ["sharp", "sharpen", "sharpness", "sharply"],
         correct: "sharply",
         explanations: {
             guide: "rose 是不及物动词 rise 的过去式，空格处需要副词修饰 rose，选 sharply（急剧地）。",
-            family: "sharp (adj.锋利的) | sharpen (v.削尖) | sharply (adv.急剧地) | sharpness (n.锐利)。",
+            family: "sharp (adj.锋利的) | sharpen (v.削尖) | sharpness (n.锐利) | sharply (adv.急剧地)。",
             details: "sharp 是形容词，sharpen 是动词，sharpness 是名词，都不能修饰动词 rose。",
             cn: "上个月价格急剧上涨。",
             jp: "先月、価格は急激に（sharply）上昇しました。"
@@ -246,11 +246,11 @@ const questionsDatabase = [
         target: "appearance",
         category: "練習",
         stem: "A clean ________ is important at work.",
-        options: ["appearance", "appear", "appeared", "appears"],
+        options: ["appear", "appearance", "appears", "appeared"],
         correct: "appearance",
         explanations: {
             guide: "“冠词 + 形容词 + 空格 + is”结构中缺少主语，需要名词，选 appearance（外观、形象）。",
-            family: "appearance (n.外观/形象) | appear (v.出现) | appeared (v-ed过去式/过去分词) | appears (v.第三人称单数)。",
+            family: "appear (v.出现) | appearance (n.外观/形象) | appears (v.第三人称单数) | appeared (v-ed过去式/过去分词)。",
             details: "appear、appeared、appears 都是动词形式，不能作 is 的主语。",
             cn: "整洁的形象在工作中很重要。",
             jp: "職場では清潔な見た目（appearance）が大切です。"
@@ -262,11 +262,11 @@ const questionsDatabase = [
         target: "selection",
         category: "練習",
         stem: "The store offers a large ________ of books.",
-        options: ["select", "selection", "selects", "selecting"],
+        options: ["selection", "selects", "select", "selecting"],
         correct: "selection",
         explanations: {
             guide: "空格处缺少及物动词 offers 的宾语，需要名词，选 selection（供选择的范围）。a large selection of books 表示“种类丰富的书籍”。",
-            family: "select (v.选择; adj.挑选出来的) | selection (n.选择/供选择的范围) | selects (v.第三人称单数) | selecting (v-ing/动名词，选择)。",
+            family: "selection (n.选择/供选择的范围) | selects (v.第三人称单数) | select (v.选择; adj.挑选出来的) | selecting (v-ing/动名词，选择)。",
             details: "select 是动词或形容词，selects 是第三人称单数，selecting 是现在分词和动名词，都不适合此处。",
             cn: "这家店提供种类丰富的书籍。",
             jp: "その店は豊富な品ぞろえ（selection）の本を提供しています。"
