@@ -436,22 +436,50 @@
             }
 
             const seq = ++speakSeq;
+            let started = false;
             const start = () => {
-                if (seq !== speakSeq) return; // 後続の speak / stop に追い越された
+                if (started || seq !== speakSeq) return; // 後続の speak / stop に追い越された
+                started = true;
+                if (!selectedVoice || desiredVoiceName === 'auto') {
+                    selectedVoice = getBestVoice() || selectedVoice;
+                }
                 synth.resume();
                 // activeUtterance に保持し続ける（Chrome の GC で無音になる問題の回避）
                 activeUtterance = new SpeechSynthesisUtterance(cleaned);
                 if (selectedVoice) {
                     activeUtterance.voice = selectedVoice;
-                    activeUtterance.lang = selectedVoice.lang;
+                    activeUtterance.lang = selectedVoice.lang || 'en-US';
                 } else {
                     activeUtterance.lang = 'en-US';
                 }
+                activeUtterance.volume = 1;
                 const speedEl = speedId ? document.getElementById(speedId) : null;
                 const rate = speedEl ? parseFloat(speedEl.value) : NaN;
                 activeUtterance.rate = Number.isFinite(rate) && rate > 0 ? Math.min(2, Math.max(0.5, rate)) : 1.0;
                 synth.speak(activeUtterance);
             };
+
+            // モバイル等で voices がまだ空の場合は voiceschanged を少し待ってから鳴らす
+            // （空のまま speak すると無音になる端末がある。来なければ言語指定のみで開始）
+            let voiceWaitDone = false;
+            try { voiceWaitDone = synth.getVoices().length > 0; } catch { voiceWaitDone = true; }
+            // iOS Safari は voiceschanged 待ちでタップ文脈を外れると無音になるため待たない
+            const isIOSDevice = /iP(hone|ad|od)/.test(navigator.userAgent || '')
+                || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            if (isIOSDevice) voiceWaitDone = true;
+            if (!voiceWaitDone) {
+                let waited = false;
+                const proceed = () => {
+                    if (waited) return;
+                    waited = true;
+                    populate();
+                    if (synth.speaking || synth.pending) synth.cancel();
+                    start();
+                };
+                if (synth.addEventListener) synth.addEventListener('voiceschanged', proceed, { once: true });
+                setTimeout(proceed, 700);
+                return;
+            }
 
             if (synth.speaking || synth.pending) {
                 synth.cancel();

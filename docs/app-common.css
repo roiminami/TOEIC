@@ -615,3 +615,163 @@ input[type="search"]::-webkit-search-decoration {
         min-height: 40px;
     }
 }
+
+/* ============================================================================
+ * モバイルヘッダー一行化（最終最適化）
+ * test.html のヘッダーはブランド＋タイマー＋音声＋認証で要素が多く、
+ * そのままではログアウト側が2行に折り返す。モバイルでは副題・同期ラベル・
+ * 音声の種類セレクト等を畳み、速度と主要操作だけ残して一行に収める。
+ * ============================================================================ */
+@media (max-width: 639px) {
+    /* 同期状態はドットのみ（ラベルは title / aria-live に残る） */
+    .toeic-sync-status {
+        font-size: 0;
+        gap: 0;
+    }
+    #sync-state-label {
+        display: none;
+    }
+    #sync-state {
+        padding-inline: 6px;
+    }
+    #wb-sync-state {
+        display: none !important;
+    }
+
+    /* --- test.html ページヘッダー --- */
+    .test-header-inner {
+        flex-wrap: nowrap;
+        min-height: 52px;
+        padding: 6px 12px;
+        gap: 6px;
+    }
+    .test-brand {
+        gap: 6px;
+        flex-shrink: 0;
+        min-height: 40px;
+    }
+    .test-brand .hanko-seal {
+        width: 28px;
+        height: 28px;
+        font-size: 14px;
+    }
+    .test-brand h1 {
+        font-size: 13px;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+    }
+    .test-brand-sub {
+        display: none;
+    }
+    .header-controls {
+        flex-wrap: nowrap;
+        gap: 6px;
+        margin-left: auto;
+        flex-shrink: 0;
+    }
+    /* タイマーは時計アイコンのみ。表示中は経過時間も出す */
+    .header-timer {
+        position: relative;
+        height: 38px;
+        min-width: 36px;
+        padding: 0 8px;
+        justify-content: center;
+        gap: 4px;
+    }
+    .header-timer #global-timer-toggle {
+        position: absolute;
+        inset: 0;
+        font-size: 0;
+        color: transparent;
+    }
+    .header-timer #global-timer-display {
+        font-size: 10px;
+        white-space: nowrap;
+    }
+    /* 音声は速度のみ（種類は自動）。アイコンと区切りは畳む */
+    .header-voice {
+        height: 38px;
+        padding: 0 6px;
+        gap: 0;
+    }
+    .header-voice > svg,
+    .header-voice > i,
+    .header-voice > span,
+    .header-voice #voiceSelect {
+        display: none;
+    }
+    .header-voice #voiceSpeed {
+        width: 46px;
+        height: 38px;
+        font-size: 11px;
+    }
+    /* 認証（ログイン／ログアウト） */
+    #auth-section #auth-logged-in {
+        gap: 5px;
+        padding: 0 7px;
+        min-height: 38px;
+    }
+    #auth-section #auth-logged-in > span.h-3 {
+        display: none;
+    }
+    #auth-section #user-avatar {
+        width: 19px;
+        height: 19px;
+    }
+    #auth-section #auth-logged-in button {
+        padding: 10px 1px;
+        font-size: 10.5px;
+    }
+    #auth-section #auth-logged-out button {
+        min-height: 38px;
+        padding-inline: 11px;
+    }
+
+    /* --- 実践演習ツールバー：折り返しを自然に --- */
+    .practice-toolbar {
+        row-gap: 8px;
+    }
+    .practice-toolbar #practice-mode-badge {
+        font-size: 10px;
+    }
+    .practice-toolbar .word-click-toggle-btn {
+        padding-inline: 10px;
+    }
+}
+
+/* 極小幅ではブランド名を畳み、印だけ残して一行を守る */
+@media (max-width: 359px) {
+    .test-brand h1 {
+        display: none;
+    }
+    .header-voice #voiceSpeed {
+        width: 42px;
+    }
+}
+
+@media (max-width: 639px) {
+    /* index / wordbook ヘッダーも一行に収める */
+    .page-header-inner {
+        flex-wrap: nowrap;
+        padding-inline: 12px;
+        gap: 6px;
+    }
+    .page-header-inner h1 {
+        font-size: 13px;
+        white-space: nowrap;
+    }
+    .page-header-inner .hanko-seal {
+        width: 28px;
+        height: 28px;
+    }
+    .page-header-inner #header-wordbook-count {
+        display: none;
+    }
+    .page-header-inner #auth-logged-in {
+        gap: 5px;
+    }
+    .page-header-inner #user-avatar {
+        width: 26px;
+        height: 26px;
+    }
+}
