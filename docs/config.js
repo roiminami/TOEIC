@@ -221,8 +221,17 @@ const toeicModulesConfig = [
     { id: 543, title: "第 421 - 430 語", unit: "x421-430", book: "xueda-cocreate", section: "難語強化", type: "standard" },
 
 
-    // 🤝 Part5（ 1 - 2000語）
+// 🤝 Part5（ 1 - 2000問）
 
-    { id: 1001, title: "0001 - 0010 問", unit: "p0001-0010", book: "Part5", section: "词性基础-小试牛刀", type: "standard" },
+    { id: 1001, title: "0001 - 0010 問", unit: "p0001-0010", book: "Part5", section: "词性问题 · 例题与牛刀小试", type: "standard" },
+    { id: 1002, title: "0011 - 0020 問", unit: "p0011-0020", book: "Part5", section: "词性问题 · 牛刀小试", type: "standard" },
+    { id: 1003, title: "0021 - 0030 問", unit: "p0021-0030", book: "Part5", section: "词性问题 · 牛刀小试", type: "standard" },
+    { id: 1004, title: "0031 - 0040 問", unit: "p0031-0040", book: "Part5", section: "词性问题 · 实战演练（基础篇）", type: "standard" },
+    { id: 1005, title: "0041 - 0050 問", unit: "p0041-0050", book: "Part5", section: "词性问题 · 实战演练（基础篇）", type: "standard" },
+    { id: 1006, title: "0051 - 0060 問", unit: "p0051-0060", book: "Part5", section: "词性问题 · 实战演练（基础篇）", type: "standard" },
+    { id: 1007, title: "0061 - 0070 問", unit: "p0061-0070", book: "Part5", section: "词性问题 · 实战演练（基础篇）", type: "standard" },
+    { id: 1008, title: "0071 - 0080 問", unit: "p0071-0080", book: "Part5", section: "词性问题 · 实战演练（基础篇）", type: "standard" },
+    { id: 1009, title: "0081 - 0090 問", unit: "p0081-0090", book: "Part5", section: "词性问题 · 实战演练（基础篇）", type: "standard" },
+    { id: 1010, title: "0091 - 0100 問", unit: "p0091-0100", book: "Part5", section: "词性问题 · 实战演练（基础篇）", type: "standard" },
 
 ];
