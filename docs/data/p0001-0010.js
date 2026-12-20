@@ -1,9 +1,30 @@
 // ============================================================================
-// [DATABASE] SOUTHERN GHOST TOEIC CORE DATA BUNDLE (pos-basic-1-9.js)
+// [DATABASE] SOUTHERN GHOST TOEIC CORE DATA BUNDLE (p0001-0010.js)
+// 题目编号 0001-0010
 // ============================================================================
 
 // 1. 核心考点词表 (Core Target Vocabulary)
 const vocabBank = [
+    {
+        word: "donation",
+        pos: "名",
+        ipa: "/doʊˈneɪʃn/",
+        cn: "捐赠，捐款；捐赠物",
+        jp: "寄付、寄贈；寄付金",
+        family: "donate / donating / donated / donations / donor",
+        tips: "名词后缀 -tion 是典型的名词标识。作主语时注意与谓语动词的单复数一致：谓语为 are 时需用复数形式 donations。动名词 donating 作主语时视为单数。",
+        desc: "Thank you for your donation."
+    },
+    {
+        word: "extensive",
+        pos: "形",
+        ipa: "/ɪkˈstensɪv/",
+        cn: "广泛的；详细的，全面的",
+        jp: "広範囲の；詳細な、全面的な",
+        family: "extend / extensive / extensively / extension",
+        tips: "形容词后缀 -ive。常见结构为“冠词 + 空格 + 名词”，空格处填修饰名词的形容词。注意不要与副词 extensively（广泛地）和名词 extension（延伸、延期）混淆。",
+        desc: "She has extensive experience."
+    },
     {
         word: "agreeable",
         pos: "形",
@@ -12,7 +33,7 @@ const vocabBank = [
         jp: "心地よい、快適な；気持ちのよい",
         family: "agree / agreement / agreeably / disagreeable",
         tips: "托业词性题高频形容词后缀 -able。常出现在 “be 动词 + 副词（如 very）+ 空格” 结构中作表语/补语。注意不要与名词 agreement（同意、协议）混淆。",
-        desc: "The weather in Merizo is very agreeable year-round."
+        desc: "We had an agreeable chat."
     },
     {
         word: "entry",
@@ -22,7 +43,7 @@ const vocabBank = [
         jp: "応募作品、出展作；入場、入り口；項目",
         family: "enter / entered / entering / entries",
         tips: "在比赛或抽奖语境中，entry 为可数名词，意为“参赛作品/报名表”，常以复数形式 entries 出现并作主语或宾语。",
-        desc: "Entries for the competition should be submitted online."
+        desc: "My entry won first prize."
     },
     {
         word: "legislation",
@@ -32,7 +53,7 @@ const vocabBank = [
         jp: "法律、法令、法規；立法",
         family: "legislate / legislative / legislator",
         tips: "不可数名词，后缀 -tion 是典型的名词标识。托业常见搭配：approve legislation（批准法令）、pass legislation（通过法规）。",
-        desc: "The county approved new legislation to improve transit."
+        desc: "The new legislation starts next month."
     },
     {
         word: "open",
@@ -42,7 +63,7 @@ const vocabBank = [
         jp: "始まる、開会する；開く；営業している",
         family: "opened / opening / opener",
         tips: "除“打开”外，在商务活动语境中常作不及物动词表示“（典礼、会议等）开始/开幕”，常与介词 with 连用（open with a speech）。",
-        desc: "The ceremony opened with a brief speech."
+        desc: "The store opens at 9 A.M."
     },
     {
         word: "particularly",
@@ -51,8 +72,8 @@ const vocabBank = [
         cn: "特别地，尤其",
         jp: "特に、とりわけ",
         family: "particular / particularity / particulars",
-        tips: "托业词性题高频副词。常见句式为 “be 动词 + 副词 + 形容词”，用来加强后面形容词（如 impressive、helpful）的语气。",
-        desc: "The performance was particularly impressive."
+        tips: "托业词性题高频副词。常见句式为 “be 动词 + 副词 + 形容词”，用来加强后面形容词（如 good、helpful）的语气。",
+        desc: "This soup is particularly good."
     },
     {
         word: "addition",
@@ -62,7 +83,7 @@ const vocabBank = [
         jp: "追加、増設；加わるもの",
         family: "add / added / additive / additional",
         tips: "常见结构为 “the + 名词 + of”，此处应选表示“增设/加入”的 addition。注意区分名词 additive（食品或化学添加剂）。",
-        desc: "We welcomed the addition of a new department."
+        desc: "The garden is a nice addition."
     },
     {
         word: "promptly",
@@ -71,8 +92,8 @@ const vocabBank = [
         cn: "准时地；迅速地，立即",
         jp: "きっかり、時間通りに；迅速に、直ちに",
         family: "prompt / prompted / promptness",
-        tips: "常用来修饰动作动词或紧接其后的时间点（如 begin promptly at 2 P.M.），表示“准时、分毫不差”。",
-        desc: "The meeting will begin promptly at 2 P.M."
+        tips: "常用来修饰动作动词或紧接其后的时间点（如 start promptly at 10 A.M.），表示“准时、分毫不差”。",
+        desc: "She answered the email promptly."
     },
     {
         word: "emphatically",
@@ -82,29 +103,52 @@ const vocabBank = [
         jp: "きっぱりと、断固として、強く",
         family: "emphasize / emphatic / emphasis",
         tips: "托业高频位置考点：“主语 (S) + 副词 + 谓语动词 (V)”。常与 deny（否认）、refuse（拒绝）、state（声明）等动词搭配。",
-        desc: "He emphatically denied the rumor."
-    },
-    {
-        word: "regularly",
-        pos: "副",
-        ipa: "/ˈreɡjələrli/",
-        cn: "定期地，有规律地；经常地",
-        jp: "定期的に、規則正しく；頻繁に",
-        family: "regular / regulate / regulation / regulating",
-        tips: "常修饰过去分词形容词（如 regularly scheduled meeting，“定期安排的会议”）或实义动词。注意不要与同词根的 regulate（监管）混淆。",
-        desc: "The team holds a regularly scheduled meeting."
+        desc: "He emphatically said no."
     }
 ];
 
 
 // 2. 核心真题库 (Questions Database)
-// category: "练习" (id 1-9, 難易度やや低め) / "本番" (id 10-18, 元問題)
+// category: "練習" (id 1-10) / "本番" (id 11-20)
 const questionsDatabase = [
-    // ======================== 练习问题 (id 1-9) ========================
+    // ======================== 練習 (id 1-10) ========================
+    // [0001]
     {
         id: 1,
+        target: "donation",
+        category: "練習",
+        stem: "________ to the local library are always welcome.",
+        options: ["Donate", "Donating", "Donated", "Donations"],
+        correct: "Donations",
+        explanations: {
+            guide: "空格位于句首，后面是谓语动词 are，空格处需要作主语的复数名词，选 Donations（捐赠）。",
+            family: "Donate (v.捐赠) | Donating (v-ing/动名词，捐赠) | Donated (v-ed过去式/过去分词) | Donations (n.复数，捐赠/捐款)。",
+            details: "Donate 为动词原形，Donated 为过去式/过去分词，均不能作主语。动名词 Donating 作主语时视为单数，与复数谓语 are 不一致。",
+            cn: "对当地图书馆的捐赠总是受欢迎的。",
+            jp: "地元の図書館への寄付（Donations）はいつでも歓迎されます。"
+        }
+    },
+    // [0002]
+    {
+        id: 2,
+        target: "extensive",
+        category: "練習",
+        stem: "The team did an ________ study of the market.",
+        options: ["extend", "extensive", "extensively", "extension"],
+        correct: "extensive",
+        explanations: {
+            guide: "空格处于冠词 an 与名词 study 之间，需要填入修饰名词的形容词，选 extensive（详细的/全面的）。",
+            family: "extend (v.延伸/扩大) | extensive (adj.广泛的/详细的) | extensively (adv.广泛地) | extension (n.延伸/延期)。",
+            details: "副词 extensively 不能直接修饰名词 study；名词 extension 与 study 搭配语义不通；动词 extend 不能置于冠词与名词之间。",
+            cn: "该团队对市场做了一项全面的研究。",
+            jp: "そのチームは市場について詳細な（extensive）調査を行いました。"
+        }
+    },
+    // [0003]
+    {
+        id: 3,
         target: "agreeable",
-        category: "练习",
+        category: "練習",
         stem: "Our stay at the seaside hotel was very ________.",
         options: ["agreeable", "agree", "agreement", "agreeably"],
         correct: "agreeable",
@@ -116,10 +160,11 @@ const questionsDatabase = [
             jp: "海辺のホテルでの滞在はとても快適（agreeable）でした。"
         }
     },
+    // [0004]
     {
-        id: 2,
+        id: 4,
         target: "entry",
-        category: "练习",
+        category: "練習",
         stem: "________ for the art contest are displayed in the main hall.",
         options: ["Enter", "Entered", "Entering", "Entries"],
         correct: "Entries",
@@ -131,10 +176,11 @@ const questionsDatabase = [
             jp: "アートコンテストの応募作品（Entries）はメインホールに展示されています。"
         }
     },
+    // [0005]
     {
-        id: 3,
+        id: 5,
         target: "legislation",
-        category: "练习",
+        category: "練習",
         stem: "The city council passed new ________ to improve public safety.",
         options: ["legislation", "legislate", "legislated", "legislates"],
         correct: "legislation",
@@ -146,10 +192,11 @@ const questionsDatabase = [
             jp: "市議会は公共の安全を改善するための新しい法律（legislation）を可決しました。"
         }
     },
+    // [0006]
     {
-        id: 4,
+        id: 6,
         target: "open",
-        category: "练习",
+        category: "練習",
         stem: "The new coffee shop ________ yesterday morning at 8:00.",
         options: ["opening", "to open", "opener", "opened"],
         correct: "opened",
@@ -161,10 +208,11 @@ const questionsDatabase = [
             jp: "新しいコーヒーショップは昨日午前8時にオープン（opened）しました。"
         }
     },
+    // [0007]
     {
-        id: 5,
+        id: 7,
         target: "particularly",
-        category: "练习",
+        category: "練習",
         stem: "The customer service at the store was ________ helpful.",
         options: ["particular", "particularity", "particulars", "particularly"],
         correct: "particularly",
@@ -176,10 +224,11 @@ const questionsDatabase = [
             jp: "その店のカスタマーサービスは特に（particularly）親切で役に立ちました。"
         }
     },
+    // [0008]
     {
-        id: 6,
+        id: 8,
         target: "addition",
-        category: "练习",
+        category: "練習",
         stem: "Everyone in the office welcomed the ________ of a new team member.",
         options: ["additive", "addition", "added", "add"],
         correct: "addition",
@@ -191,10 +240,11 @@ const questionsDatabase = [
             jp: "オフィスの全員が、新しいチームメンバーの加入（addition）を歓迎しました。"
         }
     },
+    // [0009]
     {
-        id: 7,
+        id: 9,
         target: "promptly",
-        category: "练习",
+        category: "練習",
         stem: "The morning train always leaves ________ at 7:30.",
         options: ["prompt", "prompted", "promptly", "promptness"],
         correct: "promptly",
@@ -206,10 +256,11 @@ const questionsDatabase = [
             jp: "朝の電車はいつも7時30分きっかり（promptly）に出発します。"
         }
     },
+    // [0010]
     {
-        id: 8,
+        id: 10,
         target: "emphatically",
-        category: "练习",
+        category: "練習",
         stem: "The manager ________ refused to change the delivery date.",
         options: ["emphasized", "emphatic", "emphatically", "emphasis"],
         correct: "emphatically",
@@ -221,25 +272,43 @@ const questionsDatabase = [
             jp: "マネージャーは納期を変更することをきっぱりと（emphatically）拒否しました。"
         }
     },
+
+    // ======================== 本番 (id 11-20) ========================
+    // [0001]
     {
-        id: 9,
-        target: "regularly",
-        category: "练习",
-        stem: "We hold a ________ scheduled meeting every Monday morning.",
-        options: ["regulating", "regularly", "regulate", "regulation"],
-        correct: "regularly",
+        id: 11,
+        target: "donation",
+        category: "本番",
+        stem: "________ to the Queensland Museum from local residents and corporations are welcome but entirely optional.",
+        options: ["Donate", "Donating", "Donated", "Donations"],
+        correct: "Donations",
         explanations: {
-            guide: "空格后是过去分词形容词 scheduled（安排好的），需要填入副词进行修饰，选 regularly（定期地）。",
-            family: "regulating (v-ing/动名词，管理/规范) | regularly (adv.定期地/经常地) | regulate (v.监管/规范) | regulation (n.规章/法规)。",
-            details: "句尾的 every Monday morning 提示了周期性，regularly scheduled meeting 意为“定期安排的会议”。其余三项在词性与语义上均不合适。",
-            cn: "我们每周一早上举行一次定期例会。",
-            jp: "私たちは毎週月曜日の朝に、定期的に（regularly）予定された会議を開いています。"
+            guide: "开头的空格处为主语，to...corporations 为主语的修饰语，谓语动词是 are。也就是说，空格处需要填上充当主语的复数形式的名词。因此，正确答案为 (D) Donations。",
+            family: "Donate (v.捐赠) | Donating (v-ing/动名词，捐赠) | Donated (v-ed过去式/过去分词) | Donations (n.复数，捐赠/捐款)。",
+            details: "(B) Donating 也可以作为动名词发挥名词的作用，但由于看作单数，和谓语动词 are 的形式不一致。(A) 为动词原形，(C) 是其过去式/过去分词，两者都不能作为主语。",
+            cn: "欢迎当地居民和企业对于昆士兰博物馆的捐赠，但捐赠完全是自愿的。",
+            jp: "地元住民や企業からクイーンズランド博物館への寄付（Donations）は歓迎されますが、完全に任意です。"
         }
     },
-
-    // ======================== 本番问题 (id 10-18) ========================
+    // [0002]
     {
-        id: 10,
+        id: 12,
+        target: "extensive",
+        category: "本番",
+        stem: "Roux Corporation conducted an ________ analysis on its new product by surveying its customers.",
+        options: ["extend", "extensive", "extensively", "extension"],
+        correct: "extensive",
+        explanations: {
+            guide: "该句的主语 (S) 为 Roux Corporation，谓语动词 (V) 为 conducted，宾语 (O) 为 analysis。句子不缺少要素，空格处缺少的是修饰语。这里是“冠词 ________ 名词”的形式，空格处修饰紧跟其后的名词 analysis。由于修饰名词的是形容词，所以 (B) extensive（广泛的，详细的）是正确答案。",
+            family: "extend (v.延伸/扩大) | extensive (adj.广泛的/详细的) | extensively (adv.广泛地) | extension (n.延伸/延期)。",
+            details: "(A) 是动词，(C) 是副词，(D) 是名词。(C) 虽然也是修饰语，但副词修饰名词以外的其他词类及句子。",
+            cn: "Roux 公司通过调查其客户，对其新产品进行了一项详细的分析。",
+            jp: "ルークス社は顧客へのアンケート調査を通じて、自社の新製品について詳細な（extensive）分析を行いました。"
+        }
+    },
+    // [0003]
+    {
+        id: 13,
         target: "agreeable",
         category: "本番",
         stem: "The weather in Merizo is very ________ year-round, though there are showers almost daily from December through March.",
@@ -253,8 +322,9 @@ const questionsDatabase = [
             jp: "メリゾの天気は1年を通してとても快適（agreeable）ですが、12月から3月まではほぼ毎日通り雨があります。"
         }
     },
+    // [0004]
     {
-        id: 11,
+        id: 14,
         target: "entry",
         category: "本番",
         stem: "________ for the competition should be submitted by November 28 at the latest.",
@@ -268,8 +338,9 @@ const questionsDatabase = [
             jp: "コンテストの応募作品（Entries）は、遅くとも11月28日までに提出されるべきです。"
         }
     },
+    // [0005]
     {
-        id: 12,
+        id: 15,
         target: "legislation",
         category: "本番",
         stem: "Creek County approved ________ to create a transportation council, which will coordinate the planning of new roads and tunnels.",
@@ -283,8 +354,9 @@ const questionsDatabase = [
             jp: "クリーク郡は、新しい道路やトンネルの計画を調整する交通評議会を設立するための法律（legislation）を承認しました。"
         }
     },
+    // [0006]
     {
-        id: 13,
+        id: 16,
         target: "open",
         category: "本番",
         stem: "The award ceremony ________ with a speech by the Chief Executive Officer, Harry Robinson.",
@@ -298,8 +370,9 @@ const questionsDatabase = [
             jp: "授賞式は、最高経営責任者（CEO）のハリー・ロビンソン氏のスピーチで始まりました（opened）。"
         }
     },
+    // [0007]
     {
-        id: 14,
+        id: 17,
         target: "particularly",
         category: "本番",
         stem: "The ensemble's performance was ________ impressive because they decided to enter the contest at the last minute.",
@@ -313,8 +386,9 @@ const questionsDatabase = [
             jp: "そのアンサンブルの演奏は、土壇場でコンテストへの参加を決めたにもかかわらず、特に（particularly）印象的でした。"
         }
     },
+    // [0008]
     {
-        id: 15,
+        id: 18,
         target: "addition",
         category: "本番",
         stem: "Ogawara Electronics is going to relocate its corporate headquarters to a larger facility in order to accommodate the ________ of a legal department.",
@@ -328,8 +402,9 @@ const questionsDatabase = [
             jp: "大河原電機は、法務部の新設（addition）に対応するために、本社をより大きな施設へ移転する予定です。"
         }
     },
+    // [0009]
     {
-        id: 16,
+        id: 19,
         target: "promptly",
         category: "本番",
         stem: "The shareholders meeting will begin ________ at 2 P.M., so all presenters should be well prepared by that time.",
@@ -343,8 +418,9 @@ const questionsDatabase = [
             jp: "株主総会は午後2時ちょうど（promptly）に始まるため、すべての発表者はその時間までに十分な準備をしておくべきです。"
         }
     },
+    // [0010]
     {
-        id: 17,
+        id: 20,
         target: "emphatically",
         category: "本番",
         stem: "During yesterday's press conference, Mr. Shimura ________ denied that the company would acquire Seattle-based White Corporation.",
@@ -356,21 +432,6 @@ const questionsDatabase = [
             details: "SV 之间填副词是词性题的常见题型。emphasized 是动词 emphasize 的过去式/过去分词，emphatic 是形容词，emphasis 是名词。",
             cn: "在昨天的记者会上，志村先生断然否认公司会收购总部位于西雅图的 White 集团。",
             jp: "昨日の記者会見で、志村氏は同社がシアトルを拠点とするホワイト社を買収するという話をきっぱりと（emphatically）否定しました。"
-        }
-    },
-    {
-        id: 18,
-        target: "regularly",
-        category: "本番",
-        stem: "A proposal to upgrade the data security software will be considered at the next ________ scheduled meeting.",
-        options: ["regulating", "regularly", "regulate", "regulation"],
-        correct: "regularly",
-        explanations: {
-            guide: "排除空格后 at the next scheduled meeting 前后衔接完整，空格处应填修饰语。修饰形容词 scheduled 的是副词 regularly（定期地）。",
-            family: "regulating (v-ing/动名词，管理/规范) | regularly (adv.定期地/经常地) | regulate (v.监管/规范) | regulation (n.规章/法规)。",
-            details: "regularly scheduled meeting 意为“定期预先安排的会议”。regulating 是 regulate 的现在分词/动名词，regulation 是名词。若选项同时含形容词和副词，需结合句意判断。",
-            cn: "下次的定期例会将讨论一项升级数据保护软件的提案。",
-            jp: "データセキュリティソフトウェアをアップグレードする提案は、次回の定期（regularly）会議で検討される予定です。"
         }
     }
 ];

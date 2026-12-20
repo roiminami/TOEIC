@@ -223,6 +223,6 @@ const toeicModulesConfig = [
 
     // 🤝 Part5（ 1 - 2000語）
 
-    { id: 1001, title: "第 1 - 9 問", unit: "p1-9", book: "Part5", section: "词性基础-小试牛刀", type: "standard" },
+    { id: 1001, title: "0001 - 0010 問", unit: "p0001-0010", book: "Part5", section: "词性基础-小试牛刀", type: "standard" },
 
 ];
