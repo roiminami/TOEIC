@@ -171,6 +171,23 @@
             color: var(--washi-card);
             border-color: var(--sumi);
         }
+
+        body.gt-click-on .gt-word-token {
+            cursor: pointer;
+            border-radius: 3px;
+            transition: background-color 0.14s ease, color 0.14s ease;
+        }
+        body.gt-click-on .gt-word-token:hover {
+            background-color: #FAF3E3;
+            color: #9A6B2F;
+            text-decoration: underline dotted #9A6B2F;
+            text-underline-offset: 3px;
+        }
+        .gt-toggle-btn.is-on {
+            background-color: #FAF3E3;
+            border-color: #9A6B2F;
+            color: #9A6B2F;
+        }
     </style>
 </head>
 <body class="flex flex-col antialiased overflow-x-clip">
@@ -329,6 +346,7 @@
                     </h3>
                     <div class="text-xs text-[#57524A] leading-[1.85] space-y-0.5">
                         <p>・カードを押すと、中日対訳・派生語・出題ポイントが開き、見出し語が発音されます。</p>
+                        <p>・右上のリンクボタンを押すと、Google翻訳を新規タブで開き、意味・例文ごと単語帳へ登録します。</p>
                         <p>・例文を押すと音声のみ再生されます。仕上げに「二 実践演習」へお進みください。</p>
                     </div>
                 </div>
@@ -366,6 +384,12 @@
                     <div class="flex flex-wrap items-center gap-2.5 min-w-0">
                         <select id="diffFilterSelect" onchange="changeDifficultyFilter(this.value)" aria-label="カテゴリで絞り込み" class="hidden bg-[#F6F3EC] text-[13px] sm:text-xs text-[#22201C] font-medium px-2.5 py-2 sm:py-1.5 rounded-lg border border-[#E1DCCF] focus:outline-none focus:border-[#9A6B2F] cursor-pointer transition-colors max-w-[210px] sm:max-w-none truncate"></select>
                         <span id="practice-mode-badge" class="text-[11px] text-[#8B8478] tracking-[0.04em]">ランダム出題</span>
+                        <button type="button" id="gt-toggle-btn" onclick="toggleGtClickMode()"
+                                class="gt-toggle-btn is-on inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-[#E1DCCF] bg-[#F6F3EC] text-[10px] font-medium text-[#57524A] transition-colors cursor-pointer whitespace-nowrap"
+                                title="問題文・解説の英単語クリックでGoogle翻訳を開き単語帳へ仮登録します">
+                            <i data-lucide="external-link" class="w-3 h-3"></i>
+                            <span id="gt-toggle-label">クリック翻訳・登録: ON</span>
+                        </button>
                     </div>
                     <div class="flex items-center gap-2 ml-auto">
                         <button type="button" onclick="prevQuestion()" aria-label="前の問題へ" class="w-9 h-9 sm:w-8 sm:h-8 rounded-lg bg-[#EFECE3] border border-[#E1DCCF] flex items-center justify-center text-[#57524A] hover:text-[#22201C] hover:border-[#C7B99D] transition-colors cursor-pointer">
@@ -470,16 +494,21 @@
                     </div>
                 </div>
 
-                <!-- 検索なし・手書きメモ形式のクイック単語登録 -->
+                <!-- クイック単語メモ登録（Google翻訳連携＋手入力メモ） -->
                 <div class="washi-panel rounded-2xl p-5 sm:p-6 space-y-3.5">
-                    <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#EFECE3]">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#EFECE3]">
                         <h3 class="font-mincho text-sm font-bold text-[#22201C] tracking-[0.08em] flex items-center gap-2">
                             <i data-lucide="pen-line" class="w-4 h-4 text-[#9A6B2F]" stroke-width="1.5"></i>
                             <span>単語メモを追加</span>
                         </h3>
-                        <button type="button" onclick="grabSelectionToQuickMemo()" class="text-[10px] font-medium text-[#9A6B2F] hover:text-[#22201C] bg-[#FAF3E3] border border-[#E8D4A2] px-2.5 py-1 rounded-md transition-colors cursor-pointer whitespace-nowrap min-h-[30px]">
-                            選択語を引用
-                        </button>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="grabSelectionAndTranslate()" class="text-[10px] font-medium text-[#FCFBF7] bg-[#9A6B2F] hover:bg-[#825925] px-2.5 py-1 rounded-md transition-colors cursor-pointer whitespace-nowrap min-h-[30px]">
+                                選択語を翻訳＆登録
+                            </button>
+                            <button type="button" onclick="grabSelectionToQuickMemo()" class="text-[10px] font-medium text-[#9A6B2F] hover:text-[#22201C] bg-[#FAF3E3] border border-[#E8D4A2] px-2.5 py-1 rounded-md transition-colors cursor-pointer whitespace-nowrap min-h-[30px]">
+                                引用
+                            </button>
+                        </div>
                     </div>
 
                     <div class="space-y-2.5">
@@ -499,7 +528,7 @@
 
                     <div class="flex items-center justify-between gap-2 pt-1">
                         <span id="quick-wb-feedback" class="text-[11px] text-[#2E6B53] font-medium min-h-[16px]"></span>
-                        <div class="flex items-center gap-2">
+                        <div class="flex items-center gap-2 shrink-0">
                             <button type="button" onclick="switchTab('wordbook')" class="text-[11px] text-[#57524A] hover:text-[#22201C] px-2.5 py-1.5 cursor-pointer">
                                 一覧へ
                             </button>
@@ -588,7 +617,7 @@
             </div>
         </div>
 
-        <!-- 五、単語帳・特訓（検索なし・自分のメモ形式） -->
+        <!-- 五、単語帳・特訓 -->
         <div id="panel-wordbook" class="tab-panel hidden space-y-6 fade-in-soft">
             <!-- サブモード切替 -->
             <div class="flex flex-wrap items-center justify-between gap-3">
@@ -621,7 +650,7 @@
                             <span>新しい単語をメモ登録</span>
                         </h3>
                         <p class="text-[11px] text-[#8B8478] mt-1 leading-[1.7]">
-                            辞書検索は行わず、自分の言葉で意味や覚え方を書き留めます。
+                            クリック翻訳で仮登録した単語の意味を追記したり、自分の言葉でメモを残せます。
                         </p>
                     </div>
 
@@ -1286,7 +1315,12 @@
                             <span class="text-[10px] font-medium text-[#9A6B2F] bg-[#FAF3E3] border border-[#E8D4A2]/80 px-1.5 py-0.5 rounded shrink-0">${v.pos || ''}</span>
                             <span class="text-[15px] font-semibold text-[#22201C] group-hover:text-[#9A6B2F] transition-colors break-words">${v.word || ''}</span>
                         </div>
-                        <span class="font-mono-num text-[10px] text-[#8B8478] shrink-0">${v.ipa || ''}</span>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span class="font-mono-num text-[10px] text-[#8B8478]">${v.ipa || ''}</span>
+                            <button type="button" class="vocab-gt-btn w-7 h-7 rounded-md bg-[#F6F3EC] border border-[#E1DCCF] text-[#9A6B2F] hover:border-[#9A6B2F] hover:bg-[#FAF3E3] flex items-center justify-center cursor-pointer" title="Google翻訳＆単語帳登録" aria-label="Google翻訳＆単語帳登録">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
                     </div>
                     <div class="text-xs text-[#57524A] italic border-l-2 border-[#9A6B2F]/60 pl-3 py-1.5 bg-[#F6F3EC]/70 rounded-r-md flex items-center justify-between gap-2 group/sentence">
                         <span class="leading-[1.7] break-words">"${v.desc || ''}"</span>
@@ -1312,6 +1346,15 @@
                     exampleDiv.addEventListener('click', (e) => {
                         e.stopPropagation();
                         speakText(v.desc);
+                    });
+                }
+
+                const gtCardBtn = card.querySelector('.vocab-gt-btn');
+                if (gtCardBtn) {
+                    gtCardBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const meaning = [v.jp, v.cn].map(s => String(s || '').trim()).filter(Boolean).join(' / ');
+                        translateAndAutoRegister(v.word, { meaning, note: v.desc || '' });
                     });
                 }
 
@@ -1388,22 +1431,40 @@
             updateFavoriteButtonUI(q.id);
 
             document.getElementById('q-stem').innerHTML = q.stem;
+            wrapClickableWords(document.getElementById('q-stem'));
 
             const optsContainer = document.getElementById('q-options-container');
             optsContainer.innerHTML = '';
             (q.shuffledOptions || q.options || []).forEach((opt, idx) => {
                 const label = String.fromCharCode(65 + idx);
+                const row = document.createElement('div');
+                row.className = 'flex items-stretch gap-1.5';
+
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = "option-row w-full text-left px-4 py-3.5 min-h-[48px] rounded-xl flex items-center gap-3.5 text-sm text-[#22201C] cursor-pointer focus:outline-none";
+                btn.className = "option-row flex-1 min-w-0 text-left px-4 py-3.5 min-h-[48px] rounded-xl flex items-center gap-3.5 text-sm text-[#22201C] cursor-pointer focus:outline-none";
                 btn.onclick = () => {
                     if (answeredList[q.id]) return;
                     selectedOption = opt;
-                    optsContainer.querySelectorAll('button').forEach(b => b.classList.remove('is-selected'));
+                    optsContainer.querySelectorAll('.option-row').forEach(b => b.classList.remove('is-selected'));
                     btn.classList.add('is-selected');
                 };
                 btn.innerHTML = `<span class="w-7 h-7 rounded-md bg-[#EFECE3] border border-[#E1DCCF] text-[#57524A] font-mincho font-semibold text-xs flex items-center justify-center shrink-0">${label}</span><span class="break-words">${wbEscape(opt)}</span>`;
-                optsContainer.appendChild(btn);
+
+                const gtBtn = document.createElement('button');
+                gtBtn.type = 'button';
+                gtBtn.className = 'w-9 shrink-0 rounded-xl bg-[#F6F3EC] border border-[#E1DCCF] text-[#9A6B2F] hover:border-[#9A6B2F] hover:bg-[#FAF3E3] flex items-center justify-center transition-colors cursor-pointer';
+                gtBtn.title = `Google翻訳＆単語帳登録: ${opt}`;
+                gtBtn.setAttribute('aria-label', `Google翻訳＆単語帳登録: ${opt}`);
+                gtBtn.innerHTML = '<i data-lucide="external-link" class="w-3.5 h-3.5"></i>';
+                gtBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    translateAndAutoRegister(opt);
+                });
+
+                row.appendChild(btn);
+                row.appendChild(gtBtn);
+                optsContainer.appendChild(row);
             });
 
             if (answeredList[q.id]) renderAnsweredState(q, answeredList[q.id].chosen);
@@ -1470,20 +1531,37 @@
             optsContainer.innerHTML = '';
             (q.shuffledOptions || q.options || []).forEach((opt, idx) => {
                 const label = String.fromCharCode(65 + idx);
+                const row = document.createElement('div');
+                row.className = 'flex items-stretch gap-1.5';
+
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.disabled = true;
                 if (opt === q.correct) {
-                    btn.className = "option-row is-correct w-full text-left px-4 py-3.5 min-h-[48px] rounded-xl flex items-center gap-3.5 text-sm text-[#22201C] font-medium cursor-default";
+                    btn.className = "option-row is-correct flex-1 min-w-0 text-left px-4 py-3.5 min-h-[48px] rounded-xl flex items-center gap-3.5 text-sm text-[#22201C] font-medium cursor-default";
                     btn.innerHTML = `<span class="w-7 h-7 rounded-md bg-[#2E6B53] border border-[#2E6B53] text-[#FCFBF7] font-mincho font-semibold text-xs flex items-center justify-center shrink-0">${label}</span><span class="break-words">${wbEscape(opt)}</span>`;
                 } else if (opt === chosenOpt) {
-                    btn.className = "option-row is-wrong w-full text-left px-4 py-3.5 min-h-[48px] rounded-xl flex items-center gap-3.5 text-sm text-[#22201C] font-medium cursor-default";
+                    btn.className = "option-row is-wrong flex-1 min-w-0 text-left px-4 py-3.5 min-h-[48px] rounded-xl flex items-center gap-3.5 text-sm text-[#22201C] font-medium cursor-default";
                     btn.innerHTML = `<span class="w-7 h-7 rounded-md bg-[#9B3E3B] border border-[#9B3E3B] text-[#FCFBF7] font-mincho font-semibold text-xs flex items-center justify-center shrink-0">${label}</span><span class="break-words">${wbEscape(opt)}</span>`;
                 } else {
-                    btn.className = "option-row opacity-45 w-full text-left px-4 py-3.5 min-h-[48px] rounded-xl flex items-center gap-3.5 text-sm text-[#8B8478] cursor-default";
+                    btn.className = "option-row opacity-45 flex-1 min-w-0 text-left px-4 py-3.5 min-h-[48px] rounded-xl flex items-center gap-3.5 text-sm text-[#8B8478] cursor-default";
                     btn.innerHTML = `<span class="w-7 h-7 rounded-md bg-[#EFECE3] border border-[#E1DCCF] text-[#8B8478] font-mincho font-semibold text-xs flex items-center justify-center shrink-0">${label}</span><span class="break-words">${wbEscape(opt)}</span>`;
                 }
-                optsContainer.appendChild(btn);
+
+                const gtBtn = document.createElement('button');
+                gtBtn.type = 'button';
+                gtBtn.className = 'w-9 shrink-0 rounded-xl bg-[#F6F3EC] border border-[#E1DCCF] text-[#9A6B2F] hover:border-[#9A6B2F] hover:bg-[#FAF3E3] flex items-center justify-center transition-colors cursor-pointer';
+                gtBtn.title = `Google翻訳＆単語帳登録: ${opt}`;
+                gtBtn.setAttribute('aria-label', `Google翻訳＆単語帳登録: ${opt}`);
+                gtBtn.innerHTML = '<i data-lucide="external-link" class="w-3.5 h-3.5"></i>';
+                gtBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    translateAndAutoRegister(opt);
+                });
+
+                row.appendChild(btn);
+                row.appendChild(gtBtn);
+                optsContainer.appendChild(row);
             });
 
             const highlightClass = isCorrect
@@ -1513,6 +1591,11 @@
             document.getElementById('ana-details').innerHTML = exp.details || '-';
             document.getElementById('ana-cn').textContent = exp.cn || '-';
             document.getElementById('ana-jp').textContent = exp.jp || '-';
+
+            wrapClickableWords(document.getElementById('q-stem'));
+            wrapClickableWords(document.getElementById('ana-guide'));
+            wrapClickableWords(document.getElementById('ana-family'));
+            wrapClickableWords(document.getElementById('ana-details'));
             refreshIcons();
         }
 
@@ -1919,8 +2002,7 @@
         }
 
         /* =========================================================
-         * 単語帳（検索なし・自分のメモ形式）＆ オフライン特訓モジュール
-         * 既存データ・既存ロジックとは完全に独立
+         * 単語帳 ＆ オフライン特訓モジュール
          * ========================================================= */
         const WORDBOOK_STORAGE_KEY = 'toeic_my_wordbook_v1';
         let wordbookEntries = [];
@@ -1996,6 +2078,8 @@
                     }
                 });
             }
+
+            initGtClickTranslate();
         }
 
         function grabSelectionToQuickMemo() {
@@ -2062,6 +2146,11 @@
                 const editTarget = wordbookEntries.find(e => e.id === wbEditingId);
                 doSave(editTarget);
                 cancelWordbookEdit();
+                return true;
+            }
+
+            if (existing && !String(existing.meaning || '').trim()) {
+                doSave(existing);
                 return true;
             }
 
@@ -2209,7 +2298,7 @@
                 container.innerHTML = `
                     <div class="col-span-full text-center py-12 space-y-1.5">
                         <p class="font-mincho text-sm text-[#57524A]">登録された単語メモはありません</p>
-                        <p class="text-[11px] text-[#8B8478]">左のフォーム、または「二 実践演習」右側のメモ欄から追加できます。</p>
+                        <p class="text-[11px] text-[#8B8478]">左のフォーム、または「二 実践演習」の単語クリック／右側のメモ欄から追加できます。</p>
                     </div>
                 `;
                 return;
@@ -2245,6 +2334,15 @@
                 speakBtn.innerHTML = '<i data-lucide="volume-2" class="w-3.5 h-3.5"></i>';
                 speakBtn.addEventListener('click', () => speakText(entry.word));
 
+                const gtEntryBtn = document.createElement('a');
+                gtEntryBtn.href = buildGoogleTranslateUrl(entry.word);
+                gtEntryBtn.target = '_blank';
+                gtEntryBtn.rel = 'noopener noreferrer';
+                gtEntryBtn.className = 'w-8 h-8 sm:w-7 sm:h-7 rounded-md bg-[#FCFBF7] border border-[#E1DCCF] text-[#9A6B2F] hover:border-[#9A6B2F] flex items-center justify-center';
+                gtEntryBtn.title = 'Google翻訳で開く';
+                gtEntryBtn.setAttribute('aria-label', 'Google翻訳で開く');
+                gtEntryBtn.innerHTML = '<i data-lucide="external-link" class="w-3.5 h-3.5"></i>';
+
                 const editBtn = document.createElement('button');
                 editBtn.type = 'button';
                 editBtn.className = 'w-8 h-8 sm:w-7 sm:h-7 rounded-md bg-[#FCFBF7] border border-[#E1DCCF] text-[#57524A] hover:text-[#22201C] flex items-center justify-center cursor-pointer';
@@ -2260,6 +2358,7 @@
                 delBtn.addEventListener('click', () => deleteWordbookEntry(entry.id));
 
                 actions.appendChild(speakBtn);
+                actions.appendChild(gtEntryBtn);
                 actions.appendChild(editBtn);
                 actions.appendChild(delBtn);
 
@@ -2268,7 +2367,9 @@
 
                 const body = document.createElement('div');
                 body.className = 'space-y-1.5';
-                body.innerHTML = `<p class="text-xs text-[#22201C] leading-[1.75] whitespace-pre-line break-words">${wbEscape(entry.meaning)}</p>`;
+                body.innerHTML = String(entry.meaning || '').trim()
+                    ? `<p class="text-xs text-[#22201C] leading-[1.75] whitespace-pre-line break-words">${wbEscape(entry.meaning)}</p>`
+                    : `<p class="text-xs text-[#8B8478] italic leading-[1.75]">（意味未入力 — 右上の翻訳ボタンで確認し、編集から追記できます）</p>`;
                 if (entry.note) {
                     body.innerHTML += `<p class="text-[11px] text-[#57524A] leading-[1.65] border-l-2 border-[#9A6B2F]/50 pl-2.5 whitespace-pre-line break-words">${wbEscape(entry.note)}</p>`;
                 }
@@ -2352,6 +2453,14 @@
             if (pool.length === 0) {
                 showCustomAlert('対象がありません', 'この出題対象には単語が登録されていません。\n先に自分のメモを登録するか、対象を変更してください。', 'warning');
                 return;
+            }
+
+            if (wbDrillType === 'spell') {
+                pool = pool.filter(item => String(item.meaning || '').trim().length > 0);
+                if (pool.length === 0) {
+                    showCustomAlert('意味が未入力です', 'スペル特訓には意味メモが入力された単語が必要です。\n先にGoogle翻訳で確認して意味を追記してください。', 'warning');
+                    return;
+                }
             }
 
             wbDrillQueue = pool.sort(() => Math.random() - 0.5);
@@ -2493,6 +2602,9 @@
                 });
                 setTimeout(() => inputEl.focus(), 50);
             } else {
+                const meaningHtml = String(item.meaning || '').trim()
+                    ? wbEscape(item.meaning)
+                    : '<span class="text-[#8B8478] italic text-sm">（意味未入力）</span>';
                 stage.innerHTML = `
                     <div class="max-w-lg mx-auto space-y-6 fade-in-soft">
                         <div class="space-y-2 text-left">
@@ -2518,7 +2630,7 @@
 
                             <div id="wb-card-answer" class="${wbDrillRevealed ? 'block' : 'hidden'} pt-5 mt-3 border-t border-[#E1DCCF] space-y-2 text-left fade-in-soft">
                                 <span class="text-[10px] text-[#8B8478] tracking-[0.1em] block">自分の意味メモ</span>
-                                <p class="text-base font-medium text-[#22201C] leading-[1.7] whitespace-pre-line break-words">${wbEscape(item.meaning)}</p>
+                                <p class="text-base font-medium text-[#22201C] leading-[1.7] whitespace-pre-line break-words">${meaningHtml}</p>
                                 ${item.note ? `<p class="text-xs text-[#57524A] italic border-l-2 border-[#9A6B2F]/60 pl-3 py-1 leading-[1.7] whitespace-pre-line break-words">${wbEscape(item.note)}</p>` : ''}
                             </div>
                         </div>
@@ -2564,6 +2676,211 @@
             }
             refreshIcons();
         }
+
+        /* =========================================================
+         * 単語クリック → Google翻訳（新規タブ）＆ 単語帳へ自動登録
+         * ========================================================= */
+        const GT_CLICK_STORAGE_KEY = 'toeic_gt_click_enabled_v1';
+        let gtClickEnabled = localStorage.getItem(GT_CLICK_STORAGE_KEY) !== '0';
+        let wbToastTimer = null;
+
+        function cleanClickedWord(raw) {
+            const cleaned = String(raw || '')
+                .replace(/[’‘]/g, "'")
+                .trim()
+                .replace(/^[-']+|[-']+$/g, '')
+                .replace(/\s+/g, ' ');
+            return (cleaned.length >= 2 && /[A-Za-z]/.test(cleaned)) ? cleaned : '';
+        }
+
+        function buildGoogleTranslateUrl(word) {
+            return `https://translate.google.com/?hl=ja&sl=en&tl=ja&text=${encodeURIComponent(word)}&op=translate`;
+        }
+
+        function showWbToast(message) {
+            const el = document.getElementById('wb-toast');
+            if (!el) return;
+            el.textContent = message;
+            el.classList.remove('hidden');
+            if (wbToastTimer) clearTimeout(wbToastTimer);
+            wbToastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+        }
+
+        function syncGtToggleUI() {
+            document.body.classList.toggle('gt-click-on', gtClickEnabled);
+            const btn = document.getElementById('gt-toggle-btn');
+            const label = document.getElementById('gt-toggle-label');
+            if (btn) btn.classList.toggle('is-on', gtClickEnabled);
+            if (label) label.textContent = gtClickEnabled ? 'クリック翻訳・登録: ON' : 'クリック翻訳・登録: OFF';
+        }
+
+        function toggleGtClickMode() {
+            gtClickEnabled = !gtClickEnabled;
+            localStorage.setItem(GT_CLICK_STORAGE_KEY, gtClickEnabled ? '1' : '0');
+            syncGtToggleUI();
+            showWbToast(gtClickEnabled ? 'クリック翻訳・自動登録を ON にしました' : 'クリック翻訳・自動登録を OFF にしました');
+        }
+
+        function findMeaningFromVocabBank(word) {
+            const key = word.toLowerCase();
+            const found = getVocabDb().find(v => String(v.word || '').trim().toLowerCase() === key);
+            if (!found) return null;
+            const meaningParts = [found.jp, found.cn].map(s => String(s || '').trim()).filter(Boolean);
+            return {
+                meaning: meaningParts.join(' / '),
+                note: String(found.desc || '').trim()
+            };
+        }
+
+        function translateAndAutoRegister(rawWord, preset = null) {
+            const cleanWord = cleanClickedWord(rawWord);
+            if (!cleanWord) return;
+
+            // 1. 新規タブでGoogle翻訳を開く（クリック処理内で同期的に呼ぶことでブロックを防ぐ）
+            window.open(buildGoogleTranslateUrl(cleanWord), '_blank', 'noopener,noreferrer');
+
+            // 2. 単語帳へ自動登録（重複時は新規作成しない／意味未入力なら補完）
+            const existing = wordbookEntries.find(
+                e => String(e.word || '').trim().toLowerCase() === cleanWord.toLowerCase()
+            );
+            const autoMeta = preset || findMeaningFromVocabBank(cleanWord);
+            let target = existing;
+            let statusLabel = '';
+
+            if (!existing) {
+                target = {
+                    id: 'wb_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    word: cleanWord,
+                    meaning: (autoMeta && autoMeta.meaning) ? autoMeta.meaning : '',
+                    note: (autoMeta && autoMeta.note) ? autoMeta.note : '',
+                    unit: window.unitParam || '1-10',
+                    mastered: false,
+                    correctCount: 0,
+                    wrongCount: 0,
+                    createdAt: Date.now()
+                };
+                wordbookEntries.unshift(target);
+                saveWordbook();
+                renderWordbookList();
+                statusLabel = target.meaning ? '単語帳に登録（意味自動入力）' : '単語帳に仮登録（意味を追記可）';
+            } else if (!String(existing.meaning || '').trim() && autoMeta && autoMeta.meaning) {
+                existing.meaning = autoMeta.meaning;
+                if (!String(existing.note || '').trim() && autoMeta.note) existing.note = autoMeta.note;
+                existing.updatedAt = Date.now();
+                saveWordbook();
+                renderWordbookList();
+                statusLabel = '単語帳に意味を自動補完';
+            } else {
+                statusLabel = String(existing.meaning || '').trim()
+                    ? '登録済みの単語です'
+                    : '仮登録済み（意味を追記可）';
+            }
+
+            // 3. 右側のメモ欄にもセット（翻訳後に戻ってすぐ貼れる）
+            const wEl = document.getElementById('quick-wb-word');
+            const mEl = document.getElementById('quick-wb-meaning');
+            const nEl = document.getElementById('quick-wb-note');
+            const fb = document.getElementById('quick-wb-feedback');
+
+            if (wEl) wEl.value = cleanWord;
+            if (mEl) mEl.value = (target && target.meaning) ? target.meaning : '';
+            if (nEl) nEl.value = (target && target.note) ? target.note : '';
+            if (fb) {
+                fb.className = 'text-[11px] text-[#2E6B53] font-medium';
+                fb.textContent = `「${cleanWord}」: ${statusLabel}`;
+            }
+
+            showWbToast(`「${cleanWord}」をGoogle翻訳で開きました（${statusLabel}）`);
+        }
+
+        function grabSelectionAndTranslate() {
+            const selected = (window.getSelection ? window.getSelection().toString() : '').trim();
+            const fallback = (document.getElementById('quick-wb-word')?.value || '').trim();
+            const target = selected || fallback;
+            if (!target) {
+                const fb = document.getElementById('quick-wb-feedback');
+                if (fb) {
+                    fb.className = 'text-[11px] text-[#9B3E3B] font-medium';
+                    fb.textContent = '先に単語や熟語を選択してください';
+                    setTimeout(() => { if (fb) fb.textContent = ''; }, 2000);
+                }
+                return;
+            }
+            translateAndAutoRegister(target.slice(0, 80));
+        }
+
+        function wrapClickableWords(container) {
+            if (!container) return;
+            const walker = document.createTreeWalker(
+                container,
+                NodeFilter.SHOW_TEXT,
+                {
+                    acceptNode(node) {
+                        if (!node.nodeValue || !/[A-Za-z]{2,}/.test(node.nodeValue)) {
+                            return NodeFilter.FILTER_REJECT;
+                        }
+                        const parent = node.parentElement;
+                        if (!parent || parent.closest('.gt-word-token, button, a, input, textarea, select, script, style')) {
+                            return NodeFilter.FILTER_REJECT;
+                        }
+                        return NodeFilter.FILTER_ACCEPT;
+                    }
+                }
+            );
+
+            const nodes = [];
+            while (walker.nextNode()) nodes.push(walker.currentNode);
+
+            const wordRegex = /\b[A-Za-z][A-Za-z'’-]+\b/g;
+            nodes.forEach(textNode => {
+                const text = textNode.nodeValue;
+                let lastIndex = 0;
+                let match;
+                let changed = false;
+                const frag = document.createDocumentFragment();
+
+                wordRegex.lastIndex = 0;
+                while ((match = wordRegex.exec(text)) !== null) {
+                    const raw = match[0];
+                    const clean = cleanClickedWord(raw);
+                    if (!clean) continue;
+
+                    if (match.index > lastIndex) {
+                        frag.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+                    }
+                    const span = document.createElement('span');
+                    span.className = 'gt-word-token';
+                    span.dataset.word = clean;
+                    span.title = `クリックでGoogle翻訳＆単語帳登録: ${clean}`;
+                    span.textContent = raw;
+                    frag.appendChild(span);
+
+                    lastIndex = match.index + raw.length;
+                    changed = true;
+                }
+
+                if (!changed) return;
+                if (lastIndex < text.length) {
+                    frag.appendChild(document.createTextNode(text.slice(lastIndex)));
+                }
+                textNode.parentNode.replaceChild(frag, textNode);
+            });
+        }
+
+        function initGtClickTranslate() {
+            syncGtToggleUI();
+            document.addEventListener('click', (e) => {
+                if (!gtClickEnabled) return;
+                const token = e.target.closest('.gt-word-token');
+                if (!token) return;
+                // ドラッグ選択時は誤発火させない
+                const sel = (window.getSelection ? window.getSelection().toString() : '').trim();
+                if (sel.length > 0) return;
+                e.preventDefault();
+                e.stopPropagation();
+                translateAndAutoRegister(token.dataset.word || token.textContent || '');
+            });
+        }
     </script>
 
     <div id="login-modal" class="hidden fixed inset-0 bg-[#22201C]/45 backdrop-blur-sm flex items-center justify-center z-[10001] p-4">
@@ -2598,5 +2915,7 @@
             </div>
         </form>
     </div>
+
+    <div id="wb-toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[10002] bg-[#22201C] text-[#FCFBF7] text-xs px-4 py-2.5 rounded-xl shadow-xl border border-white/10 max-w-[92vw] text-center pointer-events-none"></div>
 </body>
 </html>
