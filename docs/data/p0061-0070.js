@@ -283,9 +283,9 @@ const questionsDatabase = [
         options: ["memory", "memorable", "memorize", "memorably"],
         correct: "memorable",
         explanations: {
-            guide: "空格前连词 and 用于 X and Y 的形式中，基本上前后排列相同的词性。这里是“形容词 + and ________”的形式，所以空格处应填形容词（B）memorable（难忘的）。",
+            guide: "空格前连词 and 用于 X and Y 的形式中，基本上前后排列相同的词性。这里是“形容词 + and ________”的形式，所以空格处应填形容词 memorable（难忘的）。",
             family: "memory (n.记忆) | memorable (adj.难忘的) | memorize (v.记住) | memorably (adv.留在记忆中地/令人难忘地)。",
-            details: "（A）“记忆”是名词。（C）“记忆”是动词。（D）“留在记忆中地”是副词。",
+            details: "memory “记忆”是名词。memorize “记忆”是动词。memorably “留在记忆中地”是副词。",
             cn: "一位参加了马克斯·卡本妮新音乐剧首夜演出的评论家评价其是振奋人心且难忘的。",
             jp: "マックス・カベルネの新しいミュージカルの初日に出席した評論家は、それがわくわくして記憶に残る（memorable）ものだったと報じました。"
         }
@@ -299,9 +299,9 @@ const questionsDatabase = [
         options: ["easy", "easily", "ease", "easier"],
         correct: "ease",
         explanations: {
-            guide: "空格前连词 and 用于 X, Y, and Z 的形式中时，XYZ 为相同词性排列连接在一起。这里 X 和 Y 部分是名词，所以空格处也应填名词（C）ease（简单）。ease 也作动词，是“使缓和”的意思。",
+            guide: "空格前连词 and 用于 X, Y, and Z 的形式中时，XYZ 为相同词性排列连接在一起。这里 X 和 Y 部分是名词，所以空格处也应填名词 ease（简单）。ease 也作动词，是“使缓和”的意思。",
             family: "easy (adj.简单的) | easily (adv.简单地) | ease (n.简单/容易; v.使缓和) | easier (adj.比较级，更简单的)。",
-            details: "（A）“简单的”是形容词。（B）“简单地”是副词。（D）是形容词的比较级。注释：in terms of X 意为“就 X 而言”。",
+            details: "easy “简单的”是形容词。easily “简单地”是副词。easier 是形容词的比较级。注释：in terms of X 意为“就 X 而言”。",
             cn: "TexPhone 由于其在颜色、设计、使用便捷度方面的缺点而无法吸引消费者。",
             jp: "テックスフォンは、色、デザイン、使いやすさ（ease of use）の点での弱点のため、消費者にとって魅力がないことが分かりました。"
         }
@@ -315,9 +315,9 @@ const questionsDatabase = [
         options: ["predict", "predicting", "predictable", "prediction"],
         correct: "predict",
         explanations: {
-            guide: "Experts [S] ________ that [S] [V]，抓住这句话整体的结构是关键点。空格处需要句子的谓语动词，所以将 that 从句作为宾语的及物动词（A）predict（预测）是正确答案。",
+            guide: "Experts [S] ________ that [S] [V]，抓住这句话整体的结构是关键点。空格处需要句子的谓语动词，所以将 that 从句作为宾语的及物动词 predict（预测）是正确答案。",
             family: "predict (v.预测) | predicting (v-ing/动名词，预测) | predictable (adj.可预测的) | prediction (n.预测)。",
-            details: "（B）是现在分词和动名词。（C）“可预测的”是形容词。（D）“预测”是名词。注释：insulation 意为“隔热（材料）”，dependency 意为“依赖”，predict 意为“预测”。",
+            details: "predicting 是现在分词和动名词。predictable “可预测的”是形容词。prediction “预测”是名词。注释：insulation 意为“隔热（材料）”，dependency 意为“依赖”，predict 意为“预测”。",
             cn: "专家预测，新建筑隔热规定会减少国家对于化石燃料的依赖。",
             jp: "専門家は、新しい建築断熱規制により、州の化石燃料への依存が減ると予測しています（predict）。"
         }
@@ -331,9 +331,9 @@ const questionsDatabase = [
         options: ["approves", "approvable", "approval", "approvingly"],
         correct: "approves",
         explanations: {
-            guide: "由于缺少和 If 从句（SV）的主语 the City Council（市议会）对应的谓语动词，所以动词（A）approves（认可）是正确答案。",
+            guide: "由于缺少和 If 从句（SV）的主语 the City Council（市议会）对应的谓语动词，所以动词 approves（认可）是正确答案。",
             family: "approves (v.第三人称单数，认可/批准) | approvable (adj.能够认可的) | approval (n.认可/批准) | approvingly (adv.赞成地)。",
-            details: "（B）“能够认可的”是形容词。（C）“认可”是名词。（D）“赞成地”是副词。（C）approval 和 proposal（提案）一样，词尾虽然是 -al，但不是形容词，而是名词。这点要注意。",
+            details: "approvable “能够认可的”是形容词。approval “认可”是名词。approvingly “赞成地”是副词。approval 和 proposal（提案）一样，词尾虽然是 -al，但不是形容词，而是名词。这点要注意。",
             cn: "如果市议会同意机场翻新计划，那么工人们今年晚些时候就可以开始动工建设了。",
             jp: "市議会が空港の改修計画を承認すれば（approves）、作業員は今年後半に建設を開始します。"
         }
@@ -347,9 +347,9 @@ const questionsDatabase = [
         options: ["surprise", "surprised", "surprisingly", "surprises"],
         correct: "surprisingly",
         explanations: {
-            guide: "空格处如果填上修饰紧跟其后形容词 large 的副词（C）surprisingly（令人惊讶地），就是“令人惊讶的大数字”，句子意思通顺。",
+            guide: "空格处如果填上修饰紧跟其后形容词 large 的副词 surprisingly（令人惊讶地），就是“令人惊讶的大数字”，句子意思通顺。",
             family: "surprise (n.惊奇; v.使惊讶) | surprised (adj.感到惊讶的) | surprisingly (adv.令人惊讶地) | surprises (n.复数; v.第三人称单数)。",
-            details: "如果将（B）看成作为形容词发挥作用的过去分词填入空格，就成了“惊讶的大数字”，意思不通。（A）是名词“惊奇”或动词“使惊讶”。（D）是名词的复数形式或动词第三人称单数现在时。",
+            details: "如果将 surprised 看成作为形容词发挥作用的过去分词填入空格，就成了“惊讶的大数字”，意思不通。surprise 是名词“惊奇”或动词“使惊讶”。surprises 是名词的复数形式或动词第三人称单数现在时。",
             cn: "马修斯博士在全国范围内的医学院的演讲，听众打来的反馈电话数量惊人。",
             jp: "マシューズ博士は、全国の医学部での講義への反応として、驚くほど（surprisingly）多くの電話を受けています。"
         }
@@ -363,9 +363,9 @@ const questionsDatabase = [
         options: ["ready", "readying", "readily", "readiness"],
         correct: "readily",
         explanations: {
-            guide: "空格后面是作为前面 be 动词 are 补语的形容词 accessible，所以空格处应填修饰语。修饰紧跟其后形容词的是副词（C）readily（简单地）。",
+            guide: "空格后面是作为前面 be 动词 are 补语的形容词 accessible，所以空格处应填修饰语。修饰紧跟其后形容词的是副词 readily（简单地）。",
             family: "ready (adj.准备好的; v.准备) | readying (v-ing/动名词，准备) | readily (adv.简单地/迅速地) | readiness (n.准备就绪状态)。",
-            details: "（A）是形容词“准备好的”或动词“准备”。（B）是动词 ready（使准备好）的现在分词和动名词。（D）“准备就绪状态”是名词。注释：accessible 意为“易得到的，可使用的”，readily 意为“简单地，迅速地”。",
+            details: "ready 是形容词“准备好的”或动词“准备”。readying 是动词 ready（使准备好）的现在分词和动名词。readiness “准备就绪状态”是名词。注释：accessible 意为“易得到的，可使用的”，readily 意为“简单地，迅速地”。",
             cn: "顾客可以很容易地通过 www.biotech.com 得到 BioTech 的公司架构和财务信息。",
             jp: "バイオテックの企業構造と財務情報は、www.biotech.com のウェブサイトで顧客が簡単に（readily）アクセスできます。"
         }
@@ -379,9 +379,9 @@ const questionsDatabase = [
         options: ["replace", "replaced", "replacing", "replacement"],
         correct: "replacement",
         explanations: {
-            guide: "空格处需要空格前及物动词 find 的宾语，所以名词（D）replacement（代替）是正确答案。",
+            guide: "空格处需要空格前及物动词 find 的宾语，所以名词 replacement（代替）是正确答案。",
             family: "replace (v.代替/调换) | replaced (v-ed过去式/过去分词) | replacing (v-ing/动名词，代替) | replacement (n.代替/替代者)。",
-            details: "（A）“代替，调换”是动词。（B）是其过去式和过去分词。（C）是现在分词和动名词。动名词需要像 replacing its CEO（代替其 CEO）一样伴随宾语。注释：speculation 意为“猜测，推断”。",
+            details: "replace “代替，调换”是动词。replaced 是其过去式和过去分词。replacing 是现在分词和动名词。动名词需要像 replacing its CEO（代替其 CEO）一样伴随宾语。注释：speculation 意为“猜测，推断”。",
             cn: "据推测，Techsoft 的董事会打算在年末之前寻找一位总经理的替代者。",
             jp: "テックソフトの取締役会が、年末までに最高経営責任者の後任（replacement）を見つけようとしているという憶測があります。"
         }
@@ -395,9 +395,9 @@ const questionsDatabase = [
         options: ["create", "creative", "creatively", "creativity"],
         correct: "creativity",
         explanations: {
-            guide: "空格处需要介词 of 的宾语，所以名词（D）creativity（创造性）是正确答案。如果不认识这个单词，也可以通过 -ty 这个词尾判断为名词。",
+            guide: "空格处需要介词 of 的宾语，所以名词 creativity（创造性）是正确答案。如果不认识这个单词，也可以通过 -ty 这个词尾判断为名词。",
             family: "create (v.创造) | creative (adj.创造性的; n.创作者) | creatively (adv.创造性地) | creativity (n.创造性/独创性)。",
-            details: "（A）“创造”是动词。（B）是形容词“创造性的”或名词“创作者”，名词虽可作宾语，但与句子意思不符。（C）“创造性地”是副词。注释：generate 意为“产生，做出”，combine 意为“组合，混合”。",
+            details: "create “创造”是动词。creative 是形容词“创造性的”或名词“创作者”，名词虽可作宾语，但与句子意思不符。creatively “创造性地”是副词。注释：generate 意为“产生，做出”，combine 意为“组合，混合”。",
             cn: "我们的设计顾问提出了结合视觉冲击力、明确信息和高水平独创性的概念。",
             jp: "当社のデザインコンサルタントは、視覚的インパクト、明確なメッセージ、そして高いレベルの創造性（creativity）を組み合わせたコンセプトを生み出します。"
         }
@@ -411,9 +411,9 @@ const questionsDatabase = [
         options: ["improve", "improvements", "improves", "improving"],
         correct: "improvements",
         explanations: {
-            guide: "空格处需要前面及物动词 make 的宾语，所以名词（B）improvements（改善）是正确答案。",
+            guide: "空格处需要前面及物动词 make 的宾语，所以名词 improvements（改善）是正确答案。",
             family: "improve (v.改善) | improvements (n.复数，改善) | improves (v.第三人称单数) | improving (v-ing/动名词，改善)。",
-            details: "（A）“改善”是动词。（C）是其第三人称单数现在时。（D）是现在分词和动名词，作动名词时，需要像 improving the Web site（改良网站）一样伴随宾语。",
+            details: "improve “改善”是动词。improves 是其第三人称单数现在时。improving 是现在分词和动名词，作动名词时，需要像 improving the Web site（改良网站）一样伴随宾语。",
             cn: "Bookmart.com 承诺改进网站，快的话 11 月就会有一个更新的版本。",
             jp: "Bookmart.com はウェブサイトに改善（improvements）を加えることを約束しており、早ければ11月には更新版が出る可能性があります。"
         }
@@ -427,9 +427,9 @@ const questionsDatabase = [
         options: ["add", "additional", "additionally", "additive"],
         correct: "additional",
         explanations: {
-            guide: "“冠词 ________ 名词”的空格中应填修饰紧跟其后名词 day 的形容词，所以（B）additional（追加的）是正确答案。",
+            guide: "“冠词 ________ 名词”的空格中应填修饰紧跟其后名词 day 的形容词，所以 additional（追加的）是正确答案。",
             family: "add (v.添加) | additional (adj.追加的/额外的) | additionally (adv.除此之外) | additive (n.添加物)。",
-            details: "（A）“添加”是动词。（C）“除此之外”是 Part 6 中的高频副词。（D）“添加物”是名词。由于（D）additive 词尾是 -tive，所以感觉像是形容词，但其却是意思为“添加物”的名词，这点要注意。",
+            details: "add “添加”是动词。additionally “除此之外”是 Part 6 中的高频副词。additive “添加物”是名词。由于 additive 词尾是 -tive，所以感觉像是形容词，但其却是意思为“添加物”的名词，这点要注意。",
             cn: "当年假撞上公共假日时，那家公司会额外提供一天的带薪休假。",
             jp: "年次休暇の日が祝日に当たる場合、その会社は追加の（additional）有給休暇を1日提供します。"
         }

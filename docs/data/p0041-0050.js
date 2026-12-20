@@ -283,9 +283,9 @@ const questionsDatabase = [
         options: ["regular", "regulate", "regularly", "regularity"],
         correct: "regularly",
         explanations: {
-            guide: "Public health inspectors 为主语 (S)，monitor 为谓语动词 (V)，pools 为宾语 (O)，空格之前的话完整且成立。添加在这种句子要素完整的形式中修饰动词的是副词，所以 (C) regularly（定期地）是正确答案，在这里修饰动词 monitor（监视）。",
+            guide: "Public health inspectors 为主语 (S)，monitor 为谓语动词 (V)，pools 为宾语 (O)，空格之前的话完整且成立。添加在这种句子要素完整的形式中修饰动词的是副词，所以 regularly（定期地）是正确答案，在这里修饰动词 monitor（监视）。",
             family: "regular (adj.定期的) | regulate (v.制约) | regularly (adv.定期地) | regularity (n.规则性)。",
-            details: "(A)“定期的”是形容词。(B)“制约”是动词。(D)“规则性”是名词。注释：inspector 为“检查员”。",
+            details: "regular “定期的”是形容词。regulate “制约”是动词。regularity “规则性”是名词。注释：inspector 为“检查员”。",
             cn: "公共卫生检查员定期检查泳池以确保其符合特定的标准和当地法律。",
             jp: "公衆衛生の検査官は、プールが特定のガイドラインと地元の法律を満たしていることを確認するために、定期的に（regularly）監視しています。"
         }
@@ -299,9 +299,9 @@ const questionsDatabase = [
         options: ["essence", "essential", "essentially", "essentiality"],
         correct: "essential",
         explanations: {
-            guide: "作为谓语动词 is 的补语的名词 part 在空格之后，所以空格处应填修饰该名词的形容词 (B) essential（不可欠缺的）。the most essential part of X（X 的最重要部分）是最高级形式。",
+            guide: "作为谓语动词 is 的补语的名词 part 在空格之后，所以空格处应填修饰该名词的形容词 essential（不可欠缺的）。the most essential part of X（X 的最重要部分）是最高级形式。",
             family: "essence (n.本质) | essential (adj.不可欠缺的) | essentially (adv.本质地) | essentiality (n.必要性)。",
-            details: "(A)“本质”是名词。(C)“本质地”是副词。(D)“必要性”是名词。注释：remark 为“意见，感想”。",
+            details: "essence “本质”是名词。essentially “本质地”是副词。essentiality “必要性”是名词。注释：remark 为“意见，感想”。",
             cn: "最后一章是《绝妙的广告》一书的核心部分，作者在书中就许多广告策略提供了评价、意见和分析。",
             jp: "最終章は『Amazing Ads』の最も不可欠な（essential）部分であり、著者はその中で多くの広告戦略についてのレビュー、意見、分析を提供しています。"
         }
@@ -315,9 +315,9 @@ const questionsDatabase = [
         options: ["electrify", "electrical", "electrically", "electricity"],
         correct: "electricity",
         explanations: {
-            guide: "空格处需要作为介词 of 的宾语的名词，所以 (D) electricity（电）是正确答案。基本上，词尾是 -ty 的单词都是名词。",
+            guide: "空格处需要作为介词 of 的宾语的名词，所以 electricity（电）是正确答案。基本上，词尾是 -ty 的单词都是名词。",
             family: "electrify (v.使通电/使兴奋) | electrical (adj.电气的) | electrically (adv.凭借电力地) | electricity (n.电)。",
-            details: "像 (A)“使感动”那样，词尾是 -fy 的单词为动词。像 (B)“电气的”那样，词尾是 -cal 的单词是形容词。像 (C)“凭借电力地”那样，词尾是 -ly 的单词是副词。",
+            details: "像 electrify “使感动”那样，词尾是 -fy 的单词为动词。像 electrical “电气的”那样，词尾是 -cal 的单词是形容词。像 electrically “凭借电力地”那样，词尾是 -ly 的单词是副词。",
             cn: "电费预计会在年末之前变化。",
             jp: "電気（electricity）料金の変更が年末までに予想されています。"
         }
@@ -331,9 +331,9 @@ const questionsDatabase = [
         options: ["careful", "more careful", "carefully", "carefulness"],
         correct: "carefully",
         explanations: {
-            guide: "排除空格，句子依然成立，所以空格处应填修饰语。从句子开头到空格前是完整句子，所以添加在完整句子中修饰动词的副词 (C) carefully（慎重地）是正确答案，在这里修饰动词 record（记录）。",
+            guide: "排除空格，句子依然成立，所以空格处应填修饰语。从句子开头到空格前是完整句子，所以添加在完整句子中修饰动词的副词 carefully（慎重地）是正确答案，在这里修饰动词 record（记录）。",
             family: "careful (adj.慎重的) | more careful (adj.比较级，更慎重的) | carefully (adv.慎重地) | carefulness (n.慎重)。",
-            details: "(A)“慎重的”是形容词。(B) 是其比较级。(D)“慎重”是名词。",
+            details: "careful “慎重的”是形容词。more careful 是其比较级。carefulness “慎重”是名词。",
             cn: "员工们被提醒要在时间表上认真记录他们的休假天数。",
             jp: "従業員は、タイムシートに休暇日を慎重に（carefully）記録するよう注意されています。"
         }
@@ -347,9 +347,9 @@ const questionsDatabase = [
         options: ["free", "freely", "freeing", "freedom"],
         correct: "free",
         explanations: {
-            guide: "排除空格，句子依然成立，所以空格处应该填修饰紧跟其后名词 replacement batteries（备用电池）的形容词 (A) free（免费的）。",
+            guide: "排除空格，句子依然成立，所以空格处应该填修饰紧跟其后名词 replacement batteries（备用电池）的形容词 free（免费的）。",
             family: "free (adj.免费的) | freely (adv.自由地) | freeing (v-ing/动名词，使自由) | freedom (n.自由)。",
-            details: "(B)“自由地”是副词。(C) 是动词 free（使自由）的现在分词和动名词。即使作为现在分词填入空格，意思也不通。(D)“自由”为名词。",
+            details: "freely “自由地”是副词。freeing 是动词 free（使自由）的现在分词和动名词。即使作为现在分词填入空格，意思也不通。freedom “自由”为名词。",
             cn: "太阳钟表公司为其所有的产品提供免费的备用电池。",
             jp: "サン・ウォッチ社は、自社のすべての製品に無料（free）の交換用電池を提供しています。"
         }
@@ -363,9 +363,9 @@ const questionsDatabase = [
         options: ["exclusively", "exclusive", "exclusivity", "exclusiveness"],
         correct: "exclusively",
         explanations: {
-            guide: "排除空格，句子依然成立，所以空格处应该填修饰语，修饰前面动词 spoke 的是副词 (A) exclusively（=only）。",
+            guide: "排除空格，句子依然成立，所以空格处应该填修饰语，修饰前面动词 spoke 的是副词 exclusively（=only）。",
             family: "exclusively (adv.只/仅仅) | exclusive (adj.独有的；n.独家新闻) | exclusivity (n.独占) | exclusiveness (n.独占)。",
-            details: "(B) 是形容词“独有的”或名词“独家新闻”。(C)(D) 是名词“独占”。speak 虽然有作为及物动词的用法，但在句中表示“说（话）”，所以不能以 (C)(D) 为宾语。",
+            details: "exclusive 是形容词“独有的”或名词“独家新闻”。exclusivity、exclusiveness 是名词“独占”。speak 虽然有作为及物动词的用法，但在句中表示“说（话）”，所以不能以 exclusivity、exclusiveness 为宾语。",
             cn: "矢岛先生只和副总裁说了他打算卸任首席执行官的决定。",
             jp: "矢島氏は、CEOを退任するという自身の決定について、副社長とだけ（exclusively）話しました。"
         }
@@ -379,9 +379,9 @@ const questionsDatabase = [
         options: ["discuss", "discussed", "discusses", "discussions"],
         correct: "discussions",
         explanations: {
-            guide: "空格前冠词 the 的后面缺少名词，所以要补上 (D) discussions（讨论）。“冠词 + 空格 + 介词”的空格中填名词的题型也频繁地出现在词性问题中。",
+            guide: "空格前冠词 the 的后面缺少名词，所以要补上 discussions（讨论）。“冠词 + 空格 + 介词”的空格中填名词的题型也频繁地出现在词性问题中。",
             family: "discuss (v.讨论) | discussed (v-ed过去式/过去分词) | discusses (v.第三人称单数) | discussions (n.复数，讨论)。",
-            details: "(A)“讨论”是动词。(B) 是其过去式和过去分词，(C) 是第三人称单数现在时。",
+            details: "discuss “讨论”是动词。discussed 是其过去式和过去分词，discusses 是第三人称单数现在时。",
             cn: "雇用委员会上的讨论概要将于本周末之前分发给董事会成员。",
             jp: "採用委員会での話し合い（discussions）の概要は、今週末までに取締役会のメンバーに配布される予定です。"
         }
@@ -395,9 +395,9 @@ const questionsDatabase = [
         options: ["dependent", "dependently", "dependable", "dependence"],
         correct: "dependence",
         explanations: {
-            guide: "代词所有格 their 后面需要表示所有物的名词，所以 (D) dependence（依存）是正确答案，作为及物动词 reduce（减少）的宾语发挥作用。",
+            guide: "代词所有格 their 后面需要表示所有物的名词，所以 dependence（依存）是正确答案，作为及物动词 reduce（减少）的宾语发挥作用。",
             family: "dependent (adj.依靠的；n.被扶养人) | dependently (adv.依赖地) | dependable (adj.可信赖的) | dependence (n.依存)。",
-            details: "(A) 是形容词“依靠的”或名词“被扶养人”，名词和句子意思不符。(B)“依赖地”是副词。(C)“可信赖的”是形容词。",
+            details: "dependent 是形容词“依靠的”或名词“被扶养人”，名词和句子意思不符。dependently “依赖地”是副词。dependable “可信赖的”是形容词。",
             cn: "帮助人们减少对于不可再生能源依赖性的最佳方法，就是教导消费者太阳能的潜力。",
             jp: "人々が再生不可能なエネルギー源への依存（dependence）を減らすのを助ける最善の方法は、太陽エネルギーの可能性について消費者を教育することです。"
         }
@@ -411,9 +411,9 @@ const questionsDatabase = [
         options: ["suit", "suitable", "suitably", "suitability"],
         correct: "suitable",
         explanations: {
-            guide: "空格处需要作为前面 be 动词原形 be 的补语的形容词或名词。和 that 从句的主语 the materials（材料）是对等关系，且使句子意思通顺的是形容词 (B) suitable（合适的）。",
+            guide: "空格处需要作为前面 be 动词原形 be 的补语的形容词或名词。和 that 从句的主语 the materials（材料）是对等关系，且使句子意思通顺的是形容词 suitable（合适的）。",
             family: "suit (v.符合；n.西服) | suitable (adj.合适的) | suitably (adv.恰当地) | suitability (n.合适性)。",
-            details: "名词 (D)“合适性”与句子意思不符。(A) 是动词“符合”或名词“西服”。(C)“恰当地”是副词。在 important 和 necessary 之类表示“重要性或必要性”等的形容词后面的 that 从句中要使用动词原形（这里是 be），这点要注意。这是第 2 章“动词问题”的出题要点。",
+            details: "名词 suitability “合适性”与句子意思不符。suit 是动词“符合”或名词“西服”。suitably “恰当地”是副词。在 important 和 necessary 之类表示“重要性或必要性”等的形容词后面的 that 从句中要使用动词原形（这里是 be），这点要注意。这是第 2 章“动词问题”的出题要点。",
             cn: "建筑物中使用的材料需要适应这片区域的气候，这点非常重要。",
             jp: "建物に使用される材料が、その地域の気候に適している（suitable）ことが重要です。"
         }
@@ -427,9 +427,9 @@ const questionsDatabase = [
         options: ["comfortable", "comforted", "comfortably", "comfort"],
         correct: "comfort",
         explanations: {
-            guide: "空格前的所有格 passengers'（乘客们的）后面需要名词，所以 (D) comfort（舒适）是正确答案，作为介词 for 的宾语发挥作用。",
+            guide: "空格前的所有格 passengers'（乘客们的）后面需要名词，所以 comfort（舒适）是正确答案，作为介词 for 的宾语发挥作用。",
             family: "comfortable (adj.舒服的) | comforted (v-ed过去式/过去分词，安慰) | comfortably (adv.舒适地) | comfort (n.舒适)。",
-            details: "(A)“舒服的”是形容词（-ble）。(B) 是动词 comfort（安慰）的过去式和过去分词（-ed）。(C)“舒适地”是副词（-ly）。",
+            details: "comfortable “舒服的”是形容词（-ble）。comforted 是动词 comfort（安慰）的过去式和过去分词（-ed）。comfortably “舒适地”是副词（-ly）。",
             cn: "乘客们头顶上的隔层里有毯子和枕头以保证他们旅途中的舒适。",
             jp: "飛行中の乗客の快適さ（comfort）のために、頭上の荷物入れに毛布と枕が用意されています。"
         }

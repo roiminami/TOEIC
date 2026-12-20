@@ -283,9 +283,9 @@ const questionsDatabase = [
         options: ["regulating", "regularly", "regulate", "regulation"],
         correct: "regularly",
         explanations: {
-            guide: "即使排除空格，at the next scheduled meeting 也是前后衔接的，所以空格处应该填修饰语。修饰空格后形容词 scheduled 的是副词 (B) regularly（定期地）。这样就成了“定期预先安排的会议”，句子意思也通顺。",
+            guide: "即使排除空格，at the next scheduled meeting 也是前后衔接的，所以空格处应该填修饰语。修饰空格后形容词 scheduled 的是副词 regularly（定期地）。这样就成了“定期预先安排的会议”，句子意思也通顺。",
             family: "regulating (v-ing/动名词，管理/规范) | regularly (adv.定期地/经常地) | regulate (v.监管/规范) | regulation (n.规章/法规)。",
-            details: "(A) 为动词 (C) regulate（制约）的现在分词和动名词。(D)（规章）是名词。由于也会有“空格 + 形容词 + 名词”的空格处填形容词的情况，所以，如果选项中两者都有，就要考虑句子的意思。",
+            details: "regulating 为动词 regulate（制约）的现在分词和动名词。regulation（规章）是名词。由于也会有“空格 + 形容词 + 名词”的空格处填形容词的情况，所以，如果选项中两者都有，就要考虑句子的意思。",
             cn: "下次的定期例会将讨论一项升级数据保护软件的提案。",
             jp: "データセキュリティソフトウェアをアップグレードする提案は、次回の定期（regularly）会議で検討される予定です。"
         }
@@ -299,9 +299,9 @@ const questionsDatabase = [
         options: ["open", "opens", "opened", "openings"],
         correct: "openings",
         explanations: {
-            guide: "空格处需要句子的主语，名词 (D) openings 是正确答案。job openings（职位空缺）是 TOEIC L&R 中的高频词。",
+            guide: "空格处需要句子的主语，名词 openings 是正确答案。job openings（职位空缺）是 TOEIC L&R 中的高频词。",
             family: "open (v.打开; adj.开着的) | opens (v.第三人称单数) | opened (v-ed过去式/过去分词) | openings (n.复数，职位空缺)。",
-            details: "(A) 是动词“打开”或形容词“开着的”。(B) 是动词第三人称单数现在时。(C) 是动词的过去式和过去分词。正如开头的 Job 那样，可数名词的单数形式按照没有冠词等的原形使用时，很有可能是作为修饰紧跟其后名词的形容词而发挥作用，是一种“名词 + 名词”的复合名词。",
+            details: "open 是动词“打开”或形容词“开着的”。opens 是动词第三人称单数现在时。opened 是动词的过去式和过去分词。正如开头的 Job 那样，可数名词的单数形式按照没有冠词等的原形使用时，很有可能是作为修饰紧跟其后名词的形容词而发挥作用，是一种“名词 + 名词”的复合名词。",
             cn: "职位空缺会登载在大学网站上，根据职位种类通常保留 1~2 周。",
             jp: "求人（openings）は大学のウェブサイトに掲載され、職種によって通常1〜2週間掲載されます。"
         }
@@ -315,9 +315,9 @@ const questionsDatabase = [
         options: ["appreciate", "appreciated", "appreciating", "appreciation"],
         correct: "appreciation",
         explanations: {
-            guide: "空格前是介词 in，空格后的“of + 名词”是前面名词的修饰语。空格处需要作为介词 in 宾语的名词，所以 (D) appreciation（感激）是正确答案。in appreciation of X（感谢 X）是一个重要表达。",
+            guide: "空格前是介词 in，空格后的“of + 名词”是前面名词的修饰语。空格处需要作为介词 in 宾语的名词，所以 appreciation（感激）是正确答案。in appreciation of X（感谢 X）是一个重要表达。",
             family: "appreciate (v.感谢/欣赏) | appreciated (v-ed过去式/过去分词) | appreciating (v-ing/动名词) | appreciation (n.感激/欣赏)。",
-            details: "(A)“感谢”是动词。(B) 是其过去式和过去分词。(C) 是现在分词和动名词。“介词 + 空格 + 介词”在词性问题中是一种正确答案为名词的常见类型。",
+            details: "appreciate “感谢”是动词。appreciated 是其过去式和过去分词。appreciating 是现在分词和动名词。“介词 + 空格 + 介词”在词性问题中是一种正确答案为名词的常见类型。",
             cn: "在公司宴会上，戴维·托马斯被赠予了一块手表以表达对他工作 30 年的感谢。",
             jp: "会社の宴会で、デイビッド・トーマス氏は30年間の勤務への感謝（appreciation）として時計を贈られました。"
         }
@@ -331,9 +331,9 @@ const questionsDatabase = [
         options: ["automatic", "automatically", "automation", "automated"],
         correct: "automatically",
         explanations: {
-            guide: "如果排除空格，S will be calculated at... 这一被动句也成立，所以空格处应填修饰语。添加在完整句子中，修饰动词部分 will be calculated 的是副词 (B) automatically“自动地”。",
+            guide: "如果排除空格，S will be calculated at... 这一被动句也成立，所以空格处应填修饰语。添加在完整句子中，修饰动词部分 will be calculated 的是副词 automatically“自动地”。",
             family: "automatic (adj.自动的; n.自动汽车) | automatically (adv.自动地) | automation (n.自动化) | automated (adj.被自动化的)。",
-            details: "(A) 是形容词“自动的”或名词“自动汽车”。(C) 是名词“自动化”。(D) 是形容词“被自动化的”。被动语态的后面也是放置副词的一个基本位置。",
+            details: "automatic 是形容词“自动的”或名词“自动汽车”。automation 是名词“自动化”。automated 是形容词“被自动化的”。被动语态的后面也是放置副词的一个基本位置。",
             cn: "运费会根据产品重量、尺寸、目的地在销售柜台自动计算。",
             jp: "送料は、商品の重量、サイズ、配送先に基づいて、販売カウンターで自動的に（automatically）計算されます。"
         }
@@ -347,9 +347,9 @@ const questionsDatabase = [
         options: ["book", "booked", "bookings", "bookable"],
         correct: "bookings",
         explanations: {
-            guide: "空格前是代词的所有格 their，空格处需要作为其所有物的名词。符合“乘客可以取消……”意思的名词是 (C) bookings（预订）。",
+            guide: "空格前是代词的所有格 their，空格处需要作为其所有物的名词。符合“乘客可以取消……”意思的名词是 bookings（预订）。",
             family: "book (n.书; v.预订) | booked (v-ed过去式/过去分词) | bookings (n.复数，预订) | bookable (adj.可以预订的)。",
-            details: "名词 (A)“书”和句子意思不符。(B) 是动词 book（预订）的过去式和过去分词。(D)“可以预订的”是形容词。另外，也有类似 their online bookings 这种在所有格和名词之间填形容词的情况，所以空格后面也要确认。nominal 意为“极少的，名义上的”，file 意为“提出”。",
+            details: "名词 book “书”和句子意思不符。booked 是动词 book（预订）的过去式和过去分词。bookable “可以预订的”是形容词。另外，也有类似 their online bookings 这种在所有格和名词之间填形容词的情况，所以空格后面也要确认。nominal 意为“极少的，名义上的”，file 意为“提出”。",
             cn: "亚特兰大航空公司的乘客如果提前一周申请，就可以花很少的钱取消预约。",
             jp: "エア・アトランタの乗客は、1週間前に申請すれば、わずかな料金で予約（bookings）をキャンセルできます。"
         }
@@ -363,9 +363,9 @@ const questionsDatabase = [
         options: ["easily", "easy", "eased", "ease"],
         correct: "easily",
         explanations: {
-            guide: "Ms. Kelly was able to solve the issues，空格前的这个句子成立。添加在这种要素完整的句子中、修饰谓语动词的是副词，所以 (A) easily（容易地）是正确答案。在词性问题中，完整句子的句末填入副词也是词性问题中常见的一种题型。",
+            guide: "Ms. Kelly was able to solve the issues，空格前的这个句子成立。添加在这种要素完整的句子中、修饰谓语动词的是副词，所以 easily（容易地）是正确答案。在词性问题中，完整句子的句末填入副词也是词性问题中常见的一种题型。",
             family: "easily (adv.容易地/轻松地) | easy (adj.简单的) | eased (v-ed过去式/过去分词，使缓和) | ease (v.使缓和; n.简单/轻松)。",
-            details: "(B)“简单的”是形容词。(C) 是动词 ease（使缓和）的过去式/过去分词。(D) 是动词或名词“简单”。",
+            details: "easy “简单的”是形容词。eased 是动词 ease（使缓和）的过去式/过去分词。ease 是动词或名词“简单”。",
             cn: "凯利女士咨询了技术支持部的李先生，可以用新软件轻松地解决问题。",
             jp: "ケリーさんは技術サポート部のリーさんに相談した後、新しいソフトウェアの問題を簡単に（easily）解決できました。"
         }
@@ -379,9 +379,9 @@ const questionsDatabase = [
         options: ["recommend", "recommending", "recommendation", "recommendable"],
         correct: "recommendation",
         explanations: {
-            guide: "句子开头的 Mr. Garcia's 的“’s”表示所有格（……的），空格处需要作为所有物的名词。因此，(C) recommendation（推荐，建议）是正确答案，在这里作为句子主语发挥作用。",
+            guide: "句子开头的 Mr. Garcia's 的“’s”表示所有格（……的），空格处需要作为所有物的名词。因此，recommendation（推荐，建议）是正确答案，在这里作为句子主语发挥作用。",
             family: "recommend (v.推荐/建议) | recommending (v-ing/动名词) | recommendation (n.推荐/建议) | recommendable (adj.可推荐的)。",
-            details: "(A)“推荐”为动词。(B) 为其现在分词和动名词。作动名词时，要像 Thank you for recommending the book. 这样接宾语。(D)“可推荐的”是形容词。",
+            details: "recommend “推荐”为动词。recommending 为其现在分词和动名词。作动名词时，要像 Thank you for recommending the book. 这样接宾语。recommendable “可推荐的”是形容词。",
             cn: "加西亚先生关于升级现行库存控制系统的建议将在下次董事会会议上讨论。",
             jp: "現在の在庫管理システムの更新に関するガルシアさんの提案（recommendation）は、次回の取締役会で検討されます。"
         }
@@ -395,9 +395,9 @@ const questionsDatabase = [
         options: ["clear", "clearly", "clarity", "clears"],
         correct: "clear",
         explanations: {
-            guide: "作为及物动词 have 宾语的名词 understanding（理解）在空格之后，所以空格处应填修饰名词的形容词 (A) clear（明确的）。",
+            guide: "作为及物动词 have 宾语的名词 understanding（理解）在空格之后，所以空格处应填修饰名词的形容词 clear（明确的）。",
             family: "clear (adj.明确的/清楚的) | clearly (adv.明确地) | clarity (n.明晰) | clears (v.第三人称单数，整理/清除)。",
-            details: "(B)“明确地”是副词。(C)“明晰”是名词。(D) 是动词 clear（整理）的第三人称单数现在时。为了不将词尾是 -ing 的 understanding 看作动名词或现在分词而选择副词，看清句子结构是关键。ensure 意为“确保”。",
+            details: "clearly “明确地”是副词。clarity “明晰”是名词。clears 是动词 clear（整理）的第三人称单数现在时。为了不将词尾是 -ing 的 understanding 看作动名词或现在分词而选择副词，看清句子结构是关键。ensure 意为“确保”。",
             cn: "部门经理需要确保其管理的所有员工都对公司的使命有明确的认识。",
             jp: "部門マネージャーは、管理するすべてのスタッフが会社の使命を明確に（clear）理解していることを確認する必要があります。"
         }
@@ -411,9 +411,9 @@ const questionsDatabase = [
         options: ["conventionally", "convention", "conventions", "conventional"],
         correct: "conventionally",
         explanations: {
-            guide: "“空格 + 形容词 + 名词”的空格中应该填的是副词 (A) 或形容词 (D)。空格处如果填副词 (A) conventionally（按常规地，按常例地），就是“按常规设计的建筑物”，修饰紧跟在后面的过去分词 designed（被设计的），句子意思成立。",
+            guide: "“空格 + 形容词 + 名词”的空格中应该填的是副词 conventionally 或形容词 conventional。空格处如果填副词 conventionally（按常规地，按常例地），就是“按常规设计的建筑物”，修饰紧跟在后面的过去分词 designed（被设计的），句子意思成立。",
             family: "conventionally (adv.按常规地/照惯例) | convention (n.会议/惯例) | conventions (n.复数，会议/惯例) | conventional (adj.常规的/传统的)。",
-            details: "如果填形容词 (D)，则是“常规的被设计的建筑”，意思不通。(B)(C) 是名词“会议”及其复数形式。utility costs 意为“照明取暖费”，conventionally 意为“按常规地，按常例地”。",
+            details: "如果填形容词 conventional，则是“常规的被设计的建筑”，意思不通。convention、conventions 是名词“会议”及其复数形式。utility costs 意为“照明取暖费”，conventionally 意为“按常规地，按常例地”。",
             cn: "相比传统设计的建筑，高能效的新总部每年的照明取暖费用将降低约 50%。",
             jp: "新しい省エネルギーの本社の年間光熱費は、従来の方法で（conventionally）設計された建物よりも約50%低くなります。"
         }
@@ -427,9 +427,9 @@ const questionsDatabase = [
         options: ["familiar", "familiarize", "familiarizing", "familiarization"],
         correct: "familiar",
         explanations: {
-            guide: "空格前是动词 become，句子采用 SVC 的形式，所以空格处需要补语。作为补语的是形容词或名词，空格处如果填上形容词 (A) familiar，句子意思成立。become familiar with X 是“熟悉 X”的意思。",
+            guide: "空格前是动词 become，句子采用 SVC 的形式，所以空格处需要补语。作为补语的是形容词或名词，空格处如果填上形容词 familiar，句子意思成立。become familiar with X 是“熟悉 X”的意思。",
             family: "familiar (adj.熟悉的) | familiarize (v.使通晓/使熟悉) | familiarizing (v-ing/动名词) | familiarization (n.使知晓/熟悉过程)。",
-            details: "名词 (D)“使知晓”也可作补语，但是和主语 employees 不构成对等关系，句子意思也不通。(B)“使通晓”是动词。(C) 是其现在分词和动名词。",
+            details: "名词 familiarization “使知晓”也可作补语，但是和主语 employees 不构成对等关系，句子意思也不通。familiarize “使通晓”是动词。familiarizing 是其现在分词和动名词。",
             cn: "新员工和职位变动的员工应知悉公司政策和程序以便安全高效地完成工作。",
             jp: "新入社員と異動した従業員は、安全かつ効率的に仕事を行うために、会社の方針と手順に精通（familiar）しなければなりません。"
         }

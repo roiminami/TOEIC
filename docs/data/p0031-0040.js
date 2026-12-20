@@ -283,9 +283,9 @@ const questionsDatabase = [
         options: ["regret", "regretful", "regrettable", "regrettably"],
         correct: "regrettably",
         explanations: {
-            guide: "排除空格，S is much slower than ... 这句话成立，所以空格处应填修饰语。空格后的 slower 是形容词 slow 的比较级，也是 is 的补语（much 是加强语气的副词）。在 be 动词和形容词之间，修饰紧跟其后形容词的是副词，所以正确答案是 (D) regrettably（遗憾地）。",
+            guide: "排除空格，S is much slower than ... 这句话成立，所以空格处应填修饰语。空格后的 slower 是形容词 slow 的比较级，也是 is 的补语（much 是加强语气的副词）。在 be 动词和形容词之间，修饰紧跟其后形容词的是副词，所以正确答案是 regrettably（遗憾地）。",
             family: "regret (v./n.后悔) | regretful (adj.悲伤的/后悔的) | regrettable (adj.遗憾的) | regrettably (adv.遗憾地)。",
-            details: "(A) 是动词“后悔”或名词“后悔”。(B)“悲伤的”和 (C)“遗憾的”是形容词。注释：restoration: 修复，修补；regrettably: 遗憾地。",
+            details: "regret 是动词“后悔”或名词“后悔”。regretful “悲伤的”和 regrettable “遗憾的”是形容词。注释：restoration: 修复，修补；regrettably: 遗憾地。",
             cn: "非常遗憾，Marysville 博物馆的修复工作要远远慢于居民们的设想。",
             jp: "残念ながら（regrettably）、メリービル博物館の修復作業は住民が望んでいたよりもはるかに遅れています。"
         }
@@ -299,9 +299,9 @@ const questionsDatabase = [
         options: ["occasionally", "occasions", "occasional", "occasion"],
         correct: "occasions",
         explanations: {
-            guide: "空格前面的 many 修饰复数形式的名词，所以空格处应填 (B) occasions。",
+            guide: "空格前面的 many 修饰复数形式的名词，所以空格处应填 occasions。",
             family: "occasionally (adv.偶尔/有时) | occasions (n.复数，时刻/场合) | occasional (adj.偶尔的/有时的) | occasion (n.单数，时刻/机会)。",
-            details: "(A)“偶尔，有时”是副词，(C)“偶尔的，有时的”是形容词。(D) 虽然是名词，但由于是单数形式，和 many 数量不相符。occasion（时刻，事情，活动）是 TOEIC L&R 中的高频词汇，on many occasions 是“多次，屡次”的意思。类似的表达如 on several occasions（有几次）也希望大家掌握。注释：occasion: 时刻，机会，事情。",
+            details: "occasionally “偶尔，有时”是副词，occasional “偶尔的，有时的”是形容词。occasion 虽然是名词，但由于是单数形式，和 many 数量不相符。occasion（时刻，事情，活动）是 TOEIC L&R 中的高频词汇，on many occasions 是“多次，屡次”的意思。类似的表达如 on several occasions（有几次）也希望大家掌握。注释：occasion: 时刻，机会，事情。",
             cn: "汉弗莱女士经常画画或素描直到午夜以后，那时唯一的声响就是屋顶上鸽子的咕咕叫声。",
             jp: "ハンフリーさんは何度も（on many occasions）、真夜中過ぎまでスケッチや絵を描いていました。そのとき聞こえる唯一の音は、屋根の上のハトの鳴き声でした。"
         }
@@ -315,9 +315,9 @@ const questionsDatabase = [
         options: ["advertise", "advertised", "advertising", "advertisements"],
         correct: "advertising",
         explanations: {
-            guide: "空格处需要一个受句子开头的 Word-of-mouth（口头传达的）的修饰，同时又作为句子主语的名词。由于紧跟在后面的谓语动词是 is，所以正确答案是视为单数的不可数名词 (C) advertising（宣传，广告，广告业）。",
+            guide: "空格处需要一个受句子开头的 Word-of-mouth（口头传达的）的修饰，同时又作为句子主语的名词。由于紧跟在后面的谓语动词是 is，所以正确答案是视为单数的不可数名词 advertising（宣传，广告，广告业）。",
             family: "advertise (v.宣传/做广告) | advertised (v-ed过去式/过去分词) | advertising (n.宣传/广告业) | advertisements (n.复数，广告)。",
-            details: "advertising 也经常作为动词 advertise（宣传）的现在分词或动名词出现。复数形式的名词 (D)“宣传，广告”在意思上没有问题，但是和谓语动词数量不相符。(B) 是动词的过去式和过去分词。注释：word-of-mouth: 口头传达的；rarely: 极少；phenomenon: 现象。",
+            details: "advertising 也经常作为动词 advertise（宣传）的现在分词或动名词出现。复数形式的名词 advertisements “宣传，广告”在意思上没有问题，但是和谓语动词数量不相符。advertised 是动词的过去式和过去分词。注释：word-of-mouth: 口头传达的；rarely: 极少；phenomenon: 现象。",
             cn: "口碑宣传虽然被认为是非常有效的，但基本上依旧是一种很少被研究的现象。",
             jp: "口コミによる宣伝（advertising）は非常に効果的だと考えられていますが、ほとんど研究されていない現象のままです。"
         }
@@ -331,9 +331,9 @@ const questionsDatabase = [
         options: ["comfortable", "comfortably", "comfort", "comforting"],
         correct: "comfortable",
         explanations: {
-            guide: "原级比较 “as ___ as” 中间应填形容词或副词，所以正确答案应该在 (A)(B)(D) 中。去掉空格前的副词 as，...make passengers feel ___ 是原来的形式，动词 feel 在 SVC 句式中要接补语。因此，只剩下形容词 (A)(D)，根据句子意思选择 (A) comfortable（舒适的）。",
+            guide: "原级比较 “as ___ as” 中间应填形容词或副词，所以正确答案应该在 comfortable、comfortably、comforting 中。去掉空格前的副词 as，...make passengers feel ___ 是原来的形式，动词 feel 在 SVC 句式中要接补语。因此，只剩下形容词 comfortable、comforting，根据句子意思选择 comfortable（舒适的）。",
             family: "comfortable (adj.舒适的) | comfortably (adv.舒适地) | comfort (n.舒适) | comforting (adj.令人欣慰的)。",
-            details: "(D)“令人欣慰的”与句子意思不符。(B)“舒适地”是副词。(C)“舒适”是名词。",
+            details: "comforting “令人欣慰的”与句子意思不符。comfortably “舒适地”是副词。comfort “舒适”是名词。",
             cn: "确保乘客在飞行过程中尽可能感到舒适是乘务员的工作。",
             jp: "飛行中、乗客にできるだけ快適（comfortable）に感じてもらうことが客室乗務員の仕事です。"
         }
@@ -347,9 +347,9 @@ const questionsDatabase = [
         options: ["defect", "defective", "defectively", "defection"],
         correct: "defective",
         explanations: {
-            guide: "定冠词 the 和名词 merchandise（商品）中间应该填修饰紧跟其后名词的形容词 (B) defective（有欠缺的）。",
+            guide: "定冠词 the 和名词 merchandise（商品）中间应该填修饰紧跟其后名词的形容词 defective（有欠缺的）。",
             family: "defect (n.欠缺/缺陷) | defective (adj.有欠缺的) | defectively (adv.不完全地) | defection (n.背叛/叛逃)。",
-            details: "(A)“欠缺”是名词。(C)“不完全地”是副词。(D)“背叛”是名词。即使不知道意思，词尾是 -ly 的单词（这里是 defectively）也可以判断是副词。这个单词去掉 -ly 后是形容词（defective）。使用这个诀窍，即使不认识选项中的单词，有时也能正确解答。这点要记住。注释：defective: 有欠缺的，不完整的。",
+            details: "defect “欠缺”是名词。defectively “不完全地”是副词。defection “背叛”是名词。即使不知道意思，词尾是 -ly 的单词（这里是 defectively）也可以判断是副词。这个单词去掉 -ly 后是形容词（defective）。使用这个诀窍，即使不认识选项中的单词，有时也能正确解答。这点要记住。注释：defective: 有欠缺的，不完整的。",
             cn: "富安先生自己掏腰包把瑕疵品退还给了厂家。",
             jp: "富安さんは自費で、欠陥のある（defective）商品をメーカーに返品しました。"
         }
@@ -363,9 +363,9 @@ const questionsDatabase = [
         options: ["value", "valuable", "valuing", "valuation"],
         correct: "valuable",
         explanations: {
-            guide: "“冠词 ___ 名词”的空格中应该填修饰紧跟其后名词 employee（职员）的形容词 (B) valuable（有价值的）。",
+            guide: "“冠词 ___ 名词”的空格中应该填修饰紧跟其后名词 employee（职员）的形容词 valuable（有价值的）。",
             family: "value (n.价值; v.珍视) | valuable (adj.有价值的) | valuing (v-ing现在分词/动名词) | valuation (n.估价)。",
-            details: "(A) 是名词“价值”或动词“珍视”。(C) 是动词的现在分词和动名词，即使作为动名词填入空格，意思也不通。(D)“估价”是名词。",
+            details: "value 是名词“价值”或动词“珍视”。valuing 是动词的现在分词和动名词，即使作为动名词填入空格，意思也不通。valuation “估价”是名词。",
             cn: "三个月前刚加入伍德生态研究所的桑托斯先生已经证明自己是一名有价值的员工了。",
             jp: "わずか3か月前にウッド・エコ研究所に入ったサントスさんは、すでに価値のある（valuable）従業員であることを証明しています。"
         }
@@ -379,9 +379,9 @@ const questionsDatabase = [
         options: ["response", "respond", "responded", "responding"],
         correct: "response",
         explanations: {
-            guide: "空格处需要的是作为前面谓语动词 receive 的宾语的名词，所以 (A) response（回复）是正确答案。",
+            guide: "空格处需要的是作为前面谓语动词 receive 的宾语的名词，所以 response（回复）是正确答案。",
             family: "response (n.回复) | respond (v.回答) | responded (v-ed过去式/过去分词) | responding (v-ing现在分词/动名词)。",
-            details: "(B) 是动词“回答”。(C) 是其过去式和过去分词。(D) 是现在分词和动名词。另外，由于表示行为的动名词不可数，所以通常不加冠词 a。在这类问题中注意不要选错。",
+            details: "respond 是动词“回答”。responded 是其过去式和过去分词。responding 是现在分词和动名词。另外，由于表示行为的动名词不可数，所以通常不加冠词 a。在这类问题中注意不要选错。",
             cn: "通过我们的网站下单的顾客，都应在 24 小时内收到回复。",
             jp: "当社のウェブサイトで注文した顧客は、24時間以内に返答（response）を受け取るはずです。"
         }
@@ -395,9 +395,9 @@ const questionsDatabase = [
         options: ["serve", "served", "serves", "service"],
         correct: "service",
         explanations: {
-            guide: "空格处需要作为前面介词 of 的宾语的名词，所以 (D) service（服务）是正确答案。“介词 ___ 介词”中填入名词的类型也经常出现在词性问题中。",
+            guide: "空格处需要作为前面介词 of 的宾语的名词，所以 service（服务）是正确答案。“介词 ___ 介词”中填入名词的类型也经常出现在词性问题中。",
             family: "serve (v.服务/端上食物) | served (v-ed过去式/过去分词) | serves (v.第三人称单数现在时) | service (n.服务)。",
-            details: "(A)“端上食物，服务”是动词。(B) 是动词的过去式和过去分词。(C) 是动词的第三人称单数现在时。注释：secretary: 长官，秘书。",
+            details: "serve “端上食物，服务”是动词。served 是动词的过去式和过去分词。serves 是动词的第三人称单数现在时。注释：secretary: 长官，秘书。",
             cn: "在约翰逊市服务了 30 年之后，唐娜·斯托弗辞去了市长和市议会秘书的职务。",
             jp: "ジョンソン市への30年間の奉仕（service）の後、ドナ・ストーバーさんは市長と市議会書記の職を辞しました。"
         }
@@ -411,9 +411,9 @@ const questionsDatabase = [
         options: ["except", "exceptional", "exceptionally", "exceptions"],
         correct: "exceptional",
         explanations: {
-            guide: "“所有格 ___ 名词”的空格处应填修饰紧跟其后名词 service 的形容词 (B) exceptional（杰出的）。",
+            guide: "“所有格 ___ 名词”的空格处应填修饰紧跟其后名词 service 的形容词 exceptional（杰出的）。",
             family: "except (prep.除……外; v.除外) | exceptional (adj.杰出的) | exceptionally (adv.非常) | exceptions (n.复数，例外)。",
-            details: "(A) 是介词“除……外”或动词“除外”。(C) 是副词“非常”。(D)“例外”是名词的复数形式。不能只看空格前的所有格就选择名词 (D)。注释：exceptional: 杰出的，优秀的。",
+            details: "except 是介词“除……外”或动词“除外”。exceptionally 是副词“非常”。exceptions “例外”是名词的复数形式。不能只看空格前的所有格就选择名词 exceptions。注释：exceptional: 杰出的，优秀的。",
             cn: "桑德斯先生因其对顾客的优质服务和提前完成今年的销售目标而获得了本季度最佳员工奖。",
             jp: "サンダースさんは、顧客への卓越した（exceptional）サービスと年間売上目標の早期達成により、今期のベスト従業員賞を受賞しました。"
         }
@@ -427,9 +427,9 @@ const questionsDatabase = [
         options: ["reminder", "remind", "reminded", "reminding"],
         correct: "reminder",
         explanations: {
-            guide: "空格处需要的是作为空格前谓语动词 was 的补语。作为补语的是形容词或名词，空格前有冠词 a，所以名词 (A) reminder（提示）是正确答案。",
+            guide: "空格处需要的是作为空格前谓语动词 was 的补语。作为补语的是形容词或名词，空格前有冠词 a，所以名词 reminder（提示）是正确答案。",
             family: "reminder (n.提示/提醒) | remind (v.使回想起) | reminded (v-ed过去式/过去分词) | reminding (v-ing现在分词/动名词)。",
-            details: "(B)“使回想起”是动词。(C) 是其过去式和过去分词。(D) 是现在分词和动名词。分词可以紧跟在 be 动词后面，但这里有冠词，所以不合适。",
+            details: "remind “使回想起”是动词。reminded 是其过去式和过去分词。reminding 是现在分词和动名词。分词可以紧跟在 be 动词后面，但这里有冠词，所以不合适。",
             cn: "北京车展上，那位首席执行官的出现提醒了人们，他的公司对于进军中国的渴望。",
             jp: "北京モーターショーへのCEOの登場は、同社が中国への進出を強く望んでいることを思い出させるもの（reminder）でした。"
         }

@@ -283,7 +283,7 @@ const questionsDatabase = [
         options: ["relative", "relatively", "relation", "relate"],
         correct: "relatively",
         explanations: {
-            guide: "空格前后是 he is unknown，SVC 结构的句子已经成立，所以空格处应该填修饰语。修饰紧跟其后形容词 unknown（不知名的）的是副词 (B) relatively（相对地）。(A) 是形容词“相对的”或名词“亲戚”。(C) “关系”是名词。(D) “使互相关联”是动词。",
+            guide: "空格前后是 he is unknown，SVC 结构的句子已经成立，所以空格处应该填修饰语。修饰紧跟其后形容词 unknown（不知名的）的是副词 relatively（相对地）。relative 是形容词“相对的”或名词“亲戚”。relation “关系”是名词。relate “使互相关联”是动词。",
             family: "relative (adj.相对的; n.亲戚) | relatively (adv.相对地) | relation (n.关系) | relate (v.使互相关联)。",
             details: "修饰形容词的是副词。“be 动词 + 副词 + 形容词”是词性题的高频句式，形容词、名词和动词都不能修饰形容词 unknown。",
             cn: "虽然迈克尔·杨已经作为一名吉他手表演了很多年，但相对来说，他在日本音乐界没有那么大的名声。",
@@ -299,7 +299,7 @@ const questionsDatabase = [
         options: ["late", "lately", "latest", "lateness"],
         correct: "latest",
         explanations: {
-            guide: "该句主语是空格后的名词 novel（小说），空格处需要修饰它的形容词。在形容词 (A)(C) 之中，填在“Patel 女士的 ________ 小说”的空格里，使意思通顺的是 (C) latest（最近的）。(A) “迟的”，意思不通。(B) “近来”是副词。(D) “迟”是名词。",
+            guide: "该句主语是空格后的名词 novel（小说），空格处需要修饰它的形容词。在形容词 late、latest 之中，填在“Patel 女士的 ________ 小说”的空格里，使意思通顺的是 latest（最近的）。late “迟的”，意思不通。lately “近来”是副词。lateness “迟”是名词。",
             family: "late (adj.迟的) | lately (adv.近来) | latest (adj.最新的/最近的) | lateness (n.迟)。",
             details: "latest 意为“最新的”，常修饰 novel、book、news 等名词；lately 是副词“近来”，不能修饰名词。",
             cn: "帕特尔女士最新的小说《折翼》自第一次出版以来，已被译成 13 种语言。",
@@ -315,7 +315,7 @@ const questionsDatabase = [
         options: ["overwhelm", "overwhelming", "overwhelmingly", "overwhelmed"],
         correct: "overwhelmingly",
         explanations: {
-            guide: "The residents S ________ approved V ... 这句话 SV 之间应填的是修饰空格后动词 approve 的副词 (C) overwhelmingly（压倒性地）。(A) “压倒”是动词。(B) “压倒的”是形容词。(D) 是动词的过去式和过去分词。",
+            guide: "The residents S ________ approved V ... 这句话 SV 之间应填的是修饰空格后动词 approve 的副词 overwhelmingly（压倒性地）。overwhelm “压倒”是动词。overwhelming “压倒的”是形容词。overwhelmed 是动词的过去式和过去分词。",
             family: "overwhelm (v.压倒) | overwhelming (adj.压倒的) | overwhelmingly (adv.压倒性地) | overwhelmed (v-ed过去式/过去分词)。",
             details: "SV 之间填副词是词性题的常见题型。overwhelmingly 常与 approve、support 等动词搭配，表示“以压倒性多数”。",
             cn: "詹姆斯敦和托马斯维尔的居民以压倒性的多数同意修建连接两座城市的高速公路。",
@@ -331,9 +331,9 @@ const questionsDatabase = [
         options: ["submission", "submitted", "submit", "submitting"],
         correct: "submission",
         explanations: {
-            guide: "由于缺少句子的主语，所以空格处填名词 (A) submission（提交物）。(B) 是动词 submit（提交）的过去式和过去分词。(D) 是其现在分词和动名词。动名词可以作主语，但由于 submit 是及物动词，需要像 Submitting a photo is ... 这样带有宾语。",
+            guide: "由于缺少句子的主语，所以空格处填名词 submission（提交物）。submitted 是动词 submit（提交）的过去式和过去分词。submitting 是其现在分词和动名词。动名词可以作主语，但由于 submit 是及物动词，需要像 Submitting a photo is ... 这样带有宾语。",
             family: "submission (n.提交物) | submitted (v-ed过去式/过去分词) | submit (v.提交) | submitting (v-ing/动名词，提交)。",
-            details: "(C) submit 是动词原形，不能作主语。submission 在比赛语境中指“提交的作品/参赛作品”。",
+            details: "submit 是动词原形，不能作主语。submission 在比赛语境中指“提交的作品/参赛作品”。",
             cn: "摄影比赛中最有想象力的作品会得到由 Candy Computers 提供的新型笔记本电脑。",
             jp: "写真コンテストで最も想像力豊かな応募作品（submission）は、Candy Computers から新しいノートパソコンを受け取ります。"
         }
@@ -347,7 +347,7 @@ const questionsDatabase = [
         options: ["major", "majority", "majors", "majoring"],
         correct: "majority",
         explanations: {
-            guide: "空格处需要作为主语的名词，所以 (B) majority 是正确答案。a great majority of X 是“X 的大部分”的意思。(A) 是形容词“主要的”、名词“主修科目”或动词“主修”，名词和句子意思不符。(C) 是名词的复数形式或动词第三人称单数现在时。(D) 是现在分词和动名词。",
+            guide: "空格处需要作为主语的名词，所以 majority 是正确答案。a great majority of X 是“X 的大部分”的意思。major 是形容词“主要的”、名词“主修科目”或动词“主修”，名词和句子意思不符。majors 是名词的复数形式或动词第三人称单数现在时。majoring 是现在分词和动名词。",
             family: "major (adj.主要的; n.主修科目; v.主修) | majority (n.大多数/大部分) | majors (n.复数; v.第三人称单数) | majoring (v-ing/动名词，主修)。",
             details: "a great majority of X 是固定表达。谓语动词 use 为复数形式，与 employees 的数量概念一致。",
             cn: "考虑到城市里的停车费用，大部分员工使用公共交通去上班。",
@@ -363,7 +363,7 @@ const questionsDatabase = [
         options: ["feasible", "more feasible", "feasibility", "feasibly"],
         correct: "feasibility",
         explanations: {
-            guide: "空格前后是“冠词 ________ 介词”，所以空格处应填名词 (C) feasibility（可行性）。study the feasibility of X（研究 X 的可行性）是重要表达。形容词 (A) “可行的”也是重要词汇。(B) 是其比较级。(D) “可行地”是副词。",
+            guide: "空格前后是“冠词 ________ 介词”，所以空格处应填名词 feasibility（可行性）。study the feasibility of X（研究 X 的可行性）是重要表达。形容词 feasible “可行的”也是重要词汇。more feasible 是其比较级。feasibly “可行地”是副词。",
             family: "feasible (adj.可行的) | more feasible (adj.比较级，更可行的) | feasibility (n.可行性) | feasibly (adv.可行地)。",
             details: "“冠词 ___ 介词”中间填名词的模式非常常见。retool 意为“替换（工厂等的）机械设备”。",
             cn: "来自 Golden Egg 电器的宣传部长表示，公司正在研究重新装备俄亥俄州工厂的可行性。",
@@ -379,7 +379,7 @@ const questionsDatabase = [
         options: ["private", "privatize", "privately", "privatization"],
         correct: "private",
         explanations: {
-            guide: "“所有格 ________ 名词”的空格处应填修饰紧跟其后名词 details（详情）的形容词 (A) private（私人的）。(B) “使私有化”是动词。(C) “个人地”是副词。(D) “私营化”是名词。不能只看到空格前的所有格就选择名词 (D)，空格后也一定要确认。",
+            guide: "“所有格 ________ 名词”的空格处应填修饰紧跟其后名词 details（详情）的形容词 private（私人的）。privatize “使私有化”是动词。privately “个人地”是副词。privatization “私营化”是名词。不能只看到空格前的所有格就选择名词 privatization，空格后也一定要确认。",
             family: "private (adj.私人的) | privatize (v.使私有化) | privately (adv.个人地) | privatization (n.私营化/私有化)。",
             details: "consent 意为“同意，准许”。private details 指“个人信息/私人详情”。",
             cn: "没有书面同意，医院职员不允许对外透露病人的个人信息。",
@@ -395,7 +395,7 @@ const questionsDatabase = [
         options: ["consulted", "consultation", "consultant", "to consult"],
         correct: "consultation",
         explanations: {
-            guide: "“介词 ________ 介词”的空格中应填名词 (B) 或 (C)。由于空格前没有冠词，所以选择不可数名词 (B) consultation（咨询）。(C) “顾问”是可数名词，不能按单数或无冠词形式来使用。(A) 是动词 consult（向……咨询）的过去式和过去分词。(D) 是不定式，不能紧跟在介词后面。",
+            guide: "“介词 ________ 介词”的空格中应填名词 consultation 或 consultant。由于空格前没有冠词，所以选择不可数名词 consultation（咨询）。consultant “顾问”是可数名词，不能按单数或无冠词形式来使用。consulted 是动词 consult（向……咨询）的过去式和过去分词。to consult 是不定式，不能紧跟在介词后面。",
             family: "consulted (v-ed过去式/过去分词) | consultation (n.咨询) | consultant (n.顾问) | to consult (不定式，咨询)。",
             details: "pharmacy 意为“（医院等的）药房”；consultation 指“（对专业人士的）咨询”。可数与不可数的区别是本题的关键。",
             cn: "那家大型药店有一间用药咨询室，里面每天都有值班医生负责接受咨询。",
@@ -411,9 +411,9 @@ const questionsDatabase = [
         options: ["lost", "loss", "lose", "losing"],
         correct: "loss",
         explanations: {
-            guide: "空格部分是 a substantial ________（大量的……），缺少动词 record（记录）的宾语。作为宾语的是名词，所以 (B) loss（损失）是正确答案。(A) 是动词 lose（失去）的过去式和过去分词。(D) 是现在分词和动名词，动名词不加冠词 a 且不被形容词修饰，而是被副词修饰。",
+            guide: "空格部分是 a substantial ________（大量的……），缺少动词 record（记录）的宾语。作为宾语的是名词，所以 loss（损失）是正确答案。lost 是动词 lose（失去）的过去式和过去分词。losing 是现在分词和动名词，动名词不加冠词 a 且不被形容词修饰，而是被副词修饰。",
             family: "lost (v-ed过去式/过去分词，失去) | loss (n.损失) | lose (v.失去) | losing (v-ing/动名词，失去)。",
-            details: "(C) lose 是动词原形，不能作宾语。substantial 意为“很多，大量的”；record a loss 意为“出现亏损”。",
+            details: "lose 是动词原形，不能作宾语。substantial 意为“很多，大量的”；record a loss 意为“出现亏损”。",
             cn: "那家时装连锁店宣布预计第二季度会有大规模亏损。",
             jp: "そのファッションチェーンは、第2四半期に大きな損失（loss）を記録する見込みだと発表しました。"
         }
@@ -427,7 +427,7 @@ const questionsDatabase = [
         options: ["cooperate", "cooperatively", "cooperatives", "cooperative"],
         correct: "cooperative",
         explanations: {
-            guide: "“冠词 ________ 名词”的空格处应填形容词。修饰名词 venture（企业）的形容词是 (D) cooperative（合作的）。cooperative venture 是“合作企业”的意思。(A) “合作”是动词。(B) “合作地”是副词。(C) 是“合作社”这一名词的复数形式。",
+            guide: "“冠词 ________ 名词”的空格处应填形容词。修饰名词 venture（企业）的形容词是 cooperative（合作的）。cooperative venture 是“合作企业”的意思。cooperate “合作”是动词。cooperatively “合作地”是副词。cooperatives 是“合作社”这一名词的复数形式。",
             family: "cooperate (v.合作) | cooperatively (adv.合作地) | cooperatives (n.复数，合作社) | cooperative (adj.合作的)。",
             details: "dawn 意为“开始，开端”；venture 意为“冒险事业，企业”。at the dawn of the Internet 意为“在互联网出现之初”。",
             cn: "在互联网出现之初，为了开发出最早的搜索引擎之一，一些人创立了一家名为“Next Net”的合作公司。",

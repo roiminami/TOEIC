@@ -283,9 +283,9 @@ const questionsDatabase = [
         options: ["Donate", "Donating", "Donated", "Donations"],
         correct: "Donations",
         explanations: {
-            guide: "开头的空格处为主语，to...corporations 为主语的修饰语，谓语动词是 are。也就是说，空格处需要填上充当主语的复数形式的名词。因此，正确答案为 (D) Donations。",
+            guide: "开头的空格处为主语，to...corporations 为主语的修饰语，谓语动词是 are。也就是说，空格处需要填上充当主语的复数形式的名词。因此，正确答案为 Donations。",
             family: "Donate (v.捐赠) | Donating (v-ing/动名词，捐赠) | Donated (v-ed过去式/过去分词) | Donations (n.复数，捐赠/捐款)。",
-            details: "(B) Donating 也可以作为动名词发挥名词的作用，但由于看作单数，和谓语动词 are 的形式不一致。(A) 为动词原形，(C) 是其过去式/过去分词，两者都不能作为主语。",
+            details: "Donating 也可以作为动名词发挥名词的作用，但由于看作单数，和谓语动词 are 的形式不一致。Donate 为动词原形，Donated 是其过去式/过去分词，两者都不能作为主语。",
             cn: "欢迎当地居民和企业对于昆士兰博物馆的捐赠，但捐赠完全是自愿的。",
             jp: "地元住民や企業からクイーンズランド博物館への寄付（Donations）は歓迎されますが、完全に任意です。"
         }
@@ -299,9 +299,9 @@ const questionsDatabase = [
         options: ["extend", "extensive", "extensively", "extension"],
         correct: "extensive",
         explanations: {
-            guide: "该句的主语 (S) 为 Roux Corporation，谓语动词 (V) 为 conducted，宾语 (O) 为 analysis。句子不缺少要素，空格处缺少的是修饰语。这里是“冠词 ________ 名词”的形式，空格处修饰紧跟其后的名词 analysis。由于修饰名词的是形容词，所以 (B) extensive（广泛的，详细的）是正确答案。",
+            guide: "该句的主语 (S) 为 Roux Corporation，谓语动词 (V) 为 conducted，宾语 (O) 为 analysis。句子不缺少要素，空格处缺少的是修饰语。这里是“冠词 ________ 名词”的形式，空格处修饰紧跟其后的名词 analysis。由于修饰名词的是形容词，所以 extensive（广泛的，详细的）是正确答案。",
             family: "extend (v.延伸/扩大) | extensive (adj.广泛的/详细的) | extensively (adv.广泛地) | extension (n.延伸/延期)。",
-            details: "(A) 是动词，(C) 是副词，(D) 是名词。(C) 虽然也是修饰语，但副词修饰名词以外的其他词类及句子。",
+            details: "extend 是动词，extensively 是副词，extension 是名词。extensively 虽然也是修饰语，但副词修饰名词以外的其他词类及句子。",
             cn: "Roux 公司通过调查其客户，对其新产品进行了一项详细的分析。",
             jp: "ルークス社は顧客へのアンケート調査を通じて、自社の新製品について詳細な（extensive）分析を行いました。"
         }
