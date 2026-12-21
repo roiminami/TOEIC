@@ -2,10 +2,10 @@
 // [ROUTER CONFIG] 南式TOEIC鬼特訓 - 中央路由中心 (config.js)
 // unit 値は test.html が data/<unit>.js として読み込むキー（保存キーにも使うため変更しない）。
 // 照合結果（2026-12-20）: 本リポジトリ data/ に実在するのは Part5 の
-// p0001-0010.js〜p0091-0100.js の10ファイル（登録 id 1001〜1010 と一致）と
-// gold の g1-10.js（id 1、18問。count に実問題数を明記）の計11ファイル。
+// p0001-0010.js〜p0191-0200.js の20ファイル（登録 id 1001〜1020 と一致）と
+// gold の g1-10.js（id 1、18問。count に実問題数を明記）の計21ファイル。
 // その他の gold / xueda-cocreate の data/*.js は本リポジトリ未収録（別途配置前提）。
-// book 値は books.js の bookId（gold / Part5 / xueda-cocreate）と一致。id・unit の重複なし（全208単元）。
+// book 値は books.js の bookId（gold / Part5 / xueda-cocreate）と一致。id・unit の重複なし（全218単元）。
 // ============================================================================
 
 const toeicModulesConfig = [
@@ -226,7 +226,7 @@ const toeicModulesConfig = [
     { id: 543, title: "第 421 - 430 語", unit: "x421-430", book: "xueda-cocreate", section: "難語強化", type: "standard" },
 
 
-// 🤝 Part5（全2000問中100問収録：0001 - 0100問・各単元 練習10問＋本番10問）
+// 🤝 Part5（全2000問中200問収録：0001 - 0200問・各単元 練習10問＋本番10問）
 
     { id: 1001, title: "0001 - 0010 問", unit: "p0001-0010", book: "Part5", section: "词性问题 · 例题与牛刀小试", type: "standard" },
     { id: 1002, title: "0011 - 0020 問", unit: "p0011-0020", book: "Part5", section: "词性问题 · 牛刀小试", type: "standard" },
@@ -238,5 +238,15 @@ const toeicModulesConfig = [
     { id: 1008, title: "0071 - 0080 問", unit: "p0071-0080", book: "Part5", section: "词性问题 · 实战演练（基础篇）", type: "standard" },
     { id: 1009, title: "0081 - 0090 問", unit: "p0081-0090", book: "Part5", section: "词性问题 · 实战演练（基础篇）", type: "standard" },
     { id: 1010, title: "0091 - 0100 問", unit: "p0091-0100", book: "Part5", section: "词性问题 · 实战演练（基础篇）", type: "standard" },
+    { id: 1011, title: "0101 - 0110 問", unit: "p0101-0110", book: "Part5", section: "词性问题 · 实战演练（基础篇）", type: "standard" },
+    { id: 1012, title: "0111 - 0120 問", unit: "p0111-0120", book: "Part5", section: "词性问题 · 实战演练（基础篇）", type: "standard" },
+    { id: 1013, title: "0121 - 0130 問", unit: "p0121-0130", book: "Part5", section: "词性问题 · 实战演练（基础篇）", type: "standard" },
+    { id: 1014, title: "0131 - 0140 問", unit: "p0131-0140", book: "Part5", section: "词性问题 · 实战演练（应用篇）", type: "standard" },
+    { id: 1015, title: "0141 - 0150 問", unit: "p0141-0150", book: "Part5", section: "词性问题 · 实战演练（应用篇）", type: "standard" },
+    { id: 1016, title: "0151 - 0160 問", unit: "p0151-0160", book: "Part5", section: "词性问题 · 实战演练（应用篇）", type: "standard" },
+    { id: 1017, title: "0161 - 0170 問", unit: "p0161-0170", book: "Part5", section: "词性问题 · 实战演练（应用篇）", type: "standard" },
+    { id: 1018, title: "0171 - 0180 問", unit: "p0171-0180", book: "Part5", section: "词性问题 · 实战演练（应用篇）", type: "standard" },
+    { id: 1019, title: "0181 - 0190 問", unit: "p0181-0190", book: "Part5", section: "词性问题 · 实战演练（应用篇）", type: "standard" },
+    { id: 1020, title: "0191 - 0200 問", unit: "p0191-0200", book: "Part5", section: "词性问题 · 实战演练（应用篇）", type: "standard" },
 
 ];
