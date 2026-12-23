@@ -226,7 +226,7 @@ const toeicModulesConfig = [
     { id: 543, title: "第 421 - 430 語", unit: "x421-430", book: "xueda-cocreate", section: "難語強化", type: "standard" },
 
 
-// 🤝 Part5（全2000問中500問収録：0001 - 0500問・各単元 練習10問＋本番10問）
+// 🤝 Part5（0001 - 0500問・各単元 練習10問＋本番10問）
 
     { id: 1001, title: "0001 - 0010 問", unit: "p0001-0010", book: "Part5", section: "词性问题 · 例题与牛刀小试", type: "standard" },
     { id: 1002, title: "0011 - 0020 問", unit: "p0011-0020", book: "Part5", section: "词性问题 · 牛刀小试", type: "standard" },

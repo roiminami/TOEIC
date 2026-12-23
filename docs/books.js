@@ -40,8 +40,8 @@ const my3DBooksDataset = [
     },
     {
         bookId: "Part5",
-        enabled: true, // config.js に id 1001〜1020（data/p0001-0010.js〜p0191-0200.js）収録済み
-        title: "Part 5（全2000問中200問収録）",
+        enabled: true, // config.js に id 1001〜1050（data/p0001-0010.js〜p0491-0500.js）登録済み
+        title: "Part 5",
         typeTag: "文法・語彙",
         author: "TOEIC 990",
         slogan: "頂点を極めよ。",

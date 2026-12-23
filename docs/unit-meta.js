@@ -12,7 +12,7 @@
         score990: { key: 'score990', label: '990点', badgeClass: 'bg-[#F8EFEE] text-[#A63D36] border-[#E5C7C6]' },
         '难词巩固': { key: 'hard-words', label: '難語強化', badgeClass: 'bg-[#EDF5F4] text-[#0F766E] border-[#B6DDD9]' },
         '難語強化': { key: 'hard-words', label: '難語強化', badgeClass: 'bg-[#EDF5F4] text-[#0F766E] border-[#B6DDD9]' },
-        // Part 5（config.js id 1001〜1020、全2000問中200問収録）:
+        // Part 5（config.js id 1001〜1050）:
         // key は登録 section 原文のまま（フィルタ・保存互換のため変更しない）、label のみ日本語表示
         '词性问题 · 例题与牛刀小试': { key: '词性问题 · 例题与牛刀小试', label: '品詞問題・例題と腕試し', badgeClass: 'bg-[#EEF2F7] text-[#3D5A80] border-[#C3D2E4]' },
         '词性问题 · 牛刀小试': { key: '词性问题 · 牛刀小试', label: '品詞問題・腕試し', badgeClass: 'bg-[#EEF2F7] text-[#3D5A80] border-[#C3D2E4]' },
