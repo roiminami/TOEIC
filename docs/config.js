@@ -226,7 +226,7 @@ const toeicModulesConfig = [
     { id: 543, title: "第 421 - 430 語", unit: "x421-430", book: "xueda-cocreate", section: "難語強化", type: "standard" },
 
 
-// 🤝 Part5（全2000問中200問収録：0001 - 0200問・各単元 練習10問＋本番10問）
+// 🤝 Part5（全2000問中500問収録：0001 - 0500問・各単元 練習10問＋本番10問）
 
     { id: 1001, title: "0001 - 0010 問", unit: "p0001-0010", book: "Part5", section: "词性问题 · 例题与牛刀小试", type: "standard" },
     { id: 1002, title: "0011 - 0020 問", unit: "p0011-0020", book: "Part5", section: "词性问题 · 牛刀小试", type: "standard" },
@@ -248,5 +248,35 @@ const toeicModulesConfig = [
     { id: 1018, title: "0171 - 0180 問", unit: "p0171-0180", book: "Part5", section: "词性问题 · 实战演练（应用篇）", type: "standard" },
     { id: 1019, title: "0181 - 0190 問", unit: "p0181-0190", book: "Part5", section: "词性问题 · 实战演练（应用篇）", type: "standard" },
     { id: 1020, title: "0191 - 0200 問", unit: "p0191-0200", book: "Part5", section: "词性问题 · 实战演练（应用篇）", type: "standard" },
+    { id: 1021, title: "0201 - 0210 問", unit: "p0201-0210", book: "Part5", section: "词性问题 · 实战演练（应用篇）", type: "standard" },
+    { id: 1022, title: "0211 - 0220 問", unit: "p0211-0220", book: "Part5", section: "词性问题 · 实战演练（应用篇）", type: "standard" },
+    { id: 1023, title: "0221 - 0230 問", unit: "p0221-0230", book: "Part5", section: "词性问题 · 实战演练（应用篇）", type: "standard" },
+    { id: 1024, title: "0231 - 0240 問", unit: "p0231-0240", book: "Part5", section: "词性问题 · 实战演练（发展篇）", type: "standard" },
+    { id: 1025, title: "0241 - 0250 問", unit: "p0241-0250", book: "Part5", section: "词性问题 · 实战演练（发展篇）", type: "standard" },
+    { id: 1026, title: "0251 - 0260 問", unit: "p0251-0260", book: "Part5", section: "词性问题 · 实战演练（发展篇）", type: "standard" },
+    { id: 1027, title: "0261 - 0270 問", unit: "p0261-0270", book: "Part5", section: "词性问题 · 实战演练（发展篇）", type: "standard" },
+    { id: 1028, title: "0271 - 0280 問", unit: "p0271-0280", book: "Part5", section: "词性问题 · 实战演练（发展篇）", type: "standard" },
+    { id: 1029, title: "0281 - 0290 問", unit: "p0281-0290", book: "Part5", section: "词性问题 · 实战演练（发展篇）", type: "standard" },
+    { id: 1030, title: "0291 - 0300 問", unit: "p0291-0300", book: "Part5", section: "词性问题 · 实战演练（发展篇）", type: "standard" },
+    { id: 1031, title: "0301 - 0310 問", unit: "p0301-0310", book: "Part5", section: "词性问题 · 实战演练（发展篇）", type: "standard" },
+    { id: 1032, title: "0311 - 0320 問", unit: "p0311-0320", book: "Part5", section: "词性问题 · 实战演练（发展篇）", type: "standard" },
+    { id: 1033, title: "0321 - 0330 問", unit: "p0321-0330", book: "Part5", section: "词性问题 · 实战演练（发展篇）", type: "standard" },
+    { id: 1034, title: "0331 - 0340 問", unit: "p0331-0340", book: "Part5", section: "动词问题 · 例题与牛刀小试", type: "standard" },
+    { id: 1035, title: "0341 - 0350 問", unit: "p0341-0350", book: "Part5", section: "动词问题 · 牛刀小试", type: "standard" },
+    { id: 1036, title: "0351 - 0360 問", unit: "p0351-0360", book: "Part5", section: "动词问题 · 实战演练", type: "standard" },
+    { id: 1037, title: "0361 - 0370 問", unit: "p0361-0370", book: "Part5", section: "动词问题 · 实战演练", type: "standard" },
+    { id: 1038, title: "0371 - 0380 問", unit: "p0371-0380", book: "Part5", section: "动词问题 · 实战演练", type: "standard" },
+    { id: 1039, title: "0381 - 0390 問", unit: "p0381-0390", book: "Part5", section: "动词问题 · 实战演练", type: "standard" },
+    { id: 1040, title: "0391 - 0400 問", unit: "p0391-0400", book: "Part5", section: "动词问题 · 实战演练", type: "standard" },
+    { id: 1041, title: "0401 - 0410 問", unit: "p0401-0410", book: "Part5", section: "动词问题 · 实战演练", type: "standard" },
+    { id: 1042, title: "0411 - 0420 問", unit: "p0411-0420", book: "Part5", section: "动词问题 · 实战演练", type: "standard" },
+    { id: 1043, title: "0421 - 0430 問", unit: "p0421-0430", book: "Part5", section: "动词问题 · 实战演练", type: "standard" },
+    { id: 1044, title: "0431 - 0440 問", unit: "p0431-0440", book: "Part5", section: "动词问题 · 实战演练", type: "standard" },
+    { id: 1045, title: "0441 - 0450 問", unit: "p0441-0450", book: "Part5", section: "介词/连词问题 · 实战演练", type: "standard" },
+    { id: 1046, title: "0451 - 0460 問", unit: "p0451-0460", book: "Part5", section: "介词/连词问题 · 实战演练", type: "standard" },
+    { id: 1047, title: "0461 - 0470 問", unit: "p0461-0470", book: "Part5", section: "介词/连词问题 · 实战演练", type: "standard" },
+    { id: 1048, title: "0471 - 0480 問", unit: "p0471-0480", book: "Part5", section: "介词/连词问题 · 实战演练", type: "standard" },
+    { id: 1049, title: "0481 - 0490 問", unit: "p0481-0490", book: "Part5", section: "介词/连词问题 · 实战演练", type: "standard" },
+    { id: 1050, title: "0491 - 0500 問", unit: "p0491-0500", book: "Part5", section: "介词/连词问题 · 实战演练", type: "standard" },
 
 ];
